@@ -1,0 +1,521 @@
+{
+  "_meta": {
+    "description": "PIP Protocol v2.2 — Machine-readable test vectors. Every compliant implementation MUST pass all cases in all suites. Failure = non-compliant implementation.",
+    "spec_version": "2.2",
+    "vectors_version": "2.2.0",
+    "generated_by": "PIP Specification v2.2, Appendix D + E",
+    "canonical_source": "https://github.com/pip-protocol/pip-protocol/blob/main/test-vectors/pip-test-vectors.json",
+    "license": "Open Protocol — freely usable by any PIP-compatible implementation"
+  },
+
+  "constants": {
+    "PIP_CONSTANT": "3.14159265358979323846264338327950288",
+    "PI_STRING": "3.14159265358979323846264338327950288",
+    "PROTOCOL_ID": "pip/1.0/db8dc559",
+    "BASE58_ALPHABET": "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz",
+    "GENESIS_PREV_HASH": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "TEST_PUBKEY_HEX": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+    "TEST_PUBKEY_BASE64URL": "O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"
+  },
+
+  "suites": [
+
+    {
+      "id": "D.1",
+      "name": "protocol_id derivation",
+      "description": "SHA256 of PI_STRING, first 8 hex chars, prefixed with pip/1.0/",
+      "cases": [
+        {
+          "id": "D.1.1",
+          "input": "3.14159265358979323846264338327950288",
+          "input_encoding": "utf-8",
+          "sha256_full": "db8dc55940e6d40593c7003309b2b16d3dc34e03715d1e86a3ddcf951c863b90",
+          "sha256_first8": "db8dc559",
+          "expected_protocol_id": "pip/1.0/db8dc559",
+          "must_pass": true
+        }
+      ]
+    },
+
+    {
+      "id": "D.2",
+      "name": "PID derivation (v2 algorithm)",
+      "description": "pid = Base58(SHA256(PIP_CONSTANT + pubkey_hex + nonce))[0:16]. Uses TEST_PUBKEY_HEX.",
+      "algorithm": "SHA256(PIP_CONSTANT || pubkey_hex || nonce) → Base58 → first 16 chars",
+      "cases": [
+        {
+          "id": "D.2.1",
+          "pubkey_hex": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+          "nonce": "product:001",
+          "sha256_hex": "49ad9adafe8767ef34f596316c7c92c395476ceb966bd9ae7eb4f2f3e0dbd9be",
+          "expected_pid": "5xcJLpHK3zUgNkT6",
+          "must_pass": true
+        },
+        {
+          "id": "D.2.2",
+          "pubkey_hex": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+          "nonce": "product:002",
+          "sha256_hex": "2d7a5dca1c906d892f2aabfe2dab62015943b3a207e57177b29b43ea79eb795f",
+          "expected_pid": "44XZwC2i2u6BRShw",
+          "must_pass": true
+        },
+        {
+          "id": "D.2.3",
+          "pubkey_hex": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+          "nonce": "handmade-zucchini-red-2026",
+          "sha256_hex": "14d7543d747c2b1168b4c219abb6f440fb87088b48560b88be069aade772cdf5",
+          "expected_pid": "2QMbLiwWmfnoLDHB",
+          "must_pass": true
+        }
+      ]
+    },
+
+    {
+      "id": "D.3",
+      "name": "verify() function",
+      "description": "verify(pid, pubkey_hex, nonce) returns bool. TRUE if pid == derive_pid(pubkey_hex, nonce).",
+      "cases": [
+        {
+          "id": "D.3.1",
+          "pid": "5xcJLpHK3zUgNkT6",
+          "pubkey_hex": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+          "nonce": "product:001",
+          "expected": true,
+          "must_pass": true
+        },
+        {
+          "id": "D.3.2",
+          "pid": "44XZwC2i2u6BRShw",
+          "pubkey_hex": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+          "nonce": "product:002",
+          "expected": true,
+          "must_pass": true
+        },
+        {
+          "id": "D.3.3",
+          "pid": "2QMbLiwWmfnoLDHB",
+          "pubkey_hex": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+          "nonce": "handmade-zucchini-red-2026",
+          "expected": true,
+          "must_pass": true
+        },
+        {
+          "id": "D.3.4",
+          "pid": "2QMbLiwWmfnoLDHB",
+          "pubkey_hex": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+          "nonce": "wrong-nonce",
+          "expected": false,
+          "must_pass": true,
+          "note": "Correct PID but wrong nonce — MUST return false"
+        },
+        {
+          "id": "D.3.5",
+          "pid": "2QMbLiwWmfnoLDHB",
+          "pubkey_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "nonce": "handmade-zucchini-red-2026",
+          "expected": false,
+          "must_pass": true,
+          "note": "Wrong pubkey — MUST return false"
+        }
+      ]
+    },
+
+    {
+      "id": "D.4b",
+      "name": "pubkey encoding conversion (I-036)",
+      "description": "base64url → bytes(32) → hex(64). Conversion MUST be performed before using pubkey in derive_pid() or verify().",
+      "cases": [
+        {
+          "id": "D.4b.1",
+          "input_base64url": "O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik",
+          "expected_bytes_length": 32,
+          "expected_hex": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+          "expected_hex_length": 64,
+          "must_pass": true
+        },
+        {
+          "id": "D.4b.2",
+          "description": "derive_pid produces same result from hex and from base64url after conversion",
+          "nonce": "product:001",
+          "from_hex_result": "5xcJLpHK3zUgNkT6",
+          "from_base64url_after_conversion_result": "5xcJLpHK3zUgNkT6",
+          "expected_match": true,
+          "must_pass": true
+        }
+      ]
+    },
+
+    {
+      "id": "D.4b.autodetect",
+      "name": "/verify endpoint pubkey autodetection",
+      "description": "The /verify endpoint MUST autodetect pubkey format from the ?pubkey= parameter before computing.",
+      "cases": [
+        {
+          "id": "D.4b.ad.1",
+          "input_length": 64,
+          "detected_format": "hex",
+          "action": "use as-is (lowercase)"
+        },
+        {
+          "id": "D.4b.ad.2",
+          "input_length": 43,
+          "detected_format": "base64url",
+          "action": "decode to bytes, then to hex"
+        },
+        {
+          "id": "D.4b.ad.3",
+          "input_length": 44,
+          "detected_format": "base64url_padded",
+          "action": "decode to bytes, then to hex"
+        },
+        {
+          "id": "D.4b.ad.4",
+          "input_prefix": "base64url:",
+          "detected_format": "base64url_explicit",
+          "action": "strip prefix, decode to bytes, then to hex"
+        },
+        {
+          "id": "D.4b.ad.5",
+          "input_length": "other",
+          "detected_format": null,
+          "action": "REJECT with error: invalid_pubkey_format",
+          "must_pass": true
+        }
+      ]
+    },
+
+    {
+      "id": "D.5",
+      "name": "Genesis prev_hash",
+      "description": "First feed for any PID (seq=1) MUST use exactly this prev_hash value.",
+      "cases": [
+        {
+          "id": "D.5.1",
+          "expected_prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "total_length": 71,
+          "sha256_prefix_length": 7,
+          "zeros_count": 64,
+          "must_pass": true
+        }
+      ]
+    },
+
+    {
+      "id": "D.6",
+      "name": "Auto-SKU generation",
+      "description": "Auto-SKU = 'A' + zero-padded id to 6 digits.",
+      "cases": [
+        { "id": "D.6.1", "input_id": 1,      "expected_sku": "A000001", "must_pass": true },
+        { "id": "D.6.2", "input_id": 42,     "expected_sku": "A000042", "must_pass": true },
+        { "id": "D.6.3", "input_id": 1000,   "expected_sku": "A001000", "must_pass": true },
+        { "id": "D.6.4", "input_id": 999999, "expected_sku": "A999999", "must_pass": true }
+      ]
+    },
+
+    {
+      "id": "D.7",
+      "name": "LPN format",
+      "description": "LPN = {CARRIER_PREFIX}-{WAYBILL_NUMBER}. QR = {PID}:{LPN}.",
+      "cases": [
+        {
+          "id": "D.7.1",
+          "carrier_prefix": "NP",
+          "waybill": "59000123456789",
+          "expected_lpn": "NP-59000123456789",
+          "must_pass": true
+        },
+        {
+          "id": "D.7.2",
+          "carrier_prefix": "UP",
+          "waybill": "0509123456789",
+          "expected_lpn": "UP-0509123456789",
+          "must_pass": true
+        },
+        {
+          "id": "D.7.3",
+          "carrier_prefix": "DHL",
+          "waybill": "1234567890",
+          "expected_lpn": "DHL-1234567890",
+          "must_pass": true
+        },
+        {
+          "id": "D.7.4",
+          "description": "QR code format",
+          "pid": "2QMbLiwWmfnoLDHB",
+          "lpn": "NP-59000123456789",
+          "expected_qr": "2QMbLiwWmfnoLDHB:NP-59000123456789",
+          "must_pass": true
+        }
+      ]
+    },
+
+    {
+      "id": "D.8",
+      "name": "DNS TXT format",
+      "description": "Parser MUST recognize 'pip1' key and extract pid, pubkey, nonce fields.",
+      "cases": [
+        {
+          "id": "D.8.1",
+          "raw_txt_record": "pip1 pid=5xcJLpHK3zUgNkT6 pubkey=O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik nonce=product:001",
+          "expected_parsed": {
+            "version_key": "pip1",
+            "pid": "5xcJLpHK3zUgNkT6",
+            "pubkey": "O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik",
+            "nonce": "product:001"
+          },
+          "must_pass": true
+        },
+        {
+          "id": "D.8.2",
+          "description": "Brand wildcard record",
+          "raw_txt_record": "pip1 brand=DroneX pid=* pubkey=O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik",
+          "expected_parsed": {
+            "version_key": "pip1",
+            "brand": "DroneX",
+            "pid": "*",
+            "pubkey": "O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"
+          },
+          "must_pass": true
+        }
+      ]
+    },
+
+    {
+      "id": "D.3.canonical_json",
+      "name": "Canonical JSON (RFC 8785 / JCS)",
+      "description": "Keys sorted lexicographically, no extra whitespace, unicode NOT escaped.",
+      "cases": [
+        {
+          "id": "D.3.cj.1",
+          "input": {"b": 2, "a": 1},
+          "expected": "{\"a\":1,\"b\":2}",
+          "must_pass": true
+        },
+        {
+          "id": "D.3.cj.2",
+          "input": {"z": "hi", "a": {"c": 3, "b": 2}},
+          "expected": "{\"a\":{\"b\":2,\"c\":3},\"z\":\"hi\"}",
+          "must_pass": true
+        },
+        {
+          "id": "D.3.cj.3",
+          "input": {"n": 1.50, "x": 1.0},
+          "expected": "{\"n\":1.5,\"x\":1}",
+          "must_pass": true,
+          "note": "Trailing zeros stripped"
+        },
+        {
+          "id": "D.3.cj.4",
+          "input": {"arr": [3, 1, 2]},
+          "expected": "{\"arr\":[3,1,2]}",
+          "must_pass": true,
+          "note": "Arrays preserve original order, NOT sorted"
+        },
+        {
+          "id": "D.3.cj.5",
+          "input": {"name": "Дрон"},
+          "expected": "{\"name\":\"Дрон\"}",
+          "must_pass": true,
+          "note": "Unicode MUST NOT be escaped. \\u0414\\u0440\\u043e\\u043d is WRONG."
+        }
+      ]
+    },
+
+    {
+      "id": "D.4.payload",
+      "name": "Minimal signed payload — feed_hash (genesis, seq=1)",
+      "description": "feed_hash = 'sha256:' + SHA256(canonical_json(signing_payload)). signing_payload excludes pip:signature, pip:signed_at, pip:feed_hash, pip:feed_url, pip:transfer_from. The hash is taken over the SAME bytes that are signed.",
+      "cases": [
+        {
+          "id": "D.4.1",
+          "canonical_payload": {
+            "invariant": {
+              "gtin": "12345678901234",
+              "height_mm": 120,
+              "length_mm": 280,
+              "weight_g": 1200,
+              "width_mm": 260
+            },
+            "pip:pid": "5xcJLpHK3zUgNkT6",
+            "pip:prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "pip:product_nonce": "product:001",
+            "pip:protocol_id": "pip/1.0/db8dc559",
+            "pip:pubkey": "base64url:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik",
+            "pip:seq": 1,
+            "pip:vid": 1
+          },
+          "expected_feed_hash": "sha256:72e03ec42e333fa29fce0b6df10b9923ad2a6a065cad4215ba9eb084ba9b3c6c",
+          "must_pass": true,
+          "note": "Computed by reference pip_core.compute_feed_hash. 64 hex chars. All implementations MUST reproduce this value."
+        }
+      ]
+    },
+
+    {
+      "id": "D.bundle",
+      "name": "Signed bundle — per-PID genesis + offers/roles exclusion (regression: C1, C2)",
+      "description": "Loads test-vectors/golden-bundle.json (deterministic; any impl regenerates it byte-for-byte from seed_hex). Each record MUST verify as its OWN genesis (pip:seq=1, pip:prev_hash=GENESIS) — the hash chain is per-PID over time, NOT across products in a bundle (spec §23.5, D.5). Each record carries pip:roles + offers, yet pip:feed_hash MUST exclude them (spec §23.3).",
+      "seed_hex": "32fb420a834727238fbb6ab762f32b564df2db779e18d364adc630af841be17a",
+      "owner_pubkey": "base64url:Snv_cB0H5sA_DGoUESuxJKXCBsnka3jbQhvBc16zAwk",
+      "cases": [
+        {
+          "id": "D.bundle.1",
+          "fixture": "golden-bundle.json",
+          "records": [
+            { "nonce": "golden:001", "pid": "42MttoC1CmGJ51qe", "feed_hash": "sha256:9463da0320b0e0125678b1381636c7ac9f54b354455d5bea70d206cf80dcb764" },
+            { "nonce": "golden:002", "pid": "12HJwQ88AYHMLhGL", "feed_hash": "sha256:50410ae42c114995b2e26d0e9c357739fc43989f38b386d233954a28e9f471a4" }
+          ],
+          "must_pass": true,
+          "note": "Genesis-per-record (C1) + feed_hash over signing_payload with offers/roles present (C2)"
+        }
+      ]
+    },
+
+    {
+      "id": "D.versioning",
+      "name": "Version chain — same PID, seq 1→2, per-PID prev_hash (regression: versioning)",
+      "description": "Loads test-vectors/golden-versioning.json: two versions of the SAME pid (same pubkey+nonce). v2 updates commerce (MSRP 200→250) — signed but updatable (§6.4): SAME pip:vid, new pip:seq, and v2.pip:prev_hash == v1's feed_hash (per-PID chain §23.5). Proves a consumer can chain-verify a version bump and tell which version it holds.",
+      "cases": [
+        {
+          "id": "D.versioning.1",
+          "fixture": "golden-versioning.json",
+          "pid": "42MttoC1CmGJ51qe",
+          "v1": { "seq": 1, "vid": 1, "feed_hash": "sha256:9463da0320b0e0125678b1381636c7ac9f54b354455d5bea70d206cf80dcb764" },
+          "v2": { "seq": 2, "vid": 1, "prev_hash": "sha256:9463da0320b0e0125678b1381636c7ac9f54b354455d5bea70d206cf80dcb764", "feed_hash": "sha256:6db7f1ec62c0eae951bf45a6a7412180d49fcdd3ca95f9cc9e9d7739483fd78f" },
+          "must_pass": true,
+          "note": "seq 1→2, same vid, v2.prev_hash == v1.feed_hash (per-PID chain)"
+        }
+      ]
+    },
+
+    {
+      "id": "E.1",
+      "name": "Lifecycle state machine — valid transitions",
+      "description": "State transitions MUST follow the defined rules. Invalid transitions MUST be rejected.",
+      "valid_transitions": {
+        "draft": ["active"],
+        "active": ["deprecated", "archived", "pending_transfer"],
+        "pending_transfer": ["active"],
+        "deprecated": ["archived"],
+        "archived": []
+      },
+      "cases": [
+        { "id": "E.1.1", "from": "draft",            "to": "active",           "expected": "ALLOW", "must_pass": true },
+        { "id": "E.1.2", "from": "active",           "to": "deprecated",       "expected": "ALLOW", "must_pass": true },
+        { "id": "E.1.3", "from": "active",           "to": "archived",         "expected": "ALLOW", "must_pass": true },
+        { "id": "E.1.4", "from": "active",           "to": "pending_transfer", "expected": "ALLOW", "must_pass": true },
+        { "id": "E.1.5", "from": "pending_transfer", "to": "active",           "expected": "ALLOW", "must_pass": true },
+        { "id": "E.1.6", "from": "deprecated",       "to": "archived",         "expected": "ALLOW", "must_pass": true },
+        { "id": "E.1.7", "from": "archived",         "to": "active",           "expected": "DENY",  "must_pass": true, "note": "I-048: archived→active FORBIDDEN automatically" },
+        { "id": "E.1.8", "from": "archived",         "to": "draft",            "expected": "DENY",  "must_pass": true },
+        { "id": "E.1.9", "from": "deprecated",       "to": "draft",            "expected": "DENY",  "must_pass": true },
+        { "id": "E.1.10","from": "draft",             "to": "archived",         "expected": "DENY",  "must_pass": true }
+      ]
+    },
+
+    {
+      "id": "E.2",
+      "name": "TransferOffer/Accept event types",
+      "description": "Valid event_type values for transfer protocol.",
+      "valid_event_types": [
+        "TransferOffer",
+        "TransferAccept",
+        "TransferReject",
+        "TransferCancel",
+        "TransferComplete",
+        "KeyRotation"
+      ],
+      "required_fields": {
+        "TransferOffer": [
+          "pip:event_type",
+          "pip:pid",
+          "pip:sender_pubkey",
+          "pip:receiver_pubkey",
+          "pip:offer_id",
+          "pip:offer_expires",
+          "pip:protocol_id",
+          "pip:pubkey",
+          "pip:signature"
+        ],
+        "TransferAccept": [
+          "pip:event_type",
+          "pip:pid",
+          "pip:offer_id",
+          "pip:receiver_pubkey",
+          "pip:sender_pubkey",
+          "pip:accepted_at",
+          "pip:protocol_id",
+          "pip:pubkey",
+          "pip:signature"
+        ]
+      }
+    },
+
+    {
+      "id": "I.access_level",
+      "name": "Access Level rate limits",
+      "description": "PIDs per day limits by access level.",
+      "cases": [
+        { "access_level": 1, "level_name": "Unverified",      "pids_per_day": 100,   "requires": "email_confirmed" },
+        { "access_level": 2, "level_name": "Domain-verified", "pids_per_day": 10000, "requires": "dns_txt_or_wellknown" },
+        { "access_level": 3, "level_name": "Entity-verified", "pids_per_day": null,  "requires": "edrpou_gs1_or_lei", "note": "null = unlimited" }
+      ]
+    },
+
+    {
+      "id": "I.verify_rate_limit",
+      "name": "/verify endpoint rate limits (I-044)",
+      "cases": [
+        { "auth": "none",    "limit_per_minute": 100,   "per": "ip" },
+        { "auth": "api_key", "limit_per_minute": 10000, "per": "api_key" }
+      ]
+    },
+
+    {
+      "id": "I.ping_rate_limit",
+      "name": "POST /register/ping rate limits",
+      "cases": [
+        { "auth": "none",    "limit": "10/hour",   "per": "ip" },
+        { "auth": "api_key", "limit": "1000/hour", "per": "api_key" },
+        { "scope": "same_feed_url", "limit": "1/hour", "note": "Deduplication regardless of auth" }
+      ]
+    },
+
+    {
+      "id": "I.web_trust_ttl",
+      "name": "Web Trust cache TTL by PID age (I-035)",
+      "cases": [
+        { "pid_age_days_lt": 30,  "recalculate_every": "1 day",  "label": "new" },
+        { "pid_age_days_gte": 30, "pid_age_days_lt": 180, "recalculate_every": "3 days", "label": "active" },
+        { "pid_age_days_gte": 180,"recalculate_every": "7 days", "label": "mature" }
+      ]
+    },
+
+    {
+      "id": "I.crawler_ttl",
+      "name": "Crawler TTL by PID status (Section 34.2)",
+      "cases": [
+        { "pid_age_days_lt": 7,  "crawl_every": "6 hours" },
+        { "pid_age_days_gte": 7, "pid_age_days_lt": 180, "crawl_every": "1 day" },
+        { "pid_age_days_gte": 180, "crawl_every": "7 days" },
+        { "status": "deprecated", "crawl_every": "30 days" },
+        { "status": "archived",   "crawl_every": null, "note": "Do not crawl" }
+      ]
+    }
+
+  ],
+
+  "compliance": {
+    "levels": {
+      "CORE": {
+        "description": "Minimum viable PIP implementation",
+        "required_suites": ["D.1", "D.2", "D.3", "D.4b", "D.5", "D.3.canonical_json"]
+      },
+      "FULL": {
+        "description": "Complete PIP v2.2 implementation",
+        "required_suites": ["D.1", "D.2", "D.3", "D.4b", "D.4b.autodetect", "D.5", "D.6", "D.7", "D.8", "D.3.canonical_json", "D.4.payload", "D.bundle", "D.versioning", "E.1", "E.2", "I.access_level", "I.verify_rate_limit", "I.ping_rate_limit", "I.web_trust_ttl", "I.crawler_ttl"]
+      }
+    },
+    "claim_format": "PIP-compatible v2.2 [CORE|FULL]"
+  }
+}

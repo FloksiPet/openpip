@@ -1,0 +1,98 @@
+# Changelog
+
+Всі значимі зміни у специфікації PIP документуються тут.  
+All notable changes to the PIP Specification are documented here.
+
+Формат: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)  
+Версіонування: `MAJOR.MINOR` — дивись [GOVERNANCE.md](GOVERNANCE.md)
+
+---
+
+## [2.2] — 2026-06-12
+
+### Added
+- **Розділ 31: Voluntary Ownership Transfer** — повний протокол передачі права власності на PID між виробниками. TransferOffer → TransferAccept/Reject → TransferComplete з escrow-periodом 30 днів. SQL: `pip_transfer_events`.
+- **Розділ 32: PID Lifecycle States** — п'ять станів (`draft`, `active`, `pending_transfer`, `deprecated`, `archived`) зі строгою матрицею переходів. `archived` — термінальний стан без повернення.
+- **Розділ 33: Feed File Structure** — канонічна структура файлу фіду на диску, правила хостингу, CORS вимоги.
+- **Розділ 34: Feed Discovery** — алгоритм crawl із TTL за віком PID і статусом lifecycle.
+- **Розділ 22.z: /search — Формат відповіді** — повний формат JSON відповіді пошукового endpoint.
+- **Розділ 22.w: Snapshot Format** — структура файлу snapshot для федеративних індексів (`.ndjson.gz`).
+- **API endpoints** — п'ять нових transfer endpoints: `POST /p/{pid}/transfer/offer`, `POST /p/{pid}/transfer/accept`, `POST /p/{pid}/transfer/reject`, `DELETE /p/{pid}/transfer/{offer_id}`, `GET /p/{pid}/transfer/pending`.
+- **Інваріанти I-044 – I-051** — rate limits для `/verify` (I-044), fork detection (I-045), snapshot monotonic counter (I-046), `pip:status` у payload (I-047), `archived` термінальний (I-048), transfer escrow (I-049), feed_url after transfer (I-050), dealer listings validity (I-051).
+- **Додаток E: Тест-вектори нових розділів** — E.1 (lifecycle transitions), E.2 (archived block).
+- **Дорожня карта Phase 1** — нові пункти: розділи 31–34, fork detection (I-045), Search API, Snapshot API.
+- **NFT аналогія** — секція між розділами 30 і 31 з детальним порівнянням PIP Transfer із NFT: що взято (transfer event log, new_owner pubkey, escrow), що відкинуто (блокчейн, газ, спекуляція).
+
+### Fixed
+- Виправлено заголовок Додатку D: `(v2.1)` → `(v2.2)`
+- Виправлено `power_owner` → `brand_owner` у Розділі 31.6
+- Оновлено `X-PIP-Version: 2.0` → `2.2` у прикладах заголовків відповіді
+- Розділи 22.z і 22.w додано у Зміст
+- Додано SQL колонку `pip_status` до `ALTER TABLE shop_products`
+- Оформлено ADR-023 як формальний запис у Розділі 26
+
+---
+
+## [2.1] — 2026-06-01
+
+### Added
+- **Розділ 29: Challenge Mechanism** — триступенева система challenge для оскарження права власності на PID. Рівень 1 (самостійне вирішення), Рівень 2 (openpip.org арбітраж), Рівень 3 (майбутній DAO). ADR-023 inline.
+- **Розділ 30: KeyRotation Procedure** — планова і аварійна ротація ключів. `KeyRotation` event type. SQL: `key_rotation_events`. Cooldown 30 днів між ротаціями.
+- **Додаток D: Reconciled Test Vectors** — об'єднані і звірені тест-вектори D.1–D.9 включно з Python reference implementation (D.9).
+- **Інваріанти I-038 – I-043** — Key Rotation cooldown (I-038), unique active key per PID (I-039), seq monotonicity after rotation (I-040), emergency path requirement (I-041), pending_rotation state (I-042), grace period for old key (I-043).
+- **ADR-021** — Emergency KeyRotation без cooldown за умови DNS або `.well-known` підтвердження домену.
+- **ADR-022** — openpip.org = CA + Index, не DNS Root.
+
+### Fixed
+- Уточнено поведінку `verify()` при base64url pubkey: автодетект формату, конвертація до hex перед обчисленням (I-036).
+- Виправлено test vector D.4b — розбіжність між hex і base64url результатами.
+- Уточнено `pip:prev_hash` для генезис-фіду: рівно 71 символ (7 + 64).
+
+---
+
+## [2.0.1] — 2026-05-15
+
+### Fixed
+- Виправлено формат `GENESIS_PREV_HASH`: прибрано пробіли, зафіксовано рівно 64 нулі після префіксу `sha256:`.
+- Уточнено Base58 алфавіт: явно виключено символи `0`, `O`, `I`, `l`.
+- Виправлено приклад DNS TXT record: відсутній пробіл між полями.
+- Уточнено що `pip:seq` починається з `1`, не `0`.
+- Додано ADR-R01, ADR-R02, ADR-R03 (retroactive) — рішення прийняті під час розробки v2.0 але не задокументовані.
+
+### Security
+- Уточнено що підпис обчислюється до додавання `pip:feed_hash` і `pip:feed_url` — ці поля MUST NOT входити у підписаний payload.
+
+---
+
+## [2.0] — 2026-05-01
+
+### Перший публічний реліз / First public release
+
+- Базова архітектура PID: `derive_pid(pubkey, nonce)` через SHA256 + Base58[0:16]
+- `PIP_CONSTANT` і `PROTOCOL_ID` як математичні константи протоколу
+- Ed25519 підписи (RFC 8032) для фідів
+- Canonical JSON (RFC 8785) як обов'язковий формат перед підписом
+- Hash chain (`pip:prev_hash` / `pip:seq`) для незмінності історії
+- Публічний API (Розділи 1–22): `/register`, `/p/{pid}`, `/search`, `/verify`, `/export`, `/register/ping`, `/register/challenge`
+- DNS-based верифікація і Access Levels 1–3
+- Web Trust Score (alpha): DNS, DA, ДРПОУ, Schema.org, ping-activity сигнали
+- Dealer Listings: незалежні від brand_owner, LPN-прив'язані
+- SKU варіанти і ієрархія артикулів (Розділ 25)
+- Deny List з Ed25519 підписом і локальним override (Розділ 24)
+- Architecture Decision Records ADR-015 – ADR-020
+- Тест-вектори Додатку A і B
+- Appendix C: Field Registry
+
+---
+
+## Unreleased / У розробці
+
+- `PRC-0001`: DID-метод `did:pip:{domain}:{pid}` для W3C DID Core compatibility
+- `PRC-0002`: Batch PID registration endpoint для виробників рівня 3
+- Арбітражна комісія (Roadmap Phase 3)
+- Post-quantum signature migration plan
+
+---
+
+*PIP Specification — Open Protocol — openpip.org*  
+*Maintainers: @pip-protocol — Contributions via PRC process → [GOVERNANCE.md](GOVERNANCE.md)*

@@ -1,0 +1,25 @@
+# ── Secrets — NEVER commit a real private key or seed ────────────────────────
+**/private.key
+*.seed
+*.seed.enc
+
+# ── Internal audit / working notes — NOT part of the public protocol ─────────
+AUDIT_*.md
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# ── Node ─────────────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+
+# ── OS / editor ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

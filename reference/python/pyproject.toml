@@ -1,0 +1,119 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pip-protocol"
+version = "2.2.0"
+description = "PIP Protocol v2.2 — Python reference implementation. Product Identity Protocol core functions: derive_pid, verify, canonical_json."
+readme = "README_EN.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+
+authors = [
+  { name = "PIP Protocol Contributors", email = "dev@openpip.org" },
+]
+
+keywords = [
+  "pip-protocol",
+  "product-identity",
+  "pid",
+  "ed25519",
+  "canonical-json",
+  "decentralized",
+  "supply-chain",
+]
+
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet",
+  "Topic :: Security :: Cryptography",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+
+# Core library: zero external dependencies (stdlib only)
+dependencies = []
+
+[project.optional-dependencies]
+# Ed25519 signing support (for sign-feed.py and generate-pid.py)
+signing = ["cryptography>=41.0"]
+
+# Full toolchain: signing + feed validation
+tools = ["cryptography>=41.0"]
+
+# Development: testing and linting
+dev = [
+  "pytest>=7.0",
+  "pytest-cov",
+  "black",
+  "ruff",
+  "mypy",
+]
+
+[project.urls]
+Homepage      = "https://openpip.org"
+Repository    = "https://github.com/pip-protocol/pip-protocol"
+Documentation = "https://openpip.org/docs"
+Changelog     = "https://github.com/pip-protocol/pip-protocol/blob/main/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/pip-protocol/pip-protocol/issues"
+
+[project.scripts]
+pip-generate  = "pip_protocol.scripts.generate_pid:main"
+pip-sign      = "pip_protocol.scripts.sign_feed:main"
+pip-validate  = "pip_protocol.scripts.validate_feed:main"
+pip-publish   = "pip_protocol.scripts.publish_feed:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["reference/python"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "reference/python/",
+  "test-vectors/",
+  "spec/v2.2/",
+  "README_EN.md",
+  "LICENSE",
+  "CHANGELOG.md",
+]
+
+# ─── Testing ──────────────────────────────────────────────────────────────────
+
+[tool.pytest.ini_options]
+testpaths    = ["reference/python"]
+python_files = ["test_pip.py"]
+
+[tool.coverage.run]
+source = ["reference/python/pip_core.py"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under   = 95
+
+# ─── Type checking ────────────────────────────────────────────────────────────
+
+[tool.mypy]
+python_version = "3.11"
+strict         = true
+files          = ["reference/python/pip_core.py"]
+
+# ─── Linting ─────────────────────────────────────────────────────────────────
+
+[tool.ruff]
+target-version = "py311"
+line-length    = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A"]
+ignore = ["E501"]
+
+[tool.black]
+target-version = ["py311"]
+line-length    = 88

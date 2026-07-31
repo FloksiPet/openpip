@@ -1,0 +1,360 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpip.org/schemas/signed-feed.schema.json",
+  "title": "PIP Signed Feed v2.2",
+  "description": "JSON Schema for a PIP-compliant signed product feed. Any validator that supports JSON Schema Draft 2020-12 can use this file to verify feed correctness before signing or publishing.",
+
+  "type": "object",
+
+  "required": [
+    "pip:pid",
+    "pip:pubkey",
+    "pip:product_nonce",
+    "pip:protocol_id",
+    "pip:seq",
+    "pip:vid",
+    "pip:prev_hash",
+    "pip:status",
+    "pip:signature",
+    "pip:signed_at",
+    "pip:feed_hash",
+    "pip:feed_url",
+    "invariant"
+  ],
+
+  "additionalProperties": true,
+
+  "properties": {
+
+    "pip:pid": {
+      "type": "string",
+      "description": "Product Identity number. 16 characters, Base58 alphabet (no 0, O, I, l).",
+      "pattern": "^[123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]{16}$",
+      "examples": ["2QMbLiwWmfnoLDHB", "5xcJLpHK3zUgNkT6", "44XZwC2i2u6BRShw"]
+    },
+
+    "pip:pubkey": {
+      "type": "string",
+      "description": "Ed25519 public key of the brand_owner. Format: 'base64url:{44-char base64url}' or raw 64-char hex.",
+      "oneOf": [
+        {
+          "pattern": "^base64url:[A-Za-z0-9_-]{43}={0,1}$",
+          "description": "base64url: prefix format (preferred)"
+        },
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Raw lowercase hex format"
+        }
+      ],
+      "examples": [
+        "base64url:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik",
+        "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29"
+      ]
+    },
+
+    "pip:product_nonce": {
+      "type": "string",
+      "description": "Unique nonce chosen by brand_owner at PID creation. MUST never change for the lifetime of this PID.",
+      "minLength": 1,
+      "maxLength": 255,
+      "examples": ["product:001", "handmade-zucchini-red-2026", "sku-MYKR-2026-A"]
+    },
+
+    "pip:protocol_id": {
+      "type": "string",
+      "description": "PIP protocol version string. Derived from SHA256 of PIP_CONSTANT.",
+      "const": "pip/1.0/db8dc559",
+      "examples": ["pip/1.0/db8dc559"]
+    },
+
+    "pip:seq": {
+      "type": "integer",
+      "description": "Feed sequence number. Starts at 1 for genesis, increments by 1 for each update. MUST be monotonically increasing.",
+      "minimum": 1,
+      "examples": [1, 2, 47]
+    },
+
+    "pip:vid": {
+      "type": "integer",
+      "description": "Version ID of the physical-characteristics version (VID). Increments ONLY when an invariant field changes. Updates to localized or commerce do NOT bump vid — they publish a new pip:seq with the same vid (spec §6.4, §12, I-052).",
+      "minimum": 1,
+      "examples": [1, 2]
+    },
+
+    "pip:prev_hash": {
+      "type": "string",
+      "description": "The SAME PID's previous version's feed_hash = 'sha256:' + SHA256(canonical_json(signing_payload)). For genesis (seq=1) MUST be exactly the 71-character zero hash. The chain is per-PID over time, NOT across products in a bundle (spec §23.5, D.5).",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "examples": [
+        "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "sha256:72e03ec42e333fa29fce0b6df10b9923ad2a6a065cad4215ba9eb084ba9b3c6c"
+      ]
+    },
+
+    "pip:status": {
+      "type": "string",
+      "description": "PID lifecycle state. Transitions are strictly defined (see Section 32). archived→active is FORBIDDEN.",
+      "enum": ["draft", "active", "pending_transfer", "deprecated", "archived"],
+      "examples": ["active"]
+    },
+
+    "pip:signature": {
+      "type": "string",
+      "description": "Ed25519 signature over canonical_json(signing_payload) — the record MINUS the unsigned set (pip:signature, pip:signed_at, pip:feed_hash, pip:feed_url, pip:transfer_from, pip:roles, offers). See $defs.signedPayload and spec §23.3. Format: 'base64url:{86-char base64url}'.",
+      "pattern": "^base64url:[A-Za-z0-9_-]{86}={0,2}$",
+      "examples": ["base64url:3dGkX7vL2mN9pQrS4tUw8yZaB1cD5eF6gH0iJ2kL4mN6oP8qR0sT2uV4wX6yZ8aA"]
+    },
+
+    "pip:signed_at": {
+      "type": "string",
+      "description": "ISO 8601 UTC timestamp of when the signature was created.",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "examples": ["2026-06-12T14:30:00Z"]
+    },
+
+    "pip:feed_hash": {
+      "type": "string",
+      "description": "'sha256:' + SHA256(canonical_json(signing_payload(feed))) — the SAME bytes that are signed, NOT the whole feed (spec §23.5). Used for integrity and as the next same-PID version's pip:prev_hash.",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "examples": ["sha256:b8e4d2a1c7f3e5b9d1a7c3e5b9d1a7c3e5b9d1a7c3e5b9d1a7c3e5b9d1a7c3"]
+    },
+
+    "pip:feed_url": {
+      "type": "string",
+      "description": "Canonical public URL where this feed file is hosted. MUST be HTTPS. MUST respond with this JSON at GET request.",
+      "format": "uri",
+      "pattern": "^https://",
+      "examples": [
+        "https://brand.com/.well-known/pip/2QMbLiwWmfnoLDHB.json",
+        "https://pform.org/pip/2QMbLiwWmfnoLDHB.json"
+      ]
+    },
+
+    "pip:transfer_from": {
+      "type": "string",
+      "description": "Previous owner pubkey. Present only on the first feed after a completed Voluntary Ownership Transfer (Section 31). Archived record.",
+      "pattern": "^(base64url:[A-Za-z0-9_-]{43}={0,1}|[0-9a-f]{64})$"
+    },
+
+    "invariant": {
+      "type": "object",
+      "description": "Physical and factual product characteristics that MUST NOT change over the product lifetime. If these need to change, a new PID is required. Field Registry is extensible (spec §6.6): unlisted standard / regulatory fields (brand, size, certifications, energy_class, DPP, …) are allowed.",
+      "additionalProperties": true,
+      "minProperties": 1,
+      "properties": {
+
+        "weight_g": {
+          "type": "number",
+          "description": "Net product weight in grams (without packaging).",
+          "exclusiveMinimum": 0,
+          "examples": [180, 1200.5]
+        },
+        "weight_gross_g": {
+          "type": "number",
+          "description": "Gross weight in grams (with packaging). Used for shipping calculations.",
+          "exclusiveMinimum": 0
+        },
+        "length_mm": {
+          "type": "number",
+          "description": "Product length in millimeters.",
+          "exclusiveMinimum": 0
+        },
+        "width_mm": {
+          "type": "number",
+          "description": "Product width in millimeters.",
+          "exclusiveMinimum": 0
+        },
+        "height_mm": {
+          "type": "number",
+          "description": "Product height in millimeters.",
+          "exclusiveMinimum": 0
+        },
+        "gtin": {
+          "type": "string",
+          "description": "Global Trade Item Number (EAN-13, UPC-A, EAN-8, or GTIN-14). If present, MUST be a valid GTIN format.",
+          "pattern": "^\\d{8}$|^\\d{12}$|^\\d{13}$|^\\d{14}$",
+          "examples": ["5901234123457", "012345678905"]
+        },
+        "mpn": {
+          "type": "string",
+          "description": "Manufacturer Part Number. Brand-specific, unique within brand.",
+          "minLength": 1,
+          "maxLength": 100,
+          "examples": ["MUG-CERAMIC-001", "DN-X450-PRO"]
+        },
+        "brand_name": {
+          "type": "string",
+          "description": "Brand name exactly as it appears on the product.",
+          "minLength": 1,
+          "maxLength": 255,
+          "examples": ["DroneX", "Floksipet", "CeramicHome"]
+        },
+        "country_of_origin": {
+          "type": "string",
+          "description": "Country where the product was manufactured. ISO 3166-1 alpha-2 code.",
+          "pattern": "^[A-Z]{2}$",
+          "examples": ["UA", "DE", "CN", "US"]
+        },
+        "material": {
+          "type": "string",
+          "description": "Primary material. Free text.",
+          "maxLength": 255,
+          "examples": ["ceramic", "ABS plastic", "304 stainless steel"]
+        },
+        "color": {
+          "type": "string",
+          "description": "Product color. Free text.",
+          "maxLength": 100,
+          "examples": ["white", "matte black", "terracotta"]
+        },
+        "isbn": {
+          "type": "string",
+          "description": "ISBN-13 for books.",
+          "pattern": "^97[89]\\d{10}$"
+        },
+        "vin": {
+          "type": "string",
+          "description": "Vehicle Identification Number for automotive products.",
+          "pattern": "^[A-HJ-NPR-Z0-9]{17}$"
+        }
+      }
+    },
+
+    "localized": {
+      "type": "object",
+      "description": "Language-specific product data. Keys are ISO 639-1 language codes. At least one language is required.",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "description": "Localized content for a specific language.",
+        "required": ["name"],
+        "additionalProperties": true,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Product name in this language.",
+            "minLength": 1,
+            "maxLength": 500,
+            "examples": ["Handmade ceramic mug", "Керамічне горнятко ручної роботи"]
+          },
+          "description": {
+            "type": "string",
+            "description": "Product description in this language.",
+            "maxLength": 10000
+          },
+          "images": {
+            "type": "array",
+            "description": "Product image URLs. First item is the primary (main) image.",
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "keywords": {
+            "type": "array",
+            "description": "Search keywords for this locale.",
+            "items": { "type": "string" },
+            "maxItems": 50
+          },
+          "category": {
+            "type": "string",
+            "description": "Product category path in this locale. Slash-separated.",
+            "examples": ["Kitchenware/Mugs", "Кухня/Чашки та кружки"]
+          }
+        }
+      },
+      "examples": [{
+        "uk": {
+          "name": "Керамічне горнятко",
+          "description": "Ліплено вручну з глини. Об'єм 350мл.",
+          "images": ["https://brand.com/images/mug-main.jpg"]
+        },
+        "en": {
+          "name": "Handmade ceramic mug",
+          "description": "Hand-thrown from natural clay. 350ml capacity.",
+          "images": ["https://brand.com/images/mug-main.jpg"]
+        }
+      }]
+    },
+
+    "commerce": {
+      "type": "object",
+      "description": "Manufacturer's suggested commercial terms (MSRP). SIGNED — part of signedPayload — but updatable without a VID change (unlike invariant). The actual sale price is always the dealer's offers.price (spec §6.3 / §6.4).",
+      "additionalProperties": true,
+      "properties": {
+        "suggested_price": {
+          "type": "number",
+          "description": "Manufacturer's suggested retail price (MSRP). Maps to Schema.org offers.priceSpecification → UnitPriceSpecification with priceType = https://schema.org/MSRP.",
+          "exclusiveMinimum": 0,
+          "examples": [350, 19.99]
+        },
+        "price_currency": {
+          "type": "string",
+          "description": "ISO 4217 currency code for suggested_price.",
+          "pattern": "^[A-Z]{3}$",
+          "examples": ["UAH", "USD", "EUR"]
+        }
+      }
+    },
+
+    "sku_variants": {
+      "type": "array",
+      "description": "Sub-SKU variants of this PID (color, size, etc.). Each variant shares the same PID but has a unique SKU.",
+      "items": {
+        "type": "object",
+        "required": ["sku"],
+        "properties": {
+          "sku": { "type": "string", "minLength": 1 },
+          "color": { "type": "string" },
+          "size": { "type": "string" },
+          "weight_g": { "type": "number", "exclusiveMinimum": 0 },
+          "gtin": { "type": "string", "pattern": "^\\d{8}$|^\\d{12}$|^\\d{13}$|^\\d{14}$" },
+          "images": {
+            "type": "array",
+            "items": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    }
+
+  },
+
+  "$defs": {
+
+    "signedPayload": {
+      "description": "The exact subset of fields that enters canonical JSON for Ed25519 signing: invariant, localized (when present), commerce (when present), sku_variants (when present), and the pip: protocol fields below. Rule: signing_payload = record MINUS the unsigned set. MUST NOT include: pip:signature, pip:signed_at, pip:feed_hash, pip:feed_url, pip:transfer_from, pip:roles, offers.",
+      "required": [
+        "invariant",
+        "pip:pid",
+        "pip:prev_hash",
+        "pip:product_nonce",
+        "pip:protocol_id",
+        "pip:pubkey",
+        "pip:seq",
+        "pip:status",
+        "pip:vid"
+      ],
+      "not": {
+        "anyOf": [
+          { "required": ["pip:signature"] },
+          { "required": ["pip:signed_at"] },
+          { "required": ["pip:feed_hash"] },
+          { "required": ["pip:feed_url"] },
+          { "required": ["pip:transfer_from"] },
+          { "required": ["pip:roles"] },
+          { "required": ["offers"] }
+        ]
+      }
+    },
+
+    "lifecycleTransitions": {
+      "description": "Valid state transitions for pip:status (Section 32, I-047).",
+      "comment": "draft→active, active→deprecated|archived|pending_transfer, pending_transfer→active, deprecated→archived. archived is terminal — no outbound transitions."
+    }
+
+  }
+}

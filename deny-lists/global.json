@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "description": "PIP Protocol — Global Deny List v1. Signed by pip-protocol GitHub organization Ed25519 key. Implementations MUST verify signature before applying. See Section 24 of the specification.",
+    "spec_version": "2.2",
+    "list_version": 1,
+    "created": "2026-06-12T00:00:00Z",
+    "updated": "2026-06-12T00:00:00Z",
+    "expires": null,
+    "canonical_source": "https://raw.githubusercontent.com/pip-protocol/deny-lists/main/global.json",
+    "signed_by": "pip-protocol",
+    "signing_pubkey": "base64url:PLACEHOLDER_FIXED_AT_FIRST_DEPLOY",
+    "signature": "base64url:PLACEHOLDER_COMPUTED_AT_FIRST_DEPLOY",
+    "signature_algorithm": "Ed25519",
+    "payload_note": "Signature computed over canonical JSON of this object WITHOUT the 'signature' field itself."
+  },
+
+  "blocked_pids": [
+    {
+      "_comment": "Format for reference — remove before first real entry",
+      "_format": {
+        "pid": "Exactly 10 Base58 characters",
+        "reason": "Human-readable reason",
+        "reason_code": "FRAUD | IMPERSONATION | SPAM | ABUSE | LEGAL",
+        "added": "ISO 8601 UTC timestamp",
+        "expires": "ISO 8601 UTC or null (permanent)",
+        "evidence_url": "URL to public evidence or null",
+        "reported_by": "GitHub handle or 'pip-protocol'",
+        "reviewed_by": "GitHub handle of maintainer who approved"
+      }
+    }
+  ],
+
+  "blocked_domains": [
+    {
+      "_comment": "Format for reference — remove before first real entry",
+      "_format": {
+        "domain": "example.com (no schema, no www)",
+        "scope": "ALL | FEED_URL | DNS_VERIFICATION",
+        "reason": "Human-readable reason",
+        "reason_code": "FRAUD | PHISHING | SPAM | IMPERSONATION | LEGAL",
+        "added": "ISO 8601 UTC timestamp",
+        "expires": "ISO 8601 UTC or null",
+        "subdomains_included": true,
+        "evidence_url": "URL or null",
+        "reviewed_by": "GitHub handle"
+      }
+    }
+  ],
+
+  "blocked_pubkeys": [
+    {
+      "_comment": "Format for reference — remove before first real entry",
+      "_format": {
+        "pubkey": "base64url:... (Ed25519 public key, same format as pip:pubkey)",
+        "reason": "Human-readable reason",
+        "reason_code": "COMPROMISED | FRAUD | IMPERSONATION | LEGAL",
+        "pids_affected": ["optional list of PIDs or 'ALL'"],
+        "added": "ISO 8601 UTC timestamp",
+        "expires": "ISO 8601 UTC or null",
+        "evidence_url": "URL or null",
+        "reviewed_by": "GitHub handle"
+      }
+    }
+  ],
+
+  "allowlist_overrides": {
+    "_note": "This section is for pip-protocol's own GLOBAL allowlist overrides. Individual index operators have their own local allowlists per Section 24.5. This global allowlist is rarely used.",
+    "entries": []
+  },
+
+  "stats": {
+    "total_blocked_pids": 0,
+    "total_blocked_domains": 0,
+    "total_blocked_pubkeys": 0,
+    "last_change": null
+  },
+
+  "implementation_notes": {
+    "verification_required": true,
+    "verification_instruction": "Before applying this list: (1) download, (2) extract all fields EXCEPT 'signature' into canonical JSON, (3) verify Ed25519 signature against signing_pubkey. REJECT if signature invalid.",
+    "update_frequency": "Index operators SHOULD check for updates every 24 hours.",
+    "local_override": "Index operators MAY maintain a local allowlist (allow_list.json) that overrides entries in this global deny list. See Section 24.5.",
+    "cache_ttl_seconds": 86400,
+    "fallback_behavior": "If this list cannot be fetched, use the last cached version. Do NOT disable deny list enforcement.",
+    "scope": "This list applies to the global openpip.org index. Operators of independent PIP indices are not required to use this list but are encouraged to.",
+    "reporting": "To report a PID, domain, or pubkey for review: https://github.com/pip-protocol/deny-lists/issues/new?template=report.md"
+  }
+}

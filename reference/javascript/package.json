@@ -1,0 +1,60 @@
+{
+  "name": "pip-protocol",
+  "version": "2.2.0",
+  "description": "PIP Protocol v2.2 — JavaScript reference implementation. Product Identity Protocol core functions: derivePid, verify, canonicalJson.",
+  "type": "module",
+  "main": "./pip-core.js",
+  "exports": {
+    ".": {
+      "import": "./pip-core.js",
+      "default": "./pip-core.js"
+    }
+  },
+  "files": [
+    "pip-core.js",
+    "test_pip.mjs",
+    "../../test-vectors/pip-test-vectors.json",
+    "../../README_EN.md",
+    "../../LICENSE",
+    "../../CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node test_pip.mjs",
+    "test:core": "node test_pip.mjs --compliance CORE",
+    "test:full": "node test_pip.mjs --compliance FULL",
+    "test:suite": "node test_pip.mjs"
+  },
+  "keywords": [
+    "pip-protocol",
+    "product-identity",
+    "pid",
+    "ed25519",
+    "canonical-json",
+    "decentralized",
+    "supply-chain",
+    "esm"
+  ],
+  "author": "PIP Protocol Contributors <dev@openpip.org>",
+  "license": "MIT",
+  "homepage": "https://openpip.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pip-protocol/pip-protocol.git",
+    "directory": "reference/javascript"
+  },
+  "bugs": {
+    "url": "https://github.com/pip-protocol/pip-protocol/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "sideEffects": false,
+  "pip-protocol": {
+    "spec-version": "2.2",
+    "compliance": "FULL",
+    "test-vectors": "../../test-vectors/pip-test-vectors.json",
+    "canonical-source": "https://github.com/pip-protocol/pip-protocol"
+  }
+}

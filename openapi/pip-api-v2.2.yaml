@@ -1,0 +1,901 @@
+openapi: "3.0.3"
+
+info:
+  title: PIP Protocol API
+  description: |
+    **Product Identity Protocol v2.2** — Public API Specification.
+
+    PIP дозволяє будь-кому верифікувати, реєструвати та шукати товари
+    за їх математично доведеним ідентифікатором (PID).
+
+    Base URL: `https://openpip.org/api/v1`
+
+    Всі відповіді включають заголовок `X-PIP-Version: 2.2`.
+    Публічні endpoints (GET /p/{pid}, /verify, /search) не потребують автентифікації.
+    Мутуючі endpoints потребують `Authorization: Bearer {api_key}`.
+  version: "2.2"
+  contact:
+    name: PIP Protocol
+    url: https://openpip.org
+    email: api@openpip.org
+  license:
+    name: Open Protocol
+    url: https://github.com/pip-protocol/pip-protocol/blob/main/LICENSE
+
+servers:
+  - url: https://openpip.org/api/v1
+    description: Production
+  - url: https://sandbox.openpip.org/api/v1
+    description: Sandbox (test PIDs, no real data)
+
+# ─── Security ──────────────────────────────────────────────────────────────────
+
+securitySchemes:
+  ApiKey:
+    type: http
+    scheme: bearer
+    description: |
+      API key отриманий при реєстрації на openpip.org.
+      Передається як `Authorization: Bearer {api_key}`.
+
+components:
+
+  # ─── Reusable Schemas ──────────────────────────────────────────────────────
+
+  schemas:
+
+    PidParam:
+      type: string
+      pattern: "^[123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]{16}$"
+      example: "2QMbLiwWmfnoLDHB"
+      description: "16-char Base58 Product Identity number"
+
+    Pubkey:
+      type: string
+      description: "Ed25519 public key. Format: 'base64url:{key}' або 64-char hex"
+      example: "base64url:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"
+
+    FeedHash:
+      type: string
+      pattern: "^sha256:[0-9a-f]{64}$"
+      example: "sha256:72e03ec42e333fa29fce0b6df10b9923ad2a6a065cad4215ba9eb084ba9b3c6c"
+
+    PipStatus:
+      type: string
+      enum: [draft, active, pending_transfer, deprecated, archived]
+
+    Invariant:
+      type: object
+      description: "Незмінні фізичні характеристики товару"
+      properties:
+        weight_g:       { type: number, exclusiveMinimum: 0, example: 180 }
+        weight_gross_g: { type: number, exclusiveMinimum: 0 }
+        length_mm:      { type: number, exclusiveMinimum: 0 }
+        width_mm:       { type: number, exclusiveMinimum: 0 }
+        height_mm:      { type: number, exclusiveMinimum: 0 }
+        gtin:           { type: string, pattern: "^\\d{8}$|^\\d{12}$|^\\d{13}$|^\\d{14}$" }
+        mpn:            { type: string, example: "MUG-001" }
+        brand_name:     { type: string, example: "Floksipet" }
+        country_of_origin: { type: string, pattern: "^[A-Z]{2}$", example: "UA" }
+        material:       { type: string }
+        color:          { type: string }
+
+    LocalizedContent:
+      type: object
+      required: [name]
+      properties:
+        name:        { type: string, example: "Керамічне горнятко" }
+        description: { type: string }
+        images:
+          type: array
+          items: { type: string, format: uri }
+        keywords:
+          type: array
+          items: { type: string }
+        category:    { type: string, example: "Кухня/Кружки" }
+
+    SignedFeed:
+      type: object
+      required:
+        - "pip:pid"
+        - "pip:pubkey"
+        - "pip:product_nonce"
+        - "pip:protocol_id"
+        - "pip:seq"
+        - "pip:vid"
+        - "pip:prev_hash"
+        - "pip:status"
+        - "pip:signature"
+        - "pip:signed_at"
+        - "pip:feed_hash"
+        - "pip:feed_url"
+        - invariant
+      properties:
+        "pip:pid":           { $ref: "#/components/schemas/PidParam" }
+        "pip:pubkey":        { $ref: "#/components/schemas/Pubkey" }
+        "pip:product_nonce": { type: string, example: "handmade-zucchini-red-2026" }
+        "pip:protocol_id":   { type: string, enum: ["pip/1.0/db8dc559"] }
+        "pip:seq":           { type: integer, minimum: 1, example: 1 }
+        "pip:vid":           { type: integer, minimum: 1, example: 1 }
+        "pip:prev_hash":     { $ref: "#/components/schemas/FeedHash" }
+        "pip:status":        { $ref: "#/components/schemas/PipStatus" }
+        "pip:signature":
+          type: string
+          pattern: "^base64url:[A-Za-z0-9_-]{86}={0,2}$"
+        "pip:signed_at":
+          type: string
+          format: date-time
+          example: "2026-06-12T14:30:00Z"
+        "pip:feed_hash":     { $ref: "#/components/schemas/FeedHash" }
+        "pip:feed_url":
+          type: string
+          format: uri
+          pattern: "^https://"
+          example: "https://brand.com/.well-known/pip/2QMbLiwWmfnoLDHB.json"
+        "pip:transfer_from":
+          type: string
+          description: "Present only after Voluntary Ownership Transfer"
+        invariant:   { $ref: "#/components/schemas/Invariant" }
+        localized:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/LocalizedContent"
+          example:
+            uk: { name: "Горнятко" }
+            en: { name: "Mug" }
+
+    DealerListing:
+      type: object
+      required: [dealer_domain, pip_pid, sku, price_uah]
+      properties:
+        dealer_domain:  { type: string, example: "shop.ua" }
+        pip_pid:        { $ref: "#/components/schemas/PidParam" }
+        sku:            { type: string, example: "A000001" }
+        price_uah:      { type: number, exclusiveMinimum: 0, example: 350.00 }
+        stock_qty:      { type: integer, minimum: 0, example: 42 }
+        listing_url:    { type: string, format: uri }
+        lpn:
+          type: string
+          description: "Logistics Package Number: {CARRIER}-{WAYBILL}"
+          example: "NP-59000123456789"
+        access_level:   { type: integer, minimum: 1, maximum: 3, example: 1 }
+
+    TransferOffer:
+      type: object
+      required:
+        - "pip:event_type"
+        - "pip:pid"
+        - "pip:sender_pubkey"
+        - "pip:receiver_pubkey"
+        - "pip:offer_id"
+        - "pip:offer_expires"
+        - "pip:protocol_id"
+        - "pip:signature"
+      properties:
+        "pip:event_type":      { type: string, enum: ["TransferOffer"] }
+        "pip:pid":             { $ref: "#/components/schemas/PidParam" }
+        "pip:sender_pubkey":   { $ref: "#/components/schemas/Pubkey" }
+        "pip:receiver_pubkey": { $ref: "#/components/schemas/Pubkey" }
+        "pip:offer_id":
+          type: string
+          format: uuid
+          description: "Unique offer ID generated by sender"
+        "pip:offer_expires":
+          type: string
+          format: date-time
+          description: "Offer expiry. Escrow period is 30 days from acceptance, not from offer."
+        "pip:protocol_id":  { type: string, enum: ["pip/1.0/db8dc559"] }
+        "pip:pubkey":       { $ref: "#/components/schemas/Pubkey" }
+        "pip:signature":    { type: string }
+
+    Error:
+      type: object
+      required: [error, code]
+      properties:
+        error:   { type: string, description: "Human-readable error message" }
+        code:    { type: string, description: "Machine-readable error code" }
+        details: { type: object, description: "Optional structured details" }
+
+  # ─── Reusable Responses ────────────────────────────────────────────────────
+
+  responses:
+
+    NotFound:
+      description: PID not found
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error: "PID not found"
+            code: "pid_not_found"
+
+    Unauthorized:
+      description: Missing or invalid API key
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error: "Invalid or missing API key"
+            code: "unauthorized"
+
+    RateLimited:
+      description: Rate limit exceeded
+      headers:
+        Retry-After:
+          schema: { type: integer }
+          description: "Seconds until rate limit resets"
+        X-RateLimit-Limit:
+          schema: { type: integer }
+        X-RateLimit-Remaining:
+          schema: { type: integer }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error: "Rate limit exceeded"
+            code: "rate_limit_exceeded"
+
+  # ─── Reusable Parameters ───────────────────────────────────────────────────
+
+  parameters:
+
+    PidPath:
+      name: pid
+      in: path
+      required: true
+      schema: { $ref: "#/components/schemas/PidParam" }
+      description: "16-char Base58 Product Identity number"
+
+    LangQuery:
+      name: lang
+      in: query
+      required: false
+      schema:
+        type: string
+        pattern: "^[a-z]{2}$"
+        default: "uk"
+      description: "ISO 639-1 language code for localized response"
+
+  # ─── Common Headers ────────────────────────────────────────────────────────
+
+  headers:
+    XPipVersion:
+      schema: { type: string, enum: ["2.2"] }
+      description: "PIP spec version this server implements"
+    XRequestId:
+      schema: { type: string, format: uuid }
+      description: "Request ID for debugging"
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PATHS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+paths:
+
+  # ── GET /p/{pid} ─────────────────────────────────────────────────────────────
+
+  /p/{pid}:
+    get:
+      operationId: getProduct
+      summary: Get signed feed for a PID
+      description: |
+        Returns the current signed feed for the given PID.
+        No authentication required. Rate limit: 1000 req/min per IP.
+        Includes Schema.org JSON-LD compatible output when Accept: application/ld+json.
+      tags: [Public]
+      parameters:
+        - $ref: "#/components/parameters/PidPath"
+        - $ref: "#/components/parameters/LangQuery"
+        - name: format
+          in: query
+          schema:
+            type: string
+            enum: [pip, schema_org]
+            default: pip
+          description: "Response format. 'schema_org' returns Schema.org JSON-LD."
+      responses:
+        "200":
+          description: Signed feed
+          headers:
+            X-PIP-Version:   { $ref: "#/components/headers/XPipVersion" }
+            X-Request-Id:    { $ref: "#/components/headers/XRequestId" }
+            Cache-Control:   { schema: { type: string }, example: "public, max-age=300" }
+            ETag:            { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SignedFeed" }
+            application/ld+json:
+              schema:
+                type: object
+                description: "Schema.org Product JSON-LD. @type=Product with pip:pid extension."
+                example:
+                  "@context": "https://schema.org"
+                  "@type": "Product"
+                  "name": "Керамічне горнятко"
+                  "pip:pid": "2QMbLiwWmfnoLDHB"
+                  "pip:pubkey": "base64url:O2onvM62..."
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+
+  # ── GET /p/{pid}/verify ───────────────────────────────────────────────────────
+
+  /p/{pid}/verify:
+    get:
+      operationId: verifyPid
+      summary: Verify PID ownership
+      description: |
+        Checks that pid == derive_pid(pubkey, nonce).
+        Rate limit (I-044): 100 req/min per IP without key, 10 000/min with API key.
+      tags: [Public]
+      parameters:
+        - $ref: "#/components/parameters/PidPath"
+        - name: pubkey
+          in: query
+          required: true
+          schema: { $ref: "#/components/schemas/Pubkey" }
+          description: "Ed25519 public key. Autodetected format (hex or base64url)."
+        - name: nonce
+          in: query
+          required: true
+          schema: { type: string }
+          example: "handmade-zucchini-red-2026"
+      responses:
+        "200":
+          description: Verification result
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [pid, valid]
+                properties:
+                  pid:    { $ref: "#/components/schemas/PidParam" }
+                  valid:  { type: boolean, example: true }
+                  detail: { type: string, example: "ok" }
+        "400":
+          description: Missing or malformed parameters
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error: "Invalid pubkey format"
+                code: "invalid_pubkey_format"
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+
+  # ── GET /p/{pid}/history ──────────────────────────────────────────────────────
+
+  /p/{pid}/history:
+    get:
+      operationId: getPidHistory
+      summary: Get feed update history (hash chain)
+      description: |
+        Returns the sequence of pip:feed_hash values forming the hash chain.
+        Does NOT return full feed payloads (use /export for that).
+      tags: [Public]
+      parameters:
+        - $ref: "#/components/parameters/PidPath"
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: after_seq
+          in: query
+          schema: { type: integer, minimum: 1 }
+          description: "Return entries with seq > after_seq (pagination)"
+      responses:
+        "200":
+          description: Hash chain history
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pid:   { $ref: "#/components/schemas/PidParam" }
+                  total: { type: integer, example: 7 }
+                  chain:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        seq:        { type: integer, example: 3 }
+                        vid:        { type: integer, example: 2 }
+                        feed_hash:  { $ref: "#/components/schemas/FeedHash" }
+                        signed_at:  { type: string, format: date-time }
+                        status:     { $ref: "#/components/schemas/PipStatus" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+
+  # ── GET /p/{pid}/export ───────────────────────────────────────────────────────
+
+  /p/{pid}/export:
+    get:
+      operationId: exportPid
+      summary: Export all feed versions (GDPR data export)
+      description: |
+        Returns all historical signed feed versions for a PID.
+        Implements the data export right (I-029).
+        Requires: API key OR proof of ownership (pubkey + signature challenge).
+      tags: [Authenticated]
+      security:
+        - ApiKey: []
+      parameters:
+        - $ref: "#/components/parameters/PidPath"
+        - name: format
+          in: query
+          schema:
+            type: string
+            enum: [json, ndjson]
+            default: json
+      responses:
+        "200":
+          description: All historical feed versions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pid:      { $ref: "#/components/schemas/PidParam" }
+                  versions:
+                    type: array
+                    items: { $ref: "#/components/schemas/SignedFeed" }
+            application/x-ndjson:
+              schema:
+                type: string
+                description: "One SignedFeed JSON object per line"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+
+  # ── GET /search ───────────────────────────────────────────────────────────────
+
+  /search:
+    get:
+      operationId: searchProducts
+      summary: Search PIDs by name, brand, GTIN or nonce
+      description: |
+        Full-text and structured search across indexed PIP feeds.
+        Returns paginated results with web_trust_score sorting.
+      tags: [Public]
+      parameters:
+        - name: q
+          in: query
+          required: false
+          schema: { type: string }
+          example: "ceramic mug"
+          description: "Full-text search query"
+        - name: brand
+          in: query
+          schema: { type: string }
+          example: "Floksipet"
+        - name: gtin
+          in: query
+          schema: { type: string, pattern: "^\\d{8,14}$" }
+        - name: domain
+          in: query
+          schema: { type: string }
+          example: "floksipet.com"
+          description: "Filter by brand_owner domain"
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/PipStatus" }
+          description: "Filter by lifecycle status. Default: active"
+        - name: lang
+          in: query
+          schema: { type: string, default: "uk" }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: offset
+          in: query
+          schema: { type: integer, minimum: 0, default: 0 }
+      responses:
+        "200":
+          description: Search results (Section 22.z)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [total, results]
+                properties:
+                  total:   { type: integer, example: 142 }
+                  offset:  { type: integer, example: 0 }
+                  limit:   { type: integer, example: 20 }
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        pid:              { $ref: "#/components/schemas/PidParam" }
+                        name:             { type: string }
+                        brand:            { type: string }
+                        status:           { $ref: "#/components/schemas/PipStatus" }
+                        web_trust_score:  { type: number, minimum: 0, maximum: 1, example: 0.72 }
+                        feed_url:         { type: string, format: uri }
+                        signed_at:        { type: string, format: date-time }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+
+  # ── GET /snapshot ─────────────────────────────────────────────────────────────
+
+  /snapshot:
+    get:
+      operationId: getSnapshot
+      summary: Download full index snapshot
+      description: |
+        Returns a compressed NDJSON snapshot of all indexed PIP feeds (Section 22.w).
+        Designed for federated index operators to bootstrap their index.
+        Large file — use streaming. Average: ~500 bytes/PID uncompressed, ~50 bytes gzip.
+      tags: [Public]
+      parameters:
+        - name: since
+          in: query
+          schema: { type: string, format: date-time }
+          description: "Return only PIDs updated after this timestamp (incremental sync)"
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/PipStatus" }
+          description: "Filter by status. Default: all"
+      responses:
+        "200":
+          description: Compressed NDJSON snapshot
+          headers:
+            Content-Encoding: { schema: { type: string, example: gzip } }
+            X-Snapshot-Seq:   { schema: { type: integer } }
+            X-Snapshot-At:    { schema: { type: string, format: date-time } }
+          content:
+            application/x-ndjson:
+              schema:
+                type: string
+                description: |
+                  First line: metadata JSON {"_type":"pip_snapshot","version":"2.2","created":"...","count":N}
+                  Remaining lines: one SignedFeed JSON per line
+
+
+  # ── POST /register ────────────────────────────────────────────────────────────
+
+  /register:
+    post:
+      operationId: registerPid
+      summary: Register a new PID
+      description: |
+        Creates a new PID entry in the index from a signed genesis feed.
+        Server validates: signature, PID derivation, protocol_id, prev_hash == GENESIS_PREV_HASH.
+        Rate limits: 100 PIDs/day (access_level=1), 10 000/day (level=2), unlimited (level=3).
+      tags: [Authenticated]
+      security:
+        - ApiKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignedFeed"
+            example:
+              "pip:pid": "2QMbLiwWmfnoLDHB"
+              "pip:pubkey": "base64url:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"
+              "pip:product_nonce": "handmade-zucchini-red-2026"
+              "pip:protocol_id": "pip/1.0/db8dc559"
+              "pip:seq": 1
+              "pip:vid": 1
+              "pip:prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+              "pip:status": "active"
+              "pip:signature": "base64url:..."
+              "pip:signed_at": "2026-06-12T14:30:00Z"
+              "pip:feed_hash": "sha256:..."
+              "pip:feed_url": "https://brand.com/.well-known/pip/2QMbLiwWmfnoLDHB.json"
+              invariant:
+                weight_g: 180
+                brand_name: "Floksipet"
+      responses:
+        "201":
+          description: PID registered successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pid:        { $ref: "#/components/schemas/PidParam" }
+                  created_at: { type: string, format: date-time }
+                  access_level: { type: integer }
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              examples:
+                bad_pid:
+                  value: { error: "PID does not match derive_pid(pubkey, nonce)", code: "pid_mismatch" }
+                bad_sig:
+                  value: { error: "Invalid Ed25519 signature", code: "invalid_signature" }
+                dup:
+                  value: { error: "PID already registered", code: "pid_exists" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+
+  # ── POST /register/ping ───────────────────────────────────────────────────────
+
+  /register/ping:
+    post:
+      operationId: pingFeed
+      summary: Notify index of feed update
+      description: |
+        Signals the index to re-crawl a feed URL.
+        Rate limits: 10/hour per IP (no key), 1000/hour per API key,
+                     1/hour per same feed_url regardless of auth (deduplication).
+      tags: [Authenticated]
+      security:
+        - ApiKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pid, feed_url]
+              properties:
+                pid:      { $ref: "#/components/schemas/PidParam" }
+                feed_url: { type: string, format: uri, pattern: "^https://" }
+      responses:
+        "202":
+          description: Ping accepted, crawl scheduled
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pid:            { $ref: "#/components/schemas/PidParam" }
+                  crawl_eta_secs: { type: integer, example: 30 }
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+
+  # ── POST /register/challenge ──────────────────────────────────────────────────
+
+  /register/challenge:
+    post:
+      operationId: createChallenge
+      summary: Initiate DNS ownership challenge
+      description: |
+        Requests a challenge token for DNS-based domain verification (Access Level 2).
+        Used to prove domain ownership before upgrading access level.
+      tags: [Authenticated]
+      security:
+        - ApiKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [domain]
+              properties:
+                domain:
+                  type: string
+                  example: "floksipet.com"
+                  description: "Domain to verify (no schema, no www)"
+      responses:
+        "200":
+          description: Challenge issued
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  domain:        { type: string }
+                  challenge_id:  { type: string, format: uuid }
+                  txt_name:      { type: string, example: "_pip.floksipet.com" }
+                  txt_value:
+                    type: string
+                    example: "pip1 challenge=abc123def456"
+                  expires_at:    { type: string, format: date-time }
+                  instructions:  { type: string, description: "Human-readable instructions" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+
+  # ── POST /p/{pid}/transfer/offer ──────────────────────────────────────────────
+
+  /p/{pid}/transfer/offer:
+    post:
+      operationId: createTransferOffer
+      summary: Initiate voluntary ownership transfer (Section 31)
+      description: |
+        Creates a transfer offer from current brand_owner to a new owner.
+        The offer is valid for pip:offer_expires duration.
+        On acceptance, a 30-day escrow period begins before transfer completes.
+      tags: [Authenticated]
+      security:
+        - ApiKey: []
+      parameters:
+        - $ref: "#/components/parameters/PidPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TransferOffer" }
+      responses:
+        "201":
+          description: Transfer offer created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  offer_id:  { type: string, format: uuid }
+                  pid:       { $ref: "#/components/schemas/PidParam" }
+                  expires_at: { type: string, format: date-time }
+                  status:    { type: string, enum: [pending] }
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error: "PID is archived and cannot be transferred"
+                code: "invalid_lifecycle_state"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+
+  # ── POST /p/{pid}/transfer/accept ─────────────────────────────────────────────
+
+  /p/{pid}/transfer/accept:
+    post:
+      operationId: acceptTransferOffer
+      summary: Accept an incoming transfer offer
+      description: |
+        Receiver accepts a TransferOffer. Starts the 30-day escrow period (I-049).
+        After escrow, PID ownership transfers to receiver's pubkey.
+        pip:status changes to pending_transfer during escrow.
+      tags: [Authenticated]
+      security:
+        - ApiKey: []
+      parameters:
+        - $ref: "#/components/parameters/PidPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [offer_id, receiver_pubkey, signature]
+              properties:
+                offer_id:         { type: string, format: uuid }
+                receiver_pubkey:  { $ref: "#/components/schemas/Pubkey" }
+                signature:
+                  type: string
+                  description: "Ed25519 signature of canonical_json({offer_id, receiver_pubkey}) by receiver"
+      responses:
+        "200":
+          description: Offer accepted, escrow started
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  offer_id:        { type: string, format: uuid }
+                  escrow_ends_at:  { type: string, format: date-time }
+                  transfer_completes_at: { type: string, format: date-time }
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+
+  # ── POST /p/{pid}/transfer/reject ─────────────────────────────────────────────
+
+  /p/{pid}/transfer/reject:
+    post:
+      operationId: rejectTransferOffer
+      summary: Reject an incoming transfer offer
+      tags: [Authenticated]
+      security:
+        - ApiKey: []
+      parameters:
+        - $ref: "#/components/parameters/PidPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [offer_id]
+              properties:
+                offer_id: { type: string, format: uuid }
+                reason:   { type: string }
+      responses:
+        "200":
+          description: Offer rejected
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  offer_id: { type: string, format: uuid }
+                  status:   { type: string, enum: [rejected] }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+
+  # ── DELETE /p/{pid}/transfer/{offer_id} ────────────────────────────────────────
+
+  /p/{pid}/transfer/{offer_id}:
+    delete:
+      operationId: cancelTransferOffer
+      summary: Cancel a pending transfer offer (sender only)
+      tags: [Authenticated]
+      security:
+        - ApiKey: []
+      parameters:
+        - $ref: "#/components/parameters/PidPath"
+        - name: offer_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Offer cancelled
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  offer_id: { type: string, format: uuid }
+                  status:   { type: string, enum: [cancelled] }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+
+  # ── GET /p/{pid}/transfer/pending ─────────────────────────────────────────────
+
+  /p/{pid}/transfer/pending:
+    get:
+      operationId: getPendingTransfers
+      summary: Get pending transfer offers for a PID
+      description: |
+        Returns all active (pending) transfer offers for the given PID.
+        Visible to sender and receiver only.
+      tags: [Authenticated]
+      security:
+        - ApiKey: []
+      parameters:
+        - $ref: "#/components/parameters/PidPath"
+      responses:
+        "200":
+          description: Pending offers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pid: { $ref: "#/components/schemas/PidParam" }
+                  offers:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        offer_id:         { type: string, format: uuid }
+                        sender_pubkey:    { $ref: "#/components/schemas/Pubkey" }
+                        receiver_pubkey:  { $ref: "#/components/schemas/Pubkey" }
+                        created_at:       { type: string, format: date-time }
+                        expires_at:       { type: string, format: date-time }
+                        status:           { type: string, enum: [pending, accepted, escrow] }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+
+# ─── Tags ──────────────────────────────────────────────────────────────────────
+
+tags:
+  - name: Public
+    description: "No authentication required. Rate-limited by IP."
+  - name: Authenticated
+    description: "Requires `Authorization: Bearer {api_key}`."

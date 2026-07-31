@@ -1,0 +1,87 @@
+{
+  "pip:feed_version": "2.2",
+  "pip:feed_type": "bundle",
+  "pip:owner_pubkey": "base64url:Snv_cB0H5sA_DGoUESuxJKXCBsnka3jbQhvBc16zAwk",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:anchor_domain": "example.test",
+  "pip:generated_at": "2026-01-01T00:00:00Z",
+  "pip:feeds": [
+    {
+      "invariant": {
+        "weight_g": 150,
+        "color": "RED",
+        "material": "CERAMIC"
+      },
+      "localized": {
+        "uk": {
+          "name": "Золотий вектор А",
+          "inLanguage": "uk",
+          "source": "manufacturer"
+        }
+      },
+      "commerce": {
+        "suggested_price": 200,
+        "price_currency": "UAH"
+      },
+      "pip:pid": "42MttoC1CmGJ51qe",
+      "pip:prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "pip:product_nonce": "golden:001",
+      "pip:protocol_id": "pip/1.0/db8dc559",
+      "pip:pubkey": "base64url:Snv_cB0H5sA_DGoUESuxJKXCBsnka3jbQhvBc16zAwk",
+      "pip:seq": 1,
+      "pip:status": "active",
+      "pip:vid": 1,
+      "pip:roles": [
+        "creator",
+        "manufacturer"
+      ],
+      "pip:signature": "base64url:DA9hMm1jEUmkLeDUkY8_ogD-xoh7uXvSMTsl3CevTPArtRHV-GHZwf3OHudjOc-2AE01BsBEcVsHJNiiUNuTAw",
+      "pip:signed_at": "2026-01-01T00:00:00Z",
+      "pip:feed_url": "https://example.test/.well-known/pip/index.json",
+      "pip:feed_hash": "sha256:9463da0320b0e0125678b1381636c7ac9f54b354455d5bea70d206cf80dcb764",
+      "offers": {
+        "@type": "Offer",
+        "price": 250,
+        "priceCurrency": "UAH",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "invariant": {
+        "weight_g": 80
+      },
+      "localized": {
+        "uk": {
+          "name": "Золотий вектор Б",
+          "inLanguage": "uk",
+          "source": "manufacturer"
+        }
+      },
+      "pip:pid": "12HJwQ88AYHMLhGL",
+      "pip:prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "pip:product_nonce": "golden:002",
+      "pip:protocol_id": "pip/1.0/db8dc559",
+      "pip:pubkey": "base64url:Snv_cB0H5sA_DGoUESuxJKXCBsnka3jbQhvBc16zAwk",
+      "pip:seq": 1,
+      "pip:status": "active",
+      "pip:vid": 1,
+      "pip:roles": [
+        "creator"
+      ],
+      "pip:signature": "base64url:RK2oCxnKtUqVhf-XHSAvnfiuf9E0MXz7dwVsc-UWV4RzSom4ZhqNuAMkXKuGIweCdueL-YYRMPBujSbPBOzUCQ",
+      "pip:signed_at": "2026-01-01T00:00:00Z",
+      "pip:feed_url": "https://example.test/.well-known/pip/index.json",
+      "pip:feed_hash": "sha256:50410ae42c114995b2e26d0e9c357739fc43989f38b386d233954a28e9f471a4",
+      "offers": {
+        "@type": "Offer",
+        "price": 99,
+        "priceCurrency": "UAH",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+  ]
+}

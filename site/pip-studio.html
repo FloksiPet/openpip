@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light" data-lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="page.title">PIP Studio — Каса самообслуговування</title>
+<meta name="description" content="Створіть Ed25519-ключ і підписаний фід товару прямо в браузері, без коду. Імпорт із Google Sheets/CSV, фото, генерація паспорта товару.">
+<link rel="canonical" href="https://openpip.org/pip-studio.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PIP Studio — створи ключі й підписаний фід товару | openpip.org">
+<meta property="og:description" content="Створіть Ed25519-ключ і підписаний фід товару прямо в браузері, без коду. Імпорт із Google Sheets/CSV, фото, генерація паспорта товару.">
+<meta property="og:url" content="https://openpip.org/pip-studio.html">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tweetnacl/1.0.3/nacl.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tweetnacl-util@0.15.1/nacl-util.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<style>
+/* ================================================================
+   PIP Studio — v1.0 | Spec: PIP v2.2
+   Root: .pip-module (embeddable)
+================================================================ */
+:root {
+  --pip-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --pip-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  --pip-r: 8px; --pip-r-sm: 4px; --pip-r-lg: 14px;
+  --pip-t: 0.18s ease; --pip-t-slow: 0.3s ease;
+}
+
+/* ── Light theme (default) ── */
+.pip-module {
+  --c-bg:#f3f5f9; --c-card:#fff; --c-card-2:#f8fafd;
+  --c-border:#e2e7ef; --c-border-f:#3b82f6;
+  --c-text:#1a2033; --c-t2:#4a5568; --c-t3:#9aa3b2;
+  --c-accent:#2563eb; --c-accent-h:#1d4ed8; --c-accent-bg:#eff6ff;
+  --c-ok:#16a34a; --c-ok-bg:#f0fdf4; --c-ok-bd:#bbf7d0;
+  --c-err:#dc2626; --c-err-bg:#fef2f2; --c-err-bd:#fca5a5;
+  --c-warn:#d97706; --c-warn-bg:#fffbeb; --c-warn-bd:#fcd34d;
+  --c-pi:#7c3aed; --c-mono-bg:#f0f3f8;
+  --c-btn-ghost:#f0f3f8; --c-badge:#2563eb; --c-badge-t:#fff;
+  --c-inv:#0891b2; --c-inv-bg:#ecfeff; --c-inv-bd:#a5f3fc;
+  --c-shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+  --c-shadow-md:0 4px 12px rgba(0,0,0,.1);
+}
+/* ── Dark theme ── */
+[data-theme="dark"] .pip-module, .pip-module[data-theme="dark"] {
+  --c-bg:#0d1117; --c-card:#161b22; --c-card-2:#1c2128;
+  --c-border:#30363d; --c-border-f:#58a6ff;
+  --c-text:#e6edf3; --c-t2:#8b949e; --c-t3:#6e7681;
+  --c-accent:#388bfd; --c-accent-h:#58a6ff; --c-accent-bg:rgba(56,139,253,.12);
+  --c-ok:#3fb950; --c-ok-bg:rgba(63,185,80,.1); --c-ok-bd:rgba(63,185,80,.35);
+  --c-err:#f85149; --c-err-bg:rgba(248,81,73,.1); --c-err-bd:rgba(248,81,73,.35);
+  --c-warn:#d29922; --c-warn-bg:rgba(210,153,34,.1); --c-warn-bd:rgba(210,153,34,.35);
+  --c-pi:#a371f7; --c-mono-bg:#0d1117;
+  --c-btn-ghost:#21262d; --c-badge:#388bfd; --c-badge-t:#fff;
+  --c-inv:#22d3ee; --c-inv-bg:rgba(34,211,238,.08); --c-inv-bd:rgba(34,211,238,.3);
+  --c-shadow:0 1px 3px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.2);
+  --c-shadow-md:0 4px 12px rgba(0,0,0,.5);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+.pip-module {
+  font-family:var(--pip-sans);
+  background:var(--c-bg);
+  color:var(--c-text);
+  line-height:1.6;
+  min-height:100vh;
+  transition:background var(--pip-t-slow),color var(--pip-t-slow);
+}
+.pip-module *{transition:background var(--pip-t),color var(--pip-t),border-color var(--pip-t),box-shadow var(--pip-t)}
+.pip-inner{max-width:900px;margin:0 auto;padding:0 20px 60px}
+
+/* ── Header ── */
+.pip-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;border-bottom:1px solid var(--c-border);
+  background:var(--c-card);position:sticky;top:0;z-index:100;
+  box-shadow:var(--c-shadow);
+}
+.pip-brand{display:flex;align-items:center;gap:10px}
+.pip-pi{
+  font-size:22px;font-weight:700;color:var(--c-pi);
+  font-family:var(--pip-mono);line-height:1;
+  background:var(--c-accent-bg);border-radius:var(--pip-r-sm);
+  padding:2px 8px;
+}
+.pip-brand-name{font-weight:600;font-size:15px;color:var(--c-text)}
+.pip-brand-ver{font-size:11px;color:var(--c-t3);margin-left:4px}
+.pip-controls{display:flex;align-items:center;gap:8px}
+.pip-lang-btns{display:flex;border:1px solid var(--c-border);border-radius:var(--pip-r-sm);overflow:hidden}
+.pip-lang-btns button{
+  background:none;border:none;cursor:pointer;padding:4px 10px;
+  font-size:12px;font-weight:500;color:var(--c-t2);
+}
+.pip-lang-btns button.active{background:var(--c-accent);color:#fff}
+.pip-theme-btn{
+  background:none;border:1px solid var(--c-border);border-radius:var(--pip-r-sm);
+  cursor:pointer;padding:4px 8px;font-size:16px;line-height:1;color:var(--c-t2);
+}
+.pip-theme-btn:hover{background:var(--c-btn-ghost)}
+
+/* ── Blocks ── */
+.pip-block{
+  background:var(--c-card);border-radius:var(--pip-r-lg);
+  border:1px solid var(--c-border);margin:24px 0;
+  box-shadow:var(--c-shadow);overflow:hidden;
+}
+.pip-block-hd{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:20px 24px 16px;border-bottom:1px solid var(--c-border);
+  background:var(--c-card-2);
+}
+.pip-block-num{
+  min-width:32px;height:32px;border-radius:50%;
+  background:var(--c-accent);color:#fff;
+  font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;
+}
+.pip-block-hd-text h2{font-size:17px;font-weight:600;color:var(--c-text)}
+.pip-block-hd-text p{font-size:13px;color:var(--c-t2);margin-top:2px}
+.pip-block-body{padding:20px 24px}
+
+/* ── Typography ── */
+h3{font-size:14px;font-weight:600;color:var(--c-text);margin-bottom:10px}
+.pip-label{
+  display:flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:500;color:var(--c-t2);margin-bottom:5px;
+}
+.pip-req{color:var(--c-err);font-size:12px}
+.pip-hint-text{font-size:11px;color:var(--c-t3);margin-top:3px}
+.pip-info-box{
+  font-size:12px;color:var(--c-t2);background:var(--c-card-2);
+  border:1px solid var(--c-border);border-radius:var(--pip-r);
+  padding:10px 14px;margin-top:10px;
+}
+
+/* ── Buttons ── */
+.pip-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  border:none;border-radius:var(--pip-r);cursor:pointer;
+  font-family:var(--pip-sans);font-size:13px;font-weight:500;
+  padding:8px 16px;text-align:center;
+}
+.pip-btn:disabled{opacity:.5;cursor:not-allowed}
+.pip-btn--primary{background:var(--c-accent);color:#fff}
+.pip-btn--primary:hover:not(:disabled){background:var(--c-accent-h)}
+.pip-btn--ghost{background:var(--c-btn-ghost);color:var(--c-t2);border:1px solid var(--c-border)}
+.pip-btn--ghost:hover:not(:disabled){border-color:var(--c-accent);color:var(--c-accent)}
+.pip-btn--ok{background:var(--c-ok-bg);color:var(--c-ok);border:1px solid var(--c-ok-bd)}
+.pip-btn--danger{background:var(--c-err-bg);color:var(--c-err);border:1px solid var(--c-err-bd)}
+.pip-btn--sm{padding:5px 10px;font-size:12px}
+.pip-btn--lg{padding:11px 24px;font-size:14px;font-weight:600;width:100%;justify-content:center}
+.pip-icon-btn{
+  background:none;border:none;cursor:pointer;padding:4px 6px;
+  border-radius:var(--pip-r-sm);color:var(--c-t3);font-size:14px;
+}
+.pip-icon-btn:hover{background:var(--c-btn-ghost);color:var(--c-t2)}
+.pip-copy-btn{
+  background:none;border:1px solid var(--c-border);border-radius:var(--pip-r-sm);
+  cursor:pointer;padding:3px 7px;font-size:13px;color:var(--c-t2);flex-shrink:0;
+}
+.pip-copy-btn:hover{background:var(--c-btn-ghost);border-color:var(--c-accent)}
+.pip-copy-btn.copied{border-color:var(--c-ok);color:var(--c-ok)}
+.pip-dup-btn{
+  background:none;border:1px solid var(--c-border);border-radius:var(--pip-r-sm);
+  cursor:pointer;padding:1px 5px;font-size:11px;color:var(--c-t3);
+  margin-left:auto;
+}
+.pip-dup-btn.active{background:var(--c-warn-bg);border-color:var(--c-warn-bd);color:var(--c-warn)}
+.pip-auto-nonce-btn{
+  background:none;border:1px solid var(--c-border);border-radius:var(--pip-r-sm);
+  cursor:pointer;padding:0 8px;font-size:15px;color:var(--c-t2);
+  min-width:34px;align-self:stretch;
+}
+.pip-auto-nonce-btn:hover{background:var(--c-btn-ghost)}
+
+/* ── Inputs ── */
+.pip-input,.pip-select,.pip-textarea{
+  width:100%;border:1px solid var(--c-border);border-radius:var(--pip-r);
+  background:var(--c-card);color:var(--c-text);
+  font-family:var(--pip-sans);font-size:13px;
+  padding:8px 10px;outline:none;
+}
+.pip-input:focus,.pip-select:focus,.pip-textarea:focus{
+  border-color:var(--c-border-f);box-shadow:0 0 0 3px rgba(59,130,246,.15);
+}
+.pip-input--err{border-color:var(--c-err)!important}
+.pip-input--err:focus{box-shadow:0 0 0 3px rgba(220,38,38,.15)!important}
+.pip-input--ok{border-color:var(--c-ok)!important}
+.pip-mono{font-family:var(--pip-mono);font-size:12px}
+.pip-uc{text-transform:uppercase}
+.pip-textarea{resize:vertical;min-height:70px;max-height:200px}
+.pip-input-group{display:flex;gap:6px;align-items:center}
+.pip-input-group .pip-input{flex:1}
+.pip-field{margin-bottom:14px}
+.pip-field:last-child{margin-bottom:0}
+.pip-field-msg{display:block;font-size:11px;margin-top:4px;min-height:14px;color:var(--c-t3)}
+.pip-field-msg.ok{color:var(--c-ok)}
+.pip-field-msg.err{color:var(--c-err)}
+.pip-field-msg.warn{color:var(--c-warn)}
+
+/* ── Grid ── */
+.pip-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pip-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:600px){.pip-row-2,.pip-row-3{grid-template-columns:1fr}}
+
+/* ── Key display ── */
+.pip-key-block{
+  background:var(--c-mono-bg);border:1px solid var(--c-border);
+  border-radius:var(--pip-r);padding:10px 12px;margin-top:6px;
+}
+.pip-key-block label{font-size:11px;color:var(--c-t3);display:block;margin-bottom:4px;font-family:var(--pip-sans)}
+.pip-key-row{display:flex;align-items:center;gap:8px}
+.pip-key-val{
+  font-family:var(--pip-mono);font-size:11px;color:var(--c-text);
+  word-break:break-all;flex:1;line-height:1.5;
+}
+.pip-key-val.blur{filter:blur(5px);cursor:pointer;transition:filter .2s}
+.pip-key-val.blur:hover{filter:blur(3px)}
+.pip-warning-box{
+  background:var(--c-warn-bg);border:1px solid var(--c-warn-bd);
+  border-radius:var(--pip-r-sm);padding:8px 12px;margin-top:10px;
+  font-size:12px;color:var(--c-warn);
+}
+.pip-pid-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--c-accent-bg);border:1px solid var(--c-border-f);
+  border-radius:20px;padding:2px 10px;
+  font-family:var(--pip-mono);font-size:12px;color:var(--c-accent);
+}
+.pip-pid-chip::before{content:'PID ';font-size:10px;opacity:.7}
+
+/* ── Tabs ── */
+.pip-tab-nav{display:flex;border-bottom:1px solid var(--c-border);margin-bottom:18px}
+.pip-tab-btn{
+  background:none;border:none;border-bottom:2px solid transparent;
+  cursor:pointer;padding:10px 18px;font-size:13px;font-weight:500;
+  color:var(--c-t2);margin-bottom:-1px;
+}
+.pip-tab-btn.active{border-bottom-color:var(--c-accent);color:var(--c-accent)}
+.pip-tab-pane{display:none}
+.pip-tab-pane.active{display:block}
+
+/* ── Product card ── */
+.pip-card{
+  border:1px solid var(--c-border);border-radius:var(--pip-r-lg);
+  margin-bottom:14px;overflow:hidden;
+}
+.pip-card-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;background:var(--c-card-2);border-bottom:1px solid var(--c-border);
+}
+.pip-card-title{font-size:13px;font-weight:600;color:var(--c-t2)}
+.pip-card-controls{display:flex;align-items:center;gap:8px}
+.pip-card-body{padding:16px}
+
+/* ── Badge (invariant marker) ── */
+.pip-inv-badge{
+  display:inline-block;font-size:9px;font-weight:600;
+  background:var(--c-inv-bg);color:var(--c-inv);border:1px solid var(--c-inv-bd);
+  border-radius:3px;padding:0 4px;vertical-align:middle;margin-left:4px;
+  font-family:var(--pip-mono);text-transform:uppercase;
+}
+
+/* ── Dropzone ── */
+.pip-dropzone{
+  border:2px dashed var(--c-border);border-radius:var(--pip-r-lg);
+  padding:22px;text-align:center;cursor:pointer;
+  color:var(--c-t2);font-size:13px;
+  transition:border-color var(--pip-t),background var(--pip-t);
+}
+.pip-dropzone:hover,.pip-dropzone.drag-over{
+  border-color:var(--c-accent);background:var(--c-accent-bg);
+}
+.pip-dropzone .dz-icon{font-size:28px;display:block;margin-bottom:8px}
+.pip-dropzone .dz-btn{
+  display:inline-block;margin-top:10px;
+  padding:6px 16px;background:var(--c-accent);color:#fff;
+  border-radius:var(--pip-r);font-size:12px;font-weight:500;cursor:pointer;
+  border:none;
+}
+
+/* ── Feed status ── */
+.pip-feed-status{
+  display:flex;align-items:center;gap:10px;
+  border:1px solid var(--c-ok-bd);background:var(--c-ok-bg);
+  border-radius:var(--pip-r);padding:10px 14px;margin-top:10px;font-size:12px;
+}
+.pip-feed-status .status-icon{font-size:16px}
+.pip-feed-status .status-text{flex:1;color:var(--c-ok)}
+.pip-feed-status button{font-size:11px}
+
+/* ── Validation result ── */
+.pip-result{margin-top:14px;border-radius:var(--pip-r);overflow:hidden}
+.pip-result-row{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:9px 14px;border-bottom:1px solid var(--c-border);
+  font-size:12px;
+}
+.pip-result-row:last-child{border-bottom:none}
+.pip-result-row.ok{background:var(--c-ok-bg);color:var(--c-ok)}
+.pip-result-row.err{background:var(--c-err-bg);color:var(--c-err)}
+.pip-result-row.warn{background:var(--c-warn-bg);color:var(--c-warn)}
+.pip-result-row.info{background:var(--c-card-2);color:var(--c-t2)}
+.pip-result-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+.pip-result-badge{
+  font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;
+  background:var(--c-ok-bg);border:1px solid var(--c-ok-bd);color:var(--c-ok);
+}
+.pip-result-badge.fail{background:var(--c-err-bg);border-color:var(--c-err-bd);color:var(--c-err)}
+
+/* ── CSV mapping table ── */
+.pip-csv-table{border-collapse:collapse;width:100%;font-size:12px;margin-top:10px}
+.pip-csv-table th{
+  text-align:left;padding:7px 10px;
+  background:var(--c-card-2);border:1px solid var(--c-border);
+  font-weight:600;color:var(--c-t2);
+}
+.pip-csv-table td{
+  padding:6px 10px;border:1px solid var(--c-border);
+  background:var(--c-card);vertical-align:middle;
+}
+.pip-csv-table select{
+  width:100%;border:1px solid var(--c-border);border-radius:4px;
+  background:var(--c-card);color:var(--c-text);font-size:12px;
+  padding:4px 6px;
+}
+.pip-csv-req-badge{
+  font-size:10px;background:var(--c-err-bg);color:var(--c-err);
+  border-radius:3px;padding:1px 5px;
+}
+
+/* ── Category dropdown ── */
+.pip-cat-wrap{position:relative}
+.pip-cat-dropdown{
+  position:absolute;top:100%;left:0;right:0;z-index:200;
+  background:var(--c-card);border:1px solid var(--c-border);
+  border-radius:var(--pip-r);box-shadow:var(--c-shadow-md);
+  max-height:200px;overflow-y:auto;
+}
+.pip-cat-opt{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;cursor:pointer;font-size:13px;color:var(--c-text);
+}
+.pip-cat-opt:hover,.pip-cat-opt.active{background:var(--c-accent-bg);color:var(--c-accent)}
+.pip-cat-icon{font-size:16px}
+
+/* ── Toast ── */
+.pip-toast{
+  position:fixed;bottom:24px;right:24px;z-index:9999;
+  background:var(--c-card);border:1px solid var(--c-border);
+  border-radius:var(--pip-r);box-shadow:var(--c-shadow-md);
+  padding:12px 18px;font-size:13px;max-width:340px;
+  display:flex;align-items:flex-start;gap:10px;
+  animation:slideIn .2s ease;
+}
+.pip-toast.ok{border-color:var(--c-ok-bd);color:var(--c-ok)}
+.pip-toast.err{border-color:var(--c-err-bd);color:var(--c-err)}
+.pip-toast.warn{border-color:var(--c-warn-bd);color:var(--c-warn)}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ── Spinner ── */
+.pip-spinner{
+  display:inline-block;width:14px;height:14px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.3);border-top-color:#fff;
+  animation:spin .6s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── Separator ── */
+.pip-sep{border:none;border-top:1px solid var(--c-border);margin:18px 0}
+
+/* ── Misc ── */
+.pip-hidden{display:none!important}
+.pip-mono-block{
+  font-family:var(--pip-mono);font-size:11px;
+  background:var(--c-mono-bg);border:1px solid var(--c-border);
+  border-radius:var(--pip-r-sm);padding:8px 10px;word-break:break-all;
+  line-height:1.6;color:var(--c-text);
+}
+.pip-footer{
+  text-align:center;padding:16px;border-top:1px solid var(--c-border);
+  font-size:11px;color:var(--c-t3);margin-top:4px;
+}
+.pip-footer a{color:var(--c-t2);text-decoration:none}
+.pip-footer a:hover{color:var(--c-accent)}
+</style>
+</head>
+<body>
+
+<div class="pip-module" id="pip-module">
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="pip-header">
+  <div class="pip-brand">
+    <span class="pip-pi">π</span>
+    <div>
+      <span class="pip-brand-name" data-i18n="header.brand">PIP Studio</span>
+      <span class="pip-brand-ver">v2.2</span>
+    </div>
+  </div>
+  <div class="pip-controls">
+    <div class="pip-lang-btns">
+      <button id="lang-uk" class="active" onclick="P.setLang('uk')">UK</button>
+      <button id="lang-en" onclick="P.setLang('en')">EN</button>
+    </div>
+    <button class="pip-theme-btn" id="theme-btn" onclick="P.toggleTheme()" title="Toggle theme">🌙</button>
+  </div>
+</header>
+
+<div class="pip-inner">
+
+<!-- ══════════════ BLOCK 1: KEY GENERATOR ══════════════ -->
+<section class="pip-block" id="b1">
+  <div class="pip-block-hd">
+    <div class="pip-block-num">1</div>
+    <div class="pip-block-hd-text">
+      <h2 data-i18n="b1.title">Генератор ключів</h2>
+      <p data-i18n="b1.sub">Немає Ed25519 пари? Створіть тут безкоштовно — в браузері.</p>
+    </div>
+  </div>
+  <div class="pip-block-body">
+    <button class="pip-btn pip-btn--primary" onclick="P.generateKeys()" id="btn-gen-keys">
+      <span data-i18n="b1.btn">✦ Створити нову пару ключів</span>
+    </button>
+
+    <div id="b1-result" class="pip-hidden" style="margin-top:16px">
+      <div class="pip-row-2" style="gap:12px">
+        <div>
+          <div class="pip-key-block">
+            <label data-i18n="b1.pub-label">Публічний ключ (base64url, 32B)</label>
+            <div class="pip-key-row">
+              <span class="pip-key-val pip-mono" id="b1-pub"></span>
+              <button class="pip-copy-btn" onclick="P.copyField('b1-pub',this)" data-i18n-title="common.copy">⎘</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="pip-key-block">
+            <label data-i18n="b1.priv-label">Приватний ключ — seed (base64url, 32B)</label>
+            <div class="pip-key-row">
+              <span class="pip-key-val pip-mono blur" id="b1-priv"
+                onclick="this.classList.remove('blur')" data-i18n-title="b1.click-show"></span>
+              <button class="pip-copy-btn" onclick="P.copyPrivkey(this)" data-i18n-title="common.copy">⎘</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pip-warning-box" id="b1-warn">
+        <span data-i18n="b1.warning">⚠ Приватний ключ не зберігається. Збережіть у менеджері паролів або офлайн-нотатці.</span>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="pip-btn pip-btn--ghost pip-btn--sm" onclick="P.useKeysInCreator()" data-i18n="b1.use-in-b3">
+          Використати ці ключі у Блоці 3 →
+        </button>
+        <button class="pip-btn pip-btn--ghost pip-btn--sm" onclick="P.runSelfTest()">
+          🧪 <span data-i18n="b1.self-test">Self-test spec vectors</span>
+        </button>
+      </div>
+      <div id="b1-test-result" class="pip-hidden" style="margin-top:10px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BLOCK 2: VALIDATOR ══════════════ -->
+<section class="pip-block" id="b2">
+  <div class="pip-block-hd">
+    <div class="pip-block-num">2</div>
+    <div class="pip-block-hd-text">
+      <h2 data-i18n="b2.title">Валідатор канонічності</h2>
+      <p data-i18n="b2.sub">Pubkey, PID, або файл index.json — перевірте криптографічно.</p>
+    </div>
+  </div>
+  <div class="pip-block-body">
+    <div class="pip-field">
+      <div class="pip-label"><span data-i18n="b2.input-label">Вміст для перевірки</span></div>
+      <textarea class="pip-textarea pip-mono" id="b2-input" rows="5"
+        style="min-height:90px" data-i18n-ph="b2.placeholder"
+        placeholder="Вставте публічний ключ (43/64 символи), PID (16 символів) або весь JSON фіду..."></textarea>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px">
+      <label class="pip-btn pip-btn--ghost pip-btn--sm" style="cursor:pointer">
+        <span data-i18n="b2.upload-file">📂 або файл (.json)</span>
+        <input type="file" accept=".json" class="pip-hidden" onchange="P.loadValFile(this)">
+      </label>
+    </div>
+
+    <!-- PID extras (shown when PID detected) -->
+    <div id="b2-extras" class="pip-hidden" style="margin-bottom:14px">
+      <div class="pip-info-box" data-i18n="b2.pid-hint">
+        Для повної PID-верифікації введіть pubkey і nonce:
+      </div>
+      <div class="pip-row-2" style="margin-top:10px">
+        <div class="pip-field">
+          <label class="pip-label"><span data-i18n="b2.pubkey-label">Публічний ключ власника</span></label>
+          <input type="text" class="pip-input pip-mono" id="b2-pubkey"
+            data-validate="pubkey" oninput="P.validateField(this,'b2-pubkey-msg')"
+            data-i18n-ph="b2.pubkey-ph" placeholder="base64url або hex">
+          <small class="pip-field-msg" id="b2-pubkey-msg"></small>
+        </div>
+        <div class="pip-field">
+          <label class="pip-label"><span data-i18n="b2.nonce-label">Product nonce</span></label>
+          <input type="text" class="pip-input pip-mono" id="b2-nonce"
+            data-i18n-ph="b2.nonce-ph" placeholder="product:001">
+        </div>
+      </div>
+    </div>
+
+    <button class="pip-btn pip-btn--primary" onclick="P.runValidation()" id="btn-validate">
+      <span data-i18n="b2.btn">🔍 Перевірити</span>
+    </button>
+    <div id="b2-result" class="pip-hidden" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- ══════════════ BLOCK 3: PID CREATOR ══════════════ -->
+<section class="pip-block" id="b3">
+  <div class="pip-block-hd">
+    <div class="pip-block-num">3</div>
+    <div class="pip-block-hd-text">
+      <h2 data-i18n="b3.title">Створити ПІД</h2>
+      <p data-i18n="b3.sub">Підписаний фід + ZIP-пакет для розгортання.</p>
+    </div>
+  </div>
+  <div class="pip-block-body">
+
+    <!-- Feed continuation loader -->
+    <div id="b3-feed-zone" style="margin-bottom:18px">
+      <div class="pip-dropzone" id="b3-feed-dz"
+        ondragover="event.preventDefault();this.classList.add('drag-over')"
+        ondragleave="this.classList.remove('drag-over')"
+        ondrop="P.handleFeedDrop(event)">
+        <span class="dz-icon">📁</span>
+        <div data-i18n="b3.feed-drop">Перетягніть index.json щоб продовжити існуючий фід (необов'язково)</div>
+        <label class="dz-btn">
+          <span data-i18n="b3.feed-browse">або оберіть файл</span>
+          <input type="file" accept=".json" class="pip-hidden" onchange="P.loadFeedFile(this)">
+        </label>
+      </div>
+      <div id="b3-feed-status" class="pip-hidden"></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="pip-tab-nav">
+      <button class="pip-tab-btn active" data-tab="manual" onclick="P.switchTab('manual')" data-i18n="b3.tab-manual">✏️ Вручну</button>
+      <button class="pip-tab-btn" data-tab="auto" onclick="P.switchTab('auto')" data-i18n="b3.tab-auto">⚡ Авто (CSV)</button>
+    </div>
+
+    <!-- ── TAB: MANUAL ── -->
+    <div class="pip-tab-pane active" id="tab-manual">
+
+      <!-- Global category selector -->
+      <div class="pip-field" style="margin-bottom:18px">
+        <label class="pip-label">
+          <span data-i18n="b3.cat-label">Категорія для нових карток</span>
+        </label>
+        <div class="pip-cat-wrap">
+          <input type="text" class="pip-input" id="b3-cat-search"
+            autocomplete="off" data-i18n-ph="b3.cat-ph" placeholder="Пошук категорії..."
+            oninput="P.filterCat(this.value)" onfocus="P.showCatDd()" onblur="P.hideCatDd()">
+          <div class="pip-cat-dropdown pip-hidden" id="b3-cat-dd"></div>
+          <input type="hidden" id="b3-cat-val" value="general">
+        </div>
+      </div>
+
+      <!-- Products list -->
+      <div id="b3-products"></div>
+
+      <!-- Add product button -->
+      <button class="pip-btn pip-btn--ghost" onclick="P.addProduct()" style="width:100%;margin-bottom:18px">
+        <span data-i18n="b3.add-product">+ Додати ще один товар</span>
+      </button>
+
+      <hr class="pip-sep">
+
+      <!-- Roles -->
+      <div class="pip-field" style="margin-bottom:14px">
+        <label class="pip-label"><span data-i18n="b3.roles-label">Роль у ланцюжку постачань</span></label>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;padding:10px 14px;background:var(--c-card-2);border:1px solid var(--c-border);border-radius:var(--pip-r)">
+          <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;user-select:none">
+            <input type="checkbox" id="role-creator" value="creator" checked onchange="P.onRoleChange()">
+            <span data-i18n="b3.role-creator">Творець / Автор</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;user-select:none">
+            <input type="checkbox" id="role-manufacturer" value="manufacturer" onchange="P.onRoleChange()">
+            <span data-i18n="b3.role-manufacturer">Виробник</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;user-select:none">
+            <input type="checkbox" id="role-dealer" value="dealer" onchange="P.onRoleChange()">
+            <span data-i18n="b3.role-dealer">Ділер / Перекупник</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Anchor domain (visible only when Manufacturer checked) -->
+      <div class="pip-field pip-hidden" id="b3-anchor-wrap" style="margin-bottom:14px">
+        <label class="pip-label">
+          <span data-i18n="b3.anchor-domain-label">Юридичний якір — домен виробника</span>
+        </label>
+        <input type="text" class="pip-input pip-mono" id="b3-anchor-domain"
+          data-validate="domain" oninput="P.validateField(this,'b3-anchor-msg')"
+          data-i18n-ph="b3.anchor-domain-ph" placeholder="floksi.ua" maxlength="253">
+        <small class="pip-field-msg" id="b3-anchor-msg"></small>
+        <small class="pip-hint-text" data-i18n="b3.anchor-domain-hint">Домен, де лежить DNS TXT запис з pip:pubkey</small>
+      </div>
+
+      <!-- Feed URL (optional) -->
+      <div class="pip-field">
+        <label class="pip-label">
+          <span data-i18n="b3.feed-url-label">URL де буде опублікований фід (pip:feed_url)</span>
+        </label>
+        <input type="url" class="pip-input pip-mono" id="b3-feed-url"
+          data-i18n-ph="b3.feed-url-ph"
+          placeholder="https://yourdomain.ua/.well-known/pip/index.json">
+        <small class="pip-hint-text" data-i18n="b3.feed-url-hint">Необов'язково. За стандартом: /.well-known/pip/index.json</small>
+      </div>
+
+      <!-- Private key -->
+      <div class="pip-field">
+        <label class="pip-label">
+          <span data-i18n="b3.privkey-label">Приватний ключ (seed, base64url 43 символи)</span>
+          <span class="pip-req">*</span>
+        </label>
+        <input type="password" class="pip-input pip-mono" id="b3-privkey"
+          data-validate="privkey" oninput="P.validateField(this,'b3-privkey-msg');P.updatePIDPreviews()"
+          data-i18n-ph="b3.privkey-ph" placeholder="Вставте приватний ключ або використайте Блок 1">
+        <small class="pip-field-msg" id="b3-privkey-msg"></small>
+      </div>
+
+      <button class="pip-btn pip-btn--primary pip-btn--lg" id="btn-gen-zip" onclick="P.generateZIP()">
+        <span data-i18n="b3.gen-zip">⬇ Згенерувати PIP-пакет (.zip)</span>
+      </button>
+
+      <hr class="pip-sep" style="margin-top:14px">
+
+      <!-- Publish to server -->
+      <div class="pip-field">
+        <label class="pip-label">
+          <span data-i18n="b3.publish-url-label">URL для публікації (POST index.json)</span>
+        </label>
+        <input type="url" class="pip-input pip-mono" id="b3-publish-url"
+          data-validate="url" oninput="P.validateField(this,'b3-publish-url-msg')"
+          data-i18n-ph="b3.publish-url-ph"
+          placeholder="https://yourserver.ua/api/pip/upload">
+        <small class="pip-field-msg" id="b3-publish-url-msg"></small>
+        <div class="pip-warning-box" style="margin-top:8px;font-size:11px" data-i18n="b3.publish-cors-warn">
+          ⚠ CORS: якщо сервер не налаштовано — запит буде заблоковано браузером.
+        </div>
+      </div>
+      <button class="pip-btn pip-btn--ghost pip-btn--lg" id="btn-publish" onclick="P.publishFeed()" style="margin-top:8px">
+        <span data-i18n="b3.publish-btn">🌐 Опублікувати на сервері</span>
+      </button>
+      <div id="b3-publish-result" class="pip-hidden pip-result" style="margin-top:10px"></div>
+    </div>
+
+    <!-- ── TAB: AUTO/CSV ── -->
+    <div class="pip-tab-pane" id="tab-auto">
+      <div class="pip-dropzone" id="b3-csv-dz"
+        ondragover="event.preventDefault();this.classList.add('drag-over')"
+        ondragleave="this.classList.remove('drag-over')"
+        ondrop="P.handleCSVDrop(event)">
+        <span class="dz-icon">📊</span>
+        <div data-i18n="b3.csv-drop">Перетягніть CSV або XML (Prom.ua) файл</div>
+        <label class="dz-btn">
+          <span data-i18n="b3.csv-browse">Оберіть файл</span>
+          <input type="file" accept=".csv,.xml,.tsv" class="pip-hidden" onchange="P.loadCSV(this)">
+        </label>
+      </div>
+
+      <div id="b3-csv-map" class="pip-hidden" style="margin-top:16px">
+        <h3 data-i18n="b3.csv-map-title">Зіставлення полів</h3>
+        <div class="pip-info-box" data-i18n="b3.csv-map-hint">
+          Виберіть колонку з вашого файлу для кожного PIP-поля.
+        </div>
+        <div style="overflow-x:auto;margin-top:10px">
+          <table class="pip-csv-table" id="b3-csv-table"></table>
+        </div>
+      </div>
+
+      <div id="b3-csv-generate" class="pip-hidden" style="margin-top:16px">
+        <hr class="pip-sep">
+        <div class="pip-field">
+          <label class="pip-label">
+            <span data-i18n="b3.privkey-label">Приватний ключ</span><span class="pip-req">*</span>
+          </label>
+          <input type="password" class="pip-input pip-mono" id="b3-csv-privkey"
+            data-validate="privkey" oninput="P.validateField(this,'b3-csv-privkey-msg')"
+            data-i18n-ph="b3.privkey-ph" placeholder="base64url seed">
+          <small class="pip-field-msg" id="b3-csv-privkey-msg"></small>
+        </div>
+        <button class="pip-btn pip-btn--primary pip-btn--lg" onclick="P.convertCSV()" id="btn-csv-convert">
+          <span data-i18n="b3.csv-convert">⬇ Конвертувати та завантажити ZIP</span>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- end block-body -->
+</section>
+
+<div class="pip-footer">
+  <span data-i18n="footer.spec">Специфікація:</span>
+  <a href="https://openpip.org/spec" target="_blank">openpip.org/spec</a>
+  &nbsp;·&nbsp; PIP v2.2 &nbsp;·&nbsp; Ed25519 + SHA-256 + Base58
+  &nbsp;·&nbsp; π = 3.14159265358979…
+  &nbsp;·&nbsp; <a href="./openpip-docs.html">Developer Docs</a>
+  &nbsp;·&nbsp; <a href="./openpip-dealer.html">Dealer Guide</a>
+</div>
+
+</div><!-- end pip-inner -->
+
+<!-- Toast -->
+<div class="pip-toast pip-hidden" id="pip-toast"></div>
+
+<!-- Schema.org datalist for custom fields -->
+<datalist id="pip-schema-opts">
+  <option value="color"><option value="material"><option value="gtin">
+  <option value="mpn"><option value="hs_code"><option value="weight_g">
+  <option value="length_mm"><option value="width_mm"><option value="height_mm">
+  <option value="country_of_origin"><option value="battery_capacity">
+  <option value="voltage"><option value="power_w"><option value="frequency_band">
+  <option value="release_date"><option value="parent_pid">
+</datalist>
+
+</div><!-- end pip-module -->
+
+<script>
+/* ================================================================
+   PIP Studio — Main Script
+   Spec: PIP v2.2 | Cryptography: Ed25519 / SHA-256 / Base58
+   All crypto runs in browser, no server involved.
+================================================================ */
+
+// ════════════════════════════════════════════════════════════
+// CONSTANTS
+// ════════════════════════════════════════════════════════════
+const PIP_CONSTANT = "3.14159265358979323846264338327950288";
+const PROTOCOL_ID  = "pip/1.0/db8dc559";
+const GENESIS_HASH = "sha256:" + "0".repeat(64);
+const BASE58_ALPHA = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+// §23.3 — UNSIGNED set (single source of truth, mirrors reference SIGNING_EXCLUDED).
+// signed payload = record MINUS these keys. Producers add only these outside the signature.
+const SIGNING_EXCLUDED = new Set(["pip:signature","pip:signed_at","pip:feed_hash","pip:feed_url","pip:transfer_from","pip:roles","offers"]);
+
+// ════════════════════════════════════════════════════════════
+// I18N
+// ════════════════════════════════════════════════════════════
+const LANG_DEFAULTS = {
+  uk:{currency:'UAH',locale:'uk-UA'},
+  en:{currency:'USD',locale:'en-US'},
+  pl:{currency:'PLN',locale:'pl-PL'},
+  de:{currency:'EUR',locale:'de-DE'},
+  fr:{currency:'EUR',locale:'fr-FR'},
+};
+
+const T = {
+uk:{
+  'page.title':'PIP Studio — Каса самообслуговування',
+  'header.brand':'PIP Studio',
+  'b1.title':'Генератор ключів','b1.sub':'Немає Ed25519 пари? Створіть тут — у браузері.',
+  'b1.btn':'✦ Створити нову пару ключів',
+  'b1.pub-label':'Публічний ключ (base64url, 32B)',
+  'b1.priv-label':'Приватний ключ — seed (base64url, 32B)',
+  'b1.click-show':'Клікніть щоб показати',
+  'b1.warning':'⚠ Ключ не зберігається на сервері. Збережіть у менеджері паролів або офлайн.',
+  'b1.use-in-b3':'Використати ці ключі у Блоці 3 →',
+  'b1.self-test':'Self-test spec vectors',
+  'b2.title':'Валідатор канонічності','b2.sub':'Pubkey, PID, або index.json — перевірте криптографічно.',
+  'b2.input-label':'Вміст для перевірки',
+  'b2.placeholder':'Вставте публічний ключ (43/64 символи), PID (16 символів) або JSON фіду...',
+  'b2.upload-file':'📂 або файл (.json)',
+  'b2.pid-hint':'Для повної PID-верифікації введіть pubkey і nonce:',
+  'b2.pubkey-label':'Публічний ключ власника','b2.pubkey-ph':'base64url або hex',
+  'b2.nonce-label':'Product nonce','b2.nonce-ph':'product:001',
+  'b2.btn':'🔍 Перевірити',
+  'b3.title':'Створити ПІД','b3.sub':'Підписаний фід + ZIP-пакет для розгортання.',
+  'b3.feed-drop':'Перетягніть index.json щоб продовжити існуючий фід (необов\'язково)',
+  'b3.feed-browse':'або оберіть файл',
+  'b3.tab-manual':'✏️ Вручну','b3.tab-auto':'⚡ Авто (CSV)',
+  'b3.cat-label':'Категорія для нових карток',
+  'b3.cat-ph':'Пошук категорії... (одяг, електроніка...)',
+  'b3.add-product':'+ Додати ще один товар',
+  'b3.feed-url-label':'URL де буде опублікований фід (pip:feed_url)',
+  'b3.feed-url-ph':'https://yourdomain.ua/.well-known/pip/index.json',
+  'b3.feed-url-hint':'Необов\'язково. За стандартом: /.well-known/pip/index.json',
+  'b3.privkey-label':'Приватний ключ (seed, base64url 43 символи)',
+  'b3.privkey-ph':'Вставте приватний ключ або використайте Блок 1',
+  'b3.gen-zip':'⬇ Згенерувати PIP-пакет (.zip)',
+  'b3.csv-drop':'Перетягніть CSV або XML (Prom.ua) файл',
+  'b3.csv-browse':'Оберіть файл',
+  'b3.csv-map-title':'Зіставлення полів',
+  'b3.csv-map-hint':'Виберіть колонку з вашого файлу для кожного PIP-поля.',
+  'b3.csv-convert':'⬇ Конвертувати та завантажити ZIP',
+  'b3.nonce-label':'Nonce (унікальний рядок для PID)','b3.nonce-ph':'product:001',
+  'b3.nonce-auto':'⟳ Авто','b3.cat-field-label':'Категорія',
+  'b3.pid-preview':'PID: —',
+  'b3.product-n':'Товар','b3.remove':'✕',
+  'b3.dup-enable':'Дублювати в нові картки','b3.dup-disable':'Не дублювати',
+  'b3.add-field':'+ Поле','b3.custom-field-ph':'Додати поле: color, hs_code...',
+  'b3.feed-loaded':'Фід завантажено: {n} товарів, останній seq={seq}',
+  'b3.feed-clear':'✕',
+  'field.nonce':'Nonce','field.category':'Категорія',
+  'field.name':'Назва','field.description':'Опис',
+  'field.brand':'Бренд','field.price':'Рекомендована ціна (MSRP)','field.currency':'Валюта',
+  'field.sku':'SKU (артикул)','field.availability':'Наявність',
+  'field.image_url':'URL фото','field.color':'Колір',
+  'field.material':'Матеріал','field.gtin':'GTIN / EAN / UPC',
+  'field.mpn':'MPN (арт. виробника)','field.weight_g':'Вага (г)',
+  'field.length_mm':'Довжина (мм)','field.width_mm':'Ширина (мм)',
+  'field.height_mm':'Висота (мм)','field.country_of_origin':'Країна (ISO)',
+  'field.hs_code':'HS Code (митний)',
+  'field.condition':'Стан товару',
+  'field.link':'URL сторінки товару',
+  'field.gender':'Стать',
+  'field.age_group':'Вікова група',
+  'field.size':'Розмір',
+  'field.size_system':'Система розмірів',
+  'field.ph.nonce':'product:001 або zucchini-red-2026',
+  'field.ph.name':'Назва товару','field.ph.description':'Опис товару',
+  'field.ph.brand':'Назва бренду','field.ph.price':'350',
+  'field.ph.sku':'SKU-001','field.ph.image_url':'https://domain.ua/img/product.jpg',
+  'field.ph.color':'RED','field.ph.material':'CERAMIC',
+  'field.ph.gtin':'4820000000001','field.ph.mpn':'ART-001',
+  'field.ph.weight_g':'250','field.ph.length_mm':'120',
+  'field.ph.width_mm':'80','field.ph.height_mm':'80',
+  'field.ph.country_of_origin':'UA','field.ph.hs_code':'6913100000',
+  'field.hint.color':'Канонічно: RED, BLUE, BLACK, WHITE, GREEN...',
+  'field.hint.country_of_origin':'ISO 3166-1: UA, PL, DE, CN, US...',
+  'field.hint.gtin':'EAN-8, UPC-12, EAN-13 або ITF-14',
+  'field.ph.link':'https://domain.ua/products/my-product',
+  'field.ph.size':'40 або XL або M/L',
+  'opt.instock':'В наявності','opt.outofstock':'Немає','opt.preorder':'Передзамовлення',
+  'opt.new':'Новий','opt.refurbished':'Відновлений','opt.used':'Б/У',
+  'opt.male':'Чоловічий','opt.female':'Жіночий','opt.unisex':'Унісекс',
+  'opt.adult':'Дорослий','opt.kids':'Діти','opt.infant':'Немовля','opt.newborn':'Новонароджений',
+  'opt.eu':'EU','opt.us':'US','opt.uk':'UK','opt.it':'IT','opt.fr':'FR','opt.de':'DE','opt.jp':'JP','opt.au':'AU',
+  'b3.roles-label':'Роль у ланцюжку постачань',
+  'b3.role-creator':'Творець / Автор',
+  'b3.role-manufacturer':'Виробник',
+  'b3.role-dealer':'Ділер / Перекупник',
+  'b3.anchor-domain-label':'Юридичний якір — домен виробника',
+  'b3.anchor-domain-ph':'floksi.ua',
+  'b3.anchor-domain-hint':'Домен, де за стандартом лежить DNS TXT запис з pip:pubkey',
+  'b3.publish-url-label':'URL для публікації (POST index.json)',
+  'b3.publish-url-ph':'https://yourserver.ua/api/pip/upload',
+  'b3.publish-btn':'🌐 Опублікувати на сервері',
+  'b3.publish-cors-warn':'⚠ CORS: якщо сервер не налаштовано — запит буде заблоковано браузером.',
+  'b3.custom-free-ph':'Значення кастомного поля...',
+  'toast.publish-ok':'✓ Опубліковано!',
+  'toast.publish-err':'✗ Публікація не вдалась (перевірте CORS)',
+  'validate.domain.err':'✗ Домен: тільки латиниця, цифри, крапки, дефіси',
+  'validate.domain.ok':'✓ Домен OK',
+  'validate.custom-key.err':'✗ Ключ: тільки a-z, 0-9, _ (1–50 символів)',
+  'validate.custom-key.ok':'✓',
+  'cat.general':'📦 Загальний продукт','cat.clothing':'👕 Одяг',
+  'cat.footwear':'👟 Взуття','cat.electronics':'📱 Електроніка',
+  'cat.furniture':'🪑 Меблі','cat.food':'🍎 Продукти харчування',
+  'cat.cosmetics':'💄 Косметика','cat.toys':'🧸 Іграшки',
+  'cat.books':'📚 Книги','cat.art':'🎨 Мистецтво / Handmade',
+  'cat.tools':'🔧 Інструменти','cat.automotive':'🚗 Автотовари',
+  'cat.sports':'⚽ Спорт','cat.health':'💊 Здоров\'я',
+  'cat.pets':'🐾 Товари для тварин','cat.garden':'🌱 Сад',
+  'cat.jewelry':'💍 Ювелірні вироби','cat.office':'📎 Канцелярія',
+  'cat.musical':'🎸 Музичні інструменти',
+  'common.copy':'Копіювати','common.copied':'✓ Скопійовано',
+  'validate.required':'Обов\'язкове поле',
+  'validate.pubkey.ok':'✓ Ed25519 pubkey (32B)',
+  'validate.pubkey.err':'✗ Невірна довжина. Ed25519: 43/44 (base64url) або 64 (hex)',
+  'validate.privkey.ok':'✓ Приватний ключ (seed 32B)',
+  'validate.privkey.err':'✗ Невірний ключ. Seed = 43 символи base64url',
+  'validate.nonce.err':'✗ Nonce порожній або містить зайві пробіли',
+  'validate.nonce.ok':'✓ Nonce OK',
+  'validate.gtin.err.chars':'✗ GTIN: тільки цифри',
+  'validate.gtin.err.len':'✗ GTIN: 8, 12, 13 або 14 цифр. Зараз: {n}',
+  'validate.gtin.err.luhn':'✗ GTIN: контрольна цифра невірна (Luhn)',
+  'validate.gtin.ok':'✓ {type} — формат коректний',
+  'validate.price.err':'✗ Ціна: позитивне число, макс. 2 знаки після коми',
+  'validate.price.ok':'✓ Ціна OK',
+  'validate.iso.err':'✗ ISO 3166-1: два великі латинські символи (UA, PL, DE...)',
+  'validate.iso.ok':'✓ {v}',
+  'validate.url.err':'✗ Невірний URL. Має починатись з https://',
+  'validate.url.ok':'✓ URL OK',
+  'validate.pid.ok':'✓ PID формат (Base58, 16 символів)',
+  'validate.pid.err.len':'✗ PID: 16 символів. Зараз: {n}',
+  'validate.pid.err.chars':'✗ Заборонені символи Base58: {chars}. Base58 не містить: 0, O, I, l',
+  'toast.keygen-ok':'✓ Ключову пару згенеровано!',
+  'toast.zip-ok':'✓ ZIP-пакет готово!',
+  'toast.csv-ok':'✓ CSV конвертовано!',
+  'toast.copy-ok':'✓ Скопійовано',
+  'toast.need-privkey':'✗ Введіть приватний ключ',
+  'toast.no-products':'✗ Немає товарів',
+  'toast.fill-nonces':'✗ Заповніть nonce для всіх товарів',
+  'footer.spec':'Специфікація:',
+  // §32.3 lifecycle: draft | active | pending_transfer | deprecated | archived
+  // Note: revoked is NOT a valid pip:status value in PIP v2.2
+  'badge.inv':'Інваріантне поле — не змінюється після публікації',
+  'badge.msrp':'Рекомендована ціна (MSRP) — підписана, але оновлювана (§6.4)',
+  'badge.dealer':'Поле дилерського лістингу — НЕ підписане виробником, іде в offers (§6.3/§10)',
+},
+en:{
+  'page.title':'PIP Studio — Self-Service Checkout',
+  'header.brand':'PIP Studio',
+  'b1.title':'Key Generator','b1.sub':'No Ed25519 pair? Generate one here — in the browser.',
+  'b1.btn':'✦ Generate new key pair',
+  'b1.pub-label':'Public key (base64url, 32B)',
+  'b1.priv-label':'Private key — seed (base64url, 32B)',
+  'b1.click-show':'Click to reveal',
+  'b1.warning':'⚠ Private key is never sent to any server. Save it in a password manager or offline.',
+  'b1.use-in-b3':'Use these keys in Block 3 →',
+  'b1.self-test':'Self-test spec vectors',
+  'b2.title':'Canonicity Validator','b2.sub':'Pubkey, PID, or index.json — verify cryptographically.',
+  'b2.input-label':'Content to verify',
+  'b2.placeholder':'Paste a public key (43/64 chars), PID (16 chars), or a full feed JSON...',
+  'b2.upload-file':'📂 or upload file (.json)',
+  'b2.pid-hint':'For full PID verification enter pubkey and nonce:',
+  'b2.pubkey-label':'Owner public key','b2.pubkey-ph':'base64url or hex',
+  'b2.nonce-label':'Product nonce','b2.nonce-ph':'product:001',
+  'b2.btn':'🔍 Validate',
+  'b3.title':'Create PID','b3.sub':'Signed feed + ZIP package ready for deployment.',
+  'b3.feed-drop':'Drop index.json here to continue an existing feed (optional)',
+  'b3.feed-browse':'or choose file',
+  'b3.tab-manual':'✏️ Manual','b3.tab-auto':'⚡ Auto (CSV)',
+  'b3.cat-label':'Category for new cards',
+  'b3.cat-ph':'Search category... (clothing, electronics...)',
+  'b3.add-product':'+ Add another product',
+  'b3.feed-url-label':'URL where the feed will be published (pip:feed_url)',
+  'b3.feed-url-ph':'https://yourdomain.ua/.well-known/pip/index.json',
+  'b3.feed-url-hint':'Optional. Default: /.well-known/pip/index.json',
+  'b3.privkey-label':'Private key (seed, base64url 43 chars)',
+  'b3.privkey-ph':'Paste private key or use Block 1',
+  'b3.gen-zip':'⬇ Generate PIP Package (.zip)',
+  'b3.csv-drop':'Drop CSV or XML (Prom.ua) file here',
+  'b3.csv-browse':'Choose file',
+  'b3.csv-map-title':'Field mapping',
+  'b3.csv-map-hint':'Select the column from your file for each PIP field.',
+  'b3.csv-convert':'⬇ Convert and download ZIP',
+  'b3.nonce-label':'Nonce (unique string for PID)','b3.nonce-ph':'product:001',
+  'b3.nonce-auto':'⟳ Auto','b3.cat-field-label':'Category',
+  'b3.pid-preview':'PID: —',
+  'b3.product-n':'Product','b3.remove':'✕',
+  'b3.dup-enable':'Duplicate to new cards','b3.dup-disable':'Do not duplicate',
+  'b3.add-field':'+ Field','b3.custom-field-ph':'Add field: color, hs_code...',
+  'b3.feed-loaded':'Feed loaded: {n} products, last seq={seq}',
+  'b3.feed-clear':'✕',
+  'field.nonce':'Nonce','field.category':'Category',
+  'field.name':'Name','field.description':'Description',
+  'field.brand':'Brand','field.price':'Suggested price (MSRP)','field.currency':'Currency',
+  'field.sku':'SKU','field.availability':'Availability',
+  'field.image_url':'Image URL','field.color':'Color',
+  'field.material':'Material','field.gtin':'GTIN / EAN / UPC',
+  'field.mpn':'MPN (manufacturer part no.)','field.weight_g':'Weight (g)',
+  'field.length_mm':'Length (mm)','field.width_mm':'Width (mm)',
+  'field.height_mm':'Height (mm)','field.country_of_origin':'Country (ISO)',
+  'field.hs_code':'HS Code (customs)',
+  'field.condition':'Condition',
+  'field.link':'Product page URL',
+  'field.gender':'Gender',
+  'field.age_group':'Age group',
+  'field.size':'Size',
+  'field.size_system':'Size system',
+  'field.ph.nonce':'product:001 or zucchini-red-2026',
+  'field.ph.name':'Product name','field.ph.description':'Product description',
+  'field.ph.brand':'Brand name','field.ph.price':'19.99',
+  'field.ph.sku':'SKU-001','field.ph.image_url':'https://domain.com/img/product.jpg',
+  'field.ph.color':'RED','field.ph.material':'CERAMIC',
+  'field.ph.gtin':'4820000000001','field.ph.mpn':'ART-001',
+  'field.ph.weight_g':'250','field.ph.length_mm':'120',
+  'field.ph.width_mm':'80','field.ph.height_mm':'80',
+  'field.ph.country_of_origin':'UA','field.ph.hs_code':'6913100000',
+  'field.hint.color':'Canonical: RED, BLUE, BLACK, WHITE, GREEN...',
+  'field.hint.country_of_origin':'ISO 3166-1: UA, PL, DE, CN, US...',
+  'field.hint.gtin':'EAN-8, UPC-12, EAN-13 or ITF-14',
+  'field.ph.link':'https://domain.com/products/my-product',
+  'field.ph.size':'40 or XL or M/L',
+  'opt.instock':'In Stock','opt.outofstock':'Out of Stock','opt.preorder':'Pre-order',
+  'opt.new':'New','opt.refurbished':'Refurbished','opt.used':'Used',
+  'opt.male':'Male','opt.female':'Female','opt.unisex':'Unisex',
+  'opt.adult':'Adult','opt.kids':'Kids','opt.infant':'Infant','opt.newborn':'Newborn',
+  'opt.eu':'EU','opt.us':'US','opt.uk':'UK','opt.it':'IT','opt.fr':'FR','opt.de':'DE','opt.jp':'JP','opt.au':'AU',
+  'b3.roles-label':'Role in supply chain',
+  'b3.role-creator':'Creator / Author',
+  'b3.role-manufacturer':'Manufacturer',
+  'b3.role-dealer':'Dealer / Reseller',
+  'b3.anchor-domain-label':'Legal anchor — manufacturer domain',
+  'b3.anchor-domain-ph':'example.com',
+  'b3.anchor-domain-hint':'Domain where the DNS TXT record with pip:pubkey must be published',
+  'b3.publish-url-label':'Publish URL (POST index.json)',
+  'b3.publish-url-ph':'https://yourserver.com/api/pip/upload',
+  'b3.publish-btn':'🌐 Publish to server',
+  'b3.publish-cors-warn':'⚠ CORS: if server is not configured — the request will be blocked by the browser.',
+  'b3.custom-free-ph':'Custom field value...',
+  'toast.publish-ok':'✓ Published!',
+  'toast.publish-err':'✗ Publish failed (check CORS)',
+  'validate.domain.err':'✗ Domain: only Latin letters, digits, dots, hyphens',
+  'validate.domain.ok':'✓ Domain OK',
+  'validate.custom-key.err':'✗ Key: only a-z, 0-9, _ (1–50 chars)',
+  'validate.custom-key.ok':'✓',
+  'cat.general':'📦 General product','cat.clothing':'👕 Clothing',
+  'cat.footwear':'👟 Footwear','cat.electronics':'📱 Electronics',
+  'cat.furniture':'🪑 Furniture','cat.food':'🍎 Food',
+  'cat.cosmetics':'💄 Cosmetics','cat.toys':'🧸 Toys',
+  'cat.books':'📚 Books','cat.art':'🎨 Art / Handmade',
+  'cat.tools':'🔧 Tools','cat.automotive':'🚗 Automotive',
+  'cat.sports':'⚽ Sports','cat.health':'💊 Health',
+  'cat.pets':'🐾 Pets','cat.garden':'🌱 Garden',
+  'cat.jewelry':'💍 Jewelry','cat.office':'📎 Office',
+  'cat.musical':'🎸 Musical instruments',
+  'common.copy':'Copy','common.copied':'✓ Copied',
+  'validate.required':'Required field',
+  'validate.pubkey.ok':'✓ Ed25519 pubkey (32B)',
+  'validate.pubkey.err':'✗ Invalid length. Ed25519: 43/44 (base64url) or 64 (hex)',
+  'validate.privkey.ok':'✓ Private key (seed 32B)',
+  'validate.privkey.err':'✗ Invalid key. Seed = 43 chars base64url',
+  'validate.nonce.err':'✗ Nonce is empty or has leading/trailing spaces',
+  'validate.nonce.ok':'✓ Nonce OK',
+  'validate.gtin.err.chars':'✗ GTIN: digits only',
+  'validate.gtin.err.len':'✗ GTIN: 8, 12, 13 or 14 digits. Got: {n}',
+  'validate.gtin.err.luhn':'✗ GTIN: check digit invalid (Luhn)',
+  'validate.gtin.ok':'✓ {type} — format OK',
+  'validate.price.err':'✗ Price: positive number, max 2 decimal places',
+  'validate.price.ok':'✓ Price OK',
+  'validate.iso.err':'✗ ISO 3166-1: two uppercase Latin letters (UA, PL, DE...)',
+  'validate.iso.ok':'✓ {v}',
+  'validate.url.err':'✗ Invalid URL. Must start with https://',
+  'validate.url.ok':'✓ URL OK',
+  'validate.pid.ok':'✓ PID format (Base58, 16 chars)',
+  'validate.pid.err.len':'✗ PID: 16 chars required. Got: {n}',
+  'validate.pid.err.chars':'✗ Invalid Base58 chars: {chars}. Base58 excludes: 0, O, I, l',
+  'toast.keygen-ok':'✓ Key pair generated!',
+  'toast.zip-ok':'✓ ZIP package ready!',
+  'toast.csv-ok':'✓ CSV converted!',
+  'toast.copy-ok':'✓ Copied',
+  'toast.need-privkey':'✗ Enter private key',
+  'toast.no-products':'✗ No products',
+  'toast.fill-nonces':'✗ Fill nonce for all products',
+  'footer.spec':'Spec:',
+  'badge.inv':'Invariant — cannot change after publishing',
+  'badge.msrp':'Suggested price (MSRP) — signed but updatable (§6.4)',
+  'badge.dealer':'Dealer listing field — NOT signed by manufacturer, goes to offers (§6.3/§10)',
+},
+};
+
+function tx(key,vars){
+  let s=T[P._lang]?.[key]||T.uk[key]||key;
+  if(vars)Object.keys(vars).forEach(k=>{s=s.replace('{'+k+'}',vars[k])});
+  return s;
+}
+
+// ════════════════════════════════════════════════════════════
+// CATEGORIES & FIELD DEFINITIONS
+// ════════════════════════════════════════════════════════════
+const CATS = [
+  {id:'general',    fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url']},
+  {id:'clothing',   fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','color','material','gender','age_group','size','size_system','gtin','weight_g','country_of_origin']},
+  {id:'footwear',   fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','color','material','gender','age_group','size','size_system','gtin','country_of_origin']},
+  {id:'electronics',fields:['name','description','brand','mpn','price','currency','sku','availability','condition','link','image_url','gtin','weight_g','length_mm','width_mm','height_mm','country_of_origin']},
+  {id:'furniture',  fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','material','color','weight_g','length_mm','width_mm','height_mm']},
+  {id:'food',       fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','gtin','weight_g','country_of_origin']},
+  {id:'cosmetics',  fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','gtin','weight_g','country_of_origin']},
+  {id:'toys',       fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','age_group','gtin','weight_g','country_of_origin']},
+  {id:'books',      fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','mpn']},
+  {id:'art',        fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','material','color','weight_g','length_mm','width_mm','height_mm']},
+  {id:'tools',      fields:['name','description','brand','mpn','price','currency','sku','availability','condition','link','image_url','gtin','weight_g','country_of_origin']},
+  {id:'automotive', fields:['name','description','brand','mpn','price','currency','sku','availability','condition','link','image_url','gtin','weight_g','country_of_origin']},
+  {id:'sports',     fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','color','material','gender','age_group','size','weight_g','gtin']},
+  {id:'health',     fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','gtin','weight_g','country_of_origin']},
+  {id:'pets',       fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','weight_g','gtin','country_of_origin']},
+  {id:'garden',     fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','weight_g','gtin','country_of_origin']},
+  {id:'jewelry',    fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','material','color','weight_g','gtin','country_of_origin']},
+  {id:'office',     fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','gtin','weight_g']},
+  {id:'musical',    fields:['name','description','brand','price','currency','sku','availability','condition','link','image_url','material','color','weight_g','gtin','country_of_origin']},
+];
+
+// spec:  'invariant' (signed, VID-locked) | 'localized' (signed text/images)
+//      |  'commerce' (signed MSRP, updatable) | 'dealer' (UNSIGNED owner offer, §6.3/§10)
+// 'out' = output key when it differs from the field id (price→suggested_price).
+const FDEFS = {
+  name:             {type:'text',    spec:'localized', required:true},
+  description:      {type:'textarea',spec:'localized'},
+  brand:            {type:'text',    spec:'invariant'},
+  // MSRP → signed `commerce` object (NOT invariant): updatable without a VID change (spec §6.4).
+  price:            {type:'number',  spec:'commerce', out:'suggested_price', min:0, step:'0.01', validate:'price'},
+  currency:         {type:'select',  spec:'commerce', out:'price_currency', options:['UAH','USD','EUR','PLN','GBP','CHF']},
+  // Dealer/offer fields → UNSIGNED owner offer (spec §6.3/§10), never in the manufacturer signature.
+  sku:              {type:'text',    spec:'dealer'},
+  availability:     {type:'select',  spec:'dealer', options:['InStock','OutOfStock','PreOrder']},
+  // image_url → signed localized.images[] (manufacturer's canonical media, spec §15.1)
+  image_url:        {type:'url',     spec:'localized',  validate:'url'},
+  color:            {type:'text',    spec:'invariant', ucase:true},
+  material:         {type:'text',    spec:'invariant', ucase:true},
+  gtin:             {type:'text',    spec:'invariant', validate:'gtin'},
+  mpn:              {type:'text',    spec:'invariant'},
+  weight_g:         {type:'number',  spec:'invariant', min:0, step:'1'},
+  length_mm:        {type:'number',  spec:'invariant', min:0, step:'1'},
+  width_mm:         {type:'number',  spec:'invariant', min:0, step:'1'},
+  height_mm:        {type:'number',  spec:'invariant', min:0, step:'1'},
+  country_of_origin:{type:'text',    spec:'invariant', maxlen:2, validate:'iso3166', ucase:true},
+  hs_code:          {type:'text',    spec:'invariant'},
+  // Google Merchant Center mandatory
+  condition:        {type:'select',  spec:'dealer',   options:['new','refurbished','used']},
+  // spec §7.1: condition = offers.itemCondition (dealer listing — not a physical invariant)
+  link:             {type:'url',     spec:'dealer',   validate:'url'},
+  // Apparel / footwear
+  gender:           {type:'select',  spec:'invariant', options:['male','female','unisex']},
+  age_group:        {type:'select',  spec:'invariant', options:['adult','kids','infant','newborn']},
+  size:             {type:'text',    spec:'invariant'},
+  size_system:      {type:'select',  spec:'invariant', options:['EU','US','UK','IT','FR','DE','JP','AU']},
+};
+
+// ════════════════════════════════════════════════════════════
+// ENCODING UTILS
+// ════════════════════════════════════════════════════════════
+const b64ToB64u=s=>s.replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+const b64uToB64=s=>s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4);
+const bytesToHex=b=>Array.from(b).map(x=>x.toString(16).padStart(2,'0')).join('');
+const hexToBytes=h=>new Uint8Array(h.match(/.{2}/g).map(x=>parseInt(x,16)));
+const bytesToB64u=b=>b64ToB64u(nacl.util.encodeBase64(b));
+const b64uToBytes=s=>nacl.util.decodeBase64(b64uToB64(s.startsWith('base64url:')?s.slice(10):s));
+const escHtml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function pubkeyAnyToHex(raw){
+  raw=raw.trim();
+  if(raw.startsWith('base64url:'))raw=raw.slice(10);
+  if(raw.length===64&&/^[0-9a-fA-F]+$/.test(raw))return raw.toLowerCase();
+  const len=raw.length;
+  if(len===43||len===44){
+    const b=b64uToBytes(len===44?raw.replace(/=+$/,''):raw);
+    if(b.length!==32)throw new Error(`pubkey must be 32 bytes, got ${b.length}`);
+    return bytesToHex(b);
+  }
+  throw new Error(`invalid pubkey length ${raw.length} (expected 43/44 or 64)`);
+}
+
+// ════════════════════════════════════════════════════════════
+// CRYPTO (spec-accurate per Appendix D)
+// ════════════════════════════════════════════════════════════
+async function sha256hex(str){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+  return bytesToHex(new Uint8Array(buf));
+}
+
+// Canonical JSON (RFC 8785): sorted keys, no spaces, ensure_ascii=false
+function canonicalJSON(obj){
+  if(obj===null)return'null';
+  if(typeof obj==='boolean')return String(obj);
+  if(typeof obj==='number'){
+    // strip trailing zeros: 1.50→1.5, 1.0→1
+    return JSON.stringify(obj);
+  }
+  if(typeof obj==='string')return JSON.stringify(obj);
+  if(Array.isArray(obj))return'['+obj.map(canonicalJSON).join(',')+']';
+  if(typeof obj==='object'){
+    return'{'+Object.keys(obj).sort().map(k=>JSON.stringify(k)+':'+canonicalJSON(obj[k])).join(',')+'}';
+  }
+  return JSON.stringify(obj);
+}
+
+// Base58 encode per spec 4.6
+function base58Encode(bytes){
+  let n=0n;
+  for(const b of bytes)n=n*256n+BigInt(b);
+  let r='';
+  while(n>0n){const rem=n%58n;r=BASE58_ALPHA[Number(rem)]+r;n=n/58n;}
+  for(const b of bytes){if(b!==0)break;r=BASE58_ALPHA[0]+r;}
+  return r;
+}
+
+// PID derivation (spec 4.2, D.2)
+// payload = PIP_CONSTANT + pubkey_hex + nonce  →  Base58(SHA256(payload))[:16]
+async function derivePID(pubkeyHex,nonce){
+  const payload=PIP_CONSTANT+pubkeyHex+nonce;
+  const data=new TextEncoder().encode(payload);
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+  return base58Encode(hash).slice(0,16);
+}
+
+// Keypair from 32-byte seed (privkey stored by user)
+function keypairFromSeed(privB64u){
+  const seed=b64uToBytes(privB64u.startsWith('base64url:')?privB64u.slice(10):privB64u);
+  if(seed.length!==32)throw new Error(`seed must be 32B, got ${seed.length}B`);
+  return nacl.sign.keyPair.fromSeed(seed);
+}
+
+// Sign canonical JSON payload, return base64url signature
+function signPayload(payloadObj,kp){
+  const canonical=canonicalJSON(payloadObj);
+  const msg=nacl.util.decodeUTF8(canonical);
+  const sig=nacl.sign.detached(msg,kp.secretKey);
+  return bytesToB64u(sig);
+}
+
+// ════════════════════════════════════════════════════════════
+// SECURITY — Input sanitization (XSS / injection prevention)
+// Every user-supplied value MUST pass through sanitizeStr()
+// before entering JSON output or innerHTML rendering.
+// ════════════════════════════════════════════════════════════
+function sanitizeStr(val, maxLen=1000){
+  if(val===null||val===undefined)return'';
+  let s=String(val).slice(0,maxLen);
+  s=s.replace(/<[^>]*>/g,'');                      // strip HTML tags
+  s=s.replace(/\b(javascript|vbscript|data)\s*:/gi,''); // strip JS/data URIs
+  s=s.replace(/\bon\w+\s*=/gi,'');                 // strip event handlers
+  s=s.replace(/\0/g,'');                            // strip null bytes
+  s=s.replace(/[<>"'`]/g, c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#x27;','`':'&#x60;'}[c]));
+  return s.trim();
+}
+
+// Custom field key: only a-z 0-9 _ , max 50 chars
+function sanitizeKey(key){
+  return String(key).toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,50);
+}
+
+// Domain validator pattern
+function vDomain(val){
+  val=(val||'').trim();
+  if(!val)return{ok:null,msg:''};
+  if(!/^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z]{2,})+$/.test(val))
+    return{ok:false,msg:tx('validate.domain.err')};
+  return{ok:true,msg:tx('validate.domain.ok')};
+}
+
+// ════════════════════════════════════════════════════════════
+// VALIDATION
+// ════════════════════════════════════════════════════════════
+function luhnCheck(val){
+  const d=val.split('').map(Number).reverse();
+  let s=0;
+  for(let i=0;i<d.length;i++){let n=d[i];if(i%2===1){n*=2;if(n>9)n-=9;}s+=n;}
+  return s%10===0;
+}
+
+function vPubkey(val){
+  val=val.trim().startsWith('base64url:')?val.slice(10):val.trim();
+  const l=val.length;
+  if(l===64&&/^[0-9a-fA-F]+$/.test(val)){return{ok:true,msg:tx('validate.pubkey.ok')}}
+  if(l===43||l===44){
+    try{const b=b64uToBytes(l===44?val.replace(/=+$/,''):val);
+      if(b.length===32)return{ok:true,msg:tx('validate.pubkey.ok')};}catch(_){}
+  }
+  return{ok:false,msg:tx('validate.pubkey.err')};
+}
+
+function vPrivkey(val){
+  val=val.trim().startsWith('base64url:')?val.slice(10):val.trim();
+  const l=val.length;
+  if(l===43||l===44){
+    try{const b=b64uToBytes(l===44?val.replace(/=+$/,''):val);
+      if(b.length===32)return{ok:true,msg:tx('validate.privkey.ok')};}catch(_){}
+  }
+  // 64-byte full key (86/88 chars)
+  if(l===86||l===88){
+    try{const b=b64uToBytes(val.replace(/=+$/,''));if(b.length===64)return{ok:true,msg:tx('validate.privkey.ok')};}catch(_){}
+  }
+  return{ok:false,msg:tx('validate.privkey.err')};
+}
+
+function vNonce(val){
+  if(!val||val!==val.trim()||val.length<1)return{ok:false,msg:tx('validate.nonce.err')};
+  if(val.length>100)return{ok:false,msg:'✗ Nonce: max 100 chars'};
+  return{ok:true,msg:tx('validate.nonce.ok')};
+}
+
+function vGTIN(val){
+  val=val.trim();
+  if(!/^\d+$/.test(val))return{ok:false,msg:tx('validate.gtin.err.chars')};
+  const l=val.length;
+  if(![8,12,13,14].includes(l))return{ok:false,msg:tx('validate.gtin.err.len',{n:l})};
+  if(!luhnCheck(val))return{ok:false,msg:tx('validate.gtin.err.luhn')};
+  const t={8:'EAN-8',12:'UPC-A',13:'EAN-13',14:'ITF-14'}[l];
+  return{ok:true,msg:tx('validate.gtin.ok',{type:t})};
+}
+
+function vPrice(val){
+  const n=Number(val);
+  if(isNaN(n)||n<0)return{ok:false,msg:tx('validate.price.err')};
+  const dec=val.includes('.')?val.split('.')[1].length:0;
+  if(dec>2)return{ok:false,msg:tx('validate.price.err')};
+  return{ok:true,msg:tx('validate.price.ok')};
+}
+
+function vISO(val){
+  val=val.trim().toUpperCase();
+  if(!/^[A-Z]{2}$/.test(val))return{ok:false,msg:tx('validate.iso.err')};
+  return{ok:true,msg:tx('validate.iso.ok',{v:val})};
+}
+
+function vURL(val){
+  try{new URL(val);return{ok:true,msg:tx('validate.url.ok')};}
+  catch{return{ok:false,msg:tx('validate.url.err')};}
+}
+
+function vPIDFmt(val){
+  val=val.trim();
+  if(val.length!==16)return{ok:false,msg:tx('validate.pid.err.len',{n:val.length})};
+  const bad=val.split('').filter(c=>!BASE58_ALPHA.includes(c));
+  if(bad.length>0)return{ok:false,msg:tx('validate.pid.err.chars',{chars:bad.map(c=>`'${c}'`).join(',')})};
+  return{ok:true,msg:tx('validate.pid.ok')};
+}
+
+// Generic field validator — reads data-validate attr
+function runFieldValidation(input){
+  const vt=input.dataset.validate||input.dataset.field||'';
+  const val=(input.value||'').trim();
+  if(!val){
+    const fid=input.dataset.field;
+    if(FDEFS[fid]?.required)return{ok:false,msg:tx('validate.required')};
+    return{ok:null,msg:''};
+  }
+  switch(vt){
+    case'pubkey': return vPubkey(val);
+    case'privkey': return vPrivkey(val);
+    case'nonce':   return vNonce(val);
+    case'gtin':    return vGTIN(val);
+    case'price':   return vPrice(val);
+    case'iso3166': return vISO(val);
+    case'url':     return vURL(val);
+    case'domain':  return vDomain(val);
+    default:       return{ok:null,msg:''};
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════════
+const P={
+  _lang:'uk',
+  _theme:'light',
+  _generatedKP:null,
+  _existingFeed:null,
+  _feedCont:{lastHash:GENESIS_HASH, lastSeq:0},
+  _dupFields:new Set(),
+  _dupVals:{},
+  _cardCount:0,
+  _csvRows:[],
+  _csvHeaders:[],
+
+  // ── Theme ──
+  toggleTheme(){
+    const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    document.getElementById('theme-btn').textContent=t==='dark'?'☀️':'🌙';
+    P._theme=t;
+    try{localStorage.setItem('pip-theme',t);}catch(_){}
+  },
+
+  // ── Lang ──
+  setLang(lang){
+    if(!T[lang])return;
+    P._lang=lang;
+    document.documentElement.setAttribute('lang',lang);
+    document.documentElement.setAttribute('data-lang',lang);
+    document.getElementById('lang-uk').classList.toggle('active',lang==='uk');
+    document.getElementById('lang-en').classList.toggle('active',lang==='en');
+    // Apply all data-i18n
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const k=el.dataset.i18n; const v=T[lang][k]||T.uk[k];
+      if(v!==undefined)el.textContent=v;
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+      const k=el.dataset.i18nPh; const v=T[lang][k]||T.uk[k];
+      if(v!==undefined)el.placeholder=v;
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(el=>{
+      const k=el.dataset.i18nTitle; const v=T[lang][k]||T.uk[k];
+      if(v!==undefined)el.title=v;
+    });
+    // Auto-set currency
+    const cur=LANG_DEFAULTS[lang]?.currency||'UAH';
+    document.querySelectorAll('[data-field="currency"]').forEach(el=>{
+      if(el.tagName==='SELECT'&&!el.dataset.userChanged){el.value=cur;}
+    });
+    // Rebuild category dropdown
+    P._renderCatDd('');
+    try{localStorage.setItem('pip-lang',lang);}catch(_){}
+  },
+
+  // ══════════════════════════════════════
+  // BLOCK 1 — KEY GENERATOR
+  // ══════════════════════════════════════
+  generateKeys(){
+    const btn=document.getElementById('btn-gen-keys');
+    btn.disabled=true;
+    btn.innerHTML='<span class="pip-spinner"></span>';
+    setTimeout(()=>{
+      try{
+        const kp=nacl.sign.keyPair();
+        const seed=kp.secretKey.slice(0,32);
+        P._generatedKP={
+          pubB64u:bytesToB64u(kp.publicKey),
+          privB64u:bytesToB64u(seed),
+          secretKey:kp.secretKey,
+          publicKey:kp.publicKey
+        };
+        document.getElementById('b1-pub').textContent=P._generatedKP.pubB64u;
+        document.getElementById('b1-priv').textContent=P._generatedKP.privB64u;
+        document.getElementById('b1-priv').classList.add('blur');
+        document.getElementById('b1-result').classList.remove('pip-hidden');
+        P.showToast(tx('toast.keygen-ok'),'ok');
+      }catch(e){P.showToast('✗ '+e.message,'err');}
+      btn.disabled=false;
+      btn.innerHTML='<span data-i18n="b1.btn">'+tx('b1.btn')+'</span>';
+    },20);
+  },
+
+  copyField(id,btn){
+    const v=document.getElementById(id)?.textContent||'';
+    P._copy(v,btn);
+  },
+  copyPrivkey(btn){
+    const v=document.getElementById('b1-priv')?.textContent||'';
+    P._copy(v,btn);
+  },
+  async _copy(text,btn){
+    try{
+      await navigator.clipboard.writeText(text);
+    }catch{
+      const ta=document.createElement('textarea');
+      ta.value=text;ta.style.cssText='position:fixed;opacity:0';
+      document.body.appendChild(ta);ta.select();document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    if(btn){
+      const orig=btn.textContent;
+      btn.textContent=tx('common.copied');
+      btn.classList.add('copied');
+      setTimeout(()=>{btn.textContent=orig;btn.classList.remove('copied');},2000);
+    }
+    P.showToast(tx('toast.copy-ok'),'ok');
+  },
+  useKeysInCreator(){
+    if(!P._generatedKP)return;
+    const f=document.getElementById('b3-privkey');
+    if(f){f.value=P._generatedKP.privB64u;P.validateField(f,'b3-privkey-msg');P.updatePIDPreviews();}
+    document.getElementById('b3')?.scrollIntoView({behavior:'smooth'});
+  },
+
+  // Self-test against Appendix D test vectors
+  async runSelfTest(){
+    const res=document.getElementById('b1-test-result');
+    res.classList.remove('pip-hidden');
+    res.innerHTML='<div class="pip-result"><div class="pip-result-row info"><span class="pip-result-icon">⏳</span>Running spec test vectors (Appendix D)...</div></div>';
+    const rows=[];
+    try{
+      // D.1: protocol_id
+      const pi_str="3.14159265358979323846264338327950288";
+      const pid1=await sha256hex(pi_str);
+      const d1ok=pid1.slice(0,8)==='db8dc559';
+      rows.push({ok:d1ok,t:`D.1 protocol_id: sha256("${pi_str}")[:8] = "${pid1.slice(0,8)}" (expected: db8dc559)`});
+
+      // D.2: PID derivation
+      const PHEX='3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29';
+      const cases=[
+        {nonce:'product:001',expected:'5xcJLpHK3zUgNkT6'},
+        {nonce:'product:002',expected:'44XZwC2i2u6BRShw'},
+        {nonce:'handmade-zucchini-red-2026',expected:'2QMbLiwWmfnoLDHB'},
+      ];
+      for(const c of cases){
+        const got=await derivePID(PHEX,c.nonce);
+        rows.push({ok:got===c.expected,t:`D.2 derivePID("${c.nonce}") = "${got}" (expected: ${c.expected})`});
+      }
+
+      // D.4b: pubkey conversion I-036
+      const B64='O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik';
+      const hex=pubkeyAnyToHex(B64);
+      rows.push({ok:hex===PHEX,t:`D.4b base64url→hex: "${hex.slice(0,16)}..." (expected: ${PHEX.slice(0,16)}...)`});
+
+      // D.3: Canonical JSON
+      const cj1=canonicalJSON({"b":2,"a":1});
+      rows.push({ok:cj1==='{"a":1,"b":2}',t:`D.3 canonicalJSON({"b":2,"a":1}) = ${cj1}`});
+      const cj2=canonicalJSON({"name":"Дрон"});
+      rows.push({ok:cj2==='{"name":"Дрон"}',t:`D.3 ensure_ascii=false: ${cj2}`});
+
+      // D.5: Genesis hash
+      rows.push({ok:GENESIS_HASH==='sha256:'+'0'.repeat(64),t:`D.5 GENESIS_HASH length: ${GENESIS_HASH.length} (expected 71)`});
+
+    }catch(e){rows.push({ok:false,t:'Exception: '+e.message});}
+
+    const pass=rows.filter(r=>r.ok).length;
+    const total=rows.length;
+    res.innerHTML=`<div class="pip-result">${rows.map(r=>`
+      <div class="pip-result-row ${r.ok?'ok':'err'}">
+        <span class="pip-result-icon">${r.ok?'✓':'✗'}</span>
+        <span style="font-family:var(--pip-mono);font-size:11px">${escHtml(r.t)}</span>
+      </div>`).join('')}
+      <div class="pip-result-row ${pass===total?'ok':'err'}">
+        <span class="pip-result-icon">${pass===total?'✓':'✗'}</span>
+        <strong>${pass}/${total} vectors passed</strong>
+      </div>
+    </div>`;
+  },
+
+  // ══════════════════════════════════════
+  // BLOCK 2 — VALIDATOR
+  // ══════════════════════════════════════
+  validateField(input,msgId){
+    const r=runFieldValidation(input);
+    const el=msgId?document.getElementById(msgId):null;
+    if(el&&r!==null){
+      el.textContent=r.msg||'';
+      el.className='pip-field-msg '+(r.ok===true?'ok':r.ok===false?'err':'');
+    }
+    if(r!==null){
+      input.classList.toggle('pip-input--err',r.ok===false&&!!input.value.trim());
+      input.classList.toggle('pip-input--ok',r.ok===true);
+    }
+    return r;
+  },
+
+  loadValFile(inp){
+    const f=inp.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=e=>{document.getElementById('b2-input').value=e.target.result;};
+    rd.readAsText(f);
+    inp.value='';
+  },
+
+  async runValidation(){
+    const raw=(document.getElementById('b2-input').value||'').trim();
+    const res=document.getElementById('b2-result');
+    res.classList.remove('pip-hidden');
+    if(!raw){P._showResult(res,[{ok:false,t:'Введіть дані для перевірки'}]);return;}
+
+    // Detect type
+    const type=P._detectType(raw);
+    if(type==='json'){
+      let json;
+      try{json=JSON.parse(raw);}
+      catch(e){P._showResult(res,[{ok:false,t:'JSON parse error: '+e.message}]);return;}
+      P._showResult(res,[{ok:null,t:'⏳ Перевіряю фід...'}]);
+      const rows=await P._validateFeed(json);
+      P._showResult(res,rows);
+    } else if(type==='pid'){
+      document.getElementById('b2-extras').classList.remove('pip-hidden');
+      const rfmt=vPIDFmt(raw);
+      const pub=(document.getElementById('b2-pubkey').value||'').trim();
+      const nonce=(document.getElementById('b2-nonce').value||'').trim();
+      if(rfmt.ok&&pub&&nonce){
+        P._showResult(res,[{ok:null,t:'⏳ Верифікую PID...'}]);
+        try{
+          const ph=pubkeyAnyToHex(pub);
+          const expected=await derivePID(ph,nonce);
+          if(expected===raw){
+            P._showResult(res,[
+              {ok:true,t:`PID "${raw}" підтверджено криптографічно`},
+              {ok:null,t:`pubkey hex: ${ph.slice(0,24)}...`},
+              {ok:null,t:`nonce: "${nonce}"`},
+            ]);
+          } else {
+            P._showResult(res,[
+              {ok:false,t:`PID не збігається!`},
+              {ok:false,t:`Введений: ${raw}`},
+              {ok:false,t:`Очікуваний: ${expected}`},
+            ]);
+          }
+        }catch(e){P._showResult(res,[{ok:false,t:'Помилка: '+e.message}]);}
+      } else {
+        P._showResult(res,[
+          {ok:rfmt.ok,t:rfmt.msg},
+          ...(!pub||!nonce?[{ok:null,t:'Введіть pubkey і nonce для повної верифікації ↑'}]:[]),
+        ]);
+      }
+    } else if(type==='pubkey'){
+      P._showResult(res,[vPubkey(raw)]);
+    } else {
+      P._showResult(res,[{ok:false,t:`Невідомий формат. Очікується: pubkey (43/64 символи), PID (16 символів) або JSON фіду ({...}).`}]);
+    }
+  },
+
+  _detectType(s){
+    if(s.startsWith('{')||s.startsWith('['))return'json';
+    if(s.length===16&&/^[1-9A-HJ-NP-Za-km-z]{16}$/.test(s))return'pid';
+    if(s.length===43||s.length===44||s.length===64||s.startsWith('base64url:'))return'pubkey';
+    return'unknown';
+  },
+
+  async _validateFeed(json){
+    const rows=[];
+    const add=(ok,t)=>rows.push({ok,t});
+
+    // protocol_id
+    if(json['pip:protocol_id']===PROTOCOL_ID)add(true,`pip:protocol_id: "${PROTOCOL_ID}" ✓`);
+    else add(false,`pip:protocol_id: "${json['pip:protocol_id']||'missing'}" (expected: "${PROTOCOL_ID}")`);
+
+    // owner pubkey
+    let ownerHex=null;
+    if(json['pip:owner_pubkey']){
+      try{ownerHex=pubkeyAnyToHex(json['pip:owner_pubkey']);add(true,`pip:owner_pubkey OK (hex: ${ownerHex.slice(0,16)}...)`)}
+      catch(e){add(false,'pip:owner_pubkey invalid: '+e.message);}
+    } else add(false,'pip:owner_pubkey missing');
+
+    // Support both single feed ("products") and §33 Variant C bundled feed ("pip:feeds")
+    const isBundled=Array.isArray(json['pip:feeds']);
+    const isSingle=Array.isArray(json.products);
+    if(!isSingle&&!isBundled){add(false,'Ні масиву "pip:feeds" (§33 bundle), ні "products" (legacy)');return rows;}
+
+    // Normalise: both formats iterate the same records
+    const productList = isBundled ? json['pip:feeds'] : json.products;
+    const feedTypeLabel = isBundled ? 'Bundle (§33 Variant C) pip:feeds' : 'Single feed (legacy) products';
+    add(null,`${feedTypeLabel} | Feed version: ${json['pip:feed_version']||'?'} | Records: ${productList.length}`);
+
+    for(let i=0;i<productList.length;i++){
+      const p=productList[i];
+      const pfx=`[${i+1}/${productList.length}] PID:${p['pip:pid']||'?'} seq:${p['pip:seq']||'?'}`;
+
+      // Genesis check: у бандлі кожен товар — власний genesis. Ланцюг prev_hash звʼязує
+      // версії ОДНОГО PID у часі (spec §23.5, D.5), а не сусідні товари в бандлі.
+      if(Number(p['pip:seq'])===1&&p['pip:prev_hash']!==GENESIS_HASH)
+        add(false,`${pfx}: genesis-запис має мати prev_hash = genesis (64×0)`);
+      else if(p['pip:prev_hash'])
+        add(true,`${pfx}: genesis ✓`);
+
+      // PID verify
+      if(p['pip:pid']&&p['pip:pubkey']&&p['pip:product_nonce']){
+        try{
+          const ph=pubkeyAnyToHex(p['pip:pubkey']);
+          const exp=await derivePID(ph,p['pip:product_nonce']);
+          if(exp===p['pip:pid'])add(true,`${pfx}: PID математично вірний ✓`);
+          else add(false,`${pfx}: PID не збігається! Got ${p['pip:pid']}, expected ${exp}`);
+        }catch(e){add(false,`${pfx}: PID verify error: ${e.message}`);}
+      }
+
+      // Signature verify
+      if(p['pip:signature']&&p['pip:pubkey']){
+        try{
+          const sp=P._signedPayloadFromRecord(p);
+          const canonical=canonicalJSON(sp);
+          const pub=b64uToBytes(p['pip:pubkey'].replace('base64url:',''));
+          const sig=b64uToBytes(p['pip:signature'].replace('base64url:',''));
+          const msg=nacl.util.decodeUTF8(canonical);
+          const valid=nacl.sign.detached.verify(msg,sig,pub);
+          add(valid,`${pfx}: Ed25519 підпис ${valid?'✓':'✗ НЕВАЛІДНИЙ'}`);
+        }catch(e){add(false,`${pfx}: signature verify error: ${e.message}`);}
+      }
+
+
+      if(rows.filter(r=>r.ok===false).length>=6){add(null,'...виправте помилки вище і перевірте знову');break;}
+    }
+    return rows;
+  },
+
+  // MUST mirror _buildFeed's signedPayload shape exactly (spec §23.3/§15.1: localized
+  // IS part of the signed payload when present). Used to reconstruct the signed bytes
+  // from a stored record for signature verification and feed_hash/chain computation.
+  // Reconstruct the EXACT signed payload from a stored record: record MINUS
+  // SIGNING_EXCLUDED (§23.3). Identical rule to the Python/JS reference, so the
+  // canonical bytes — and thus signature & feed_hash — match byte-for-byte. Any
+  // signed data object (invariant, localized, commerce, sku_variants, …) is kept
+  // automatically; only unsigned transport/presentation keys are dropped.
+  _signedPayloadFromRecord(p){
+    const out={};
+    for(const k of Object.keys(p)){if(!SIGNING_EXCLUDED.has(k))out[k]=p[k];}
+    return out;
+  },
+
+  _showResult(el,rows){
+    el.classList.remove('pip-hidden');
+    el.innerHTML='<div class="pip-result">'+rows.map(r=>`
+      <div class="pip-result-row ${r.ok===true?'ok':r.ok===false?'err':'info'}">
+        <span class="pip-result-icon">${r.ok===true?'✓':r.ok===false?'✗':'ℹ'}</span>
+        <span style="font-size:12px">${escHtml(r.t)}</span>
+      </div>`).join('')+'</div>';
+  },
+
+  // ══════════════════════════════════════
+  // BLOCK 3 — CATEGORY DROPDOWN
+  // ══════════════════════════════════════
+  _renderCatDd(filter){
+    const dd=document.getElementById('b3-cat-dd');
+    const q=(filter||'').toLowerCase();
+    const items=CATS.filter(c=>{
+      const label=T[P._lang]['cat.'+c.id]||c.id;
+      return!q||label.toLowerCase().includes(q)||c.id.includes(q);
+    });
+    dd.innerHTML=items.map(c=>{
+      const label=T[P._lang]['cat.'+c.id]||c.id;
+      const active=document.getElementById('b3-cat-val')?.value===c.id?'active':'';
+      return`<div class="pip-cat-opt ${active}" data-id="${c.id}"
+        onmousedown="P.selectCat('${c.id}','${escHtml(label)}')">${label}</div>`;
+    }).join('')||`<div class="pip-cat-opt" style="opacity:.5;pointer-events:none">Не знайдено</div>`;
+  },
+  filterCat(v){P._renderCatDd(v);},
+  showCatDd(){
+    P._renderCatDd(document.getElementById('b3-cat-search').value);
+    document.getElementById('b3-cat-dd').classList.remove('pip-hidden');
+  },
+  hideCatDd(){setTimeout(()=>document.getElementById('b3-cat-dd').classList.add('pip-hidden'),150);},
+  selectCat(id,label){
+    document.getElementById('b3-cat-val').value=id;
+    document.getElementById('b3-cat-search').value=label;
+    document.getElementById('b3-cat-dd').classList.add('pip-hidden');
+  },
+
+  // ══════════════════════════════════════
+  // BLOCK 3 — PRODUCT CARDS
+  // ══════════════════════════════════════
+  addProduct(prefill){
+    P._cardCount++;
+    const n=P._cardCount;
+    const catId=document.getElementById('b3-cat-val')?.value||'general';
+    const card=document.createElement('div');
+    card.className='pip-card';card.dataset.idx=n;card.id='pip-card-'+n;
+
+    const catLabel=T[P._lang]['cat.'+catId]||catId;
+    const prevCats=CATS.find(c=>c.id===catId)?.fields||[];
+
+    card.innerHTML=`
+      <div class="pip-card-hd">
+        <span class="pip-card-title">${tx('b3.product-n')} #${n}</span>
+        <div class="pip-card-controls">
+          <span class="pip-pid-chip pip-hidden" id="pid-chip-${n}"></span>
+          <button type="button" class="pip-icon-btn" onclick="P.removeProduct(${n})"
+            title="${tx('b3.remove')}">✕</button>
+        </div>
+      </div>
+      <div class="pip-card-body">
+
+        <div class="pip-row-2" style="margin-bottom:14px">
+          <div class="pip-field" data-field="nonce">
+            <label class="pip-label">
+              <span>${tx('b3.nonce-label')}</span>
+              <span class="pip-req">*</span>
+              <button type="button" class="pip-dup-btn ${P._dupFields.has('nonce')?'active':''}"
+                data-field="nonce" onclick="P.toggleDup('nonce',this)"
+                title="${tx('b3.dup-enable')}">📌</button>
+            </label>
+            <div class="pip-input-group">
+              <input type="text" class="pip-input pip-mono" id="nonce-${n}"
+                data-card="${n}" data-field="nonce" data-validate="nonce"
+                value="${escHtml(prefill?.nonce||P._dupVals['nonce']||'')}"
+                placeholder="${tx('b3.nonce-ph')}"
+                oninput="P.validateField(this,'nonce-msg-${n}');P._updatePIDChip(${n})">
+              <button type="button" class="pip-auto-nonce-btn"
+                onclick="P.autoNonce(${n})" title="${tx('b3.nonce-auto')}">⟳</button>
+            </div>
+            <small class="pip-field-msg" id="nonce-msg-${n}"></small>
+          </div>
+
+          <div class="pip-field" data-field="category">
+            <label class="pip-label"><span>${tx('b3.cat-field-label')}</span></label>
+            <select class="pip-select" id="cat-sel-${n}" data-card="${n}" data-field="category"
+              onchange="P.onCardCatChange(${n},this.value)">
+              ${CATS.map(c=>`<option value="${c.id}" ${c.id===catId?'selected':''}>${T[P._lang]['cat.'+c.id]||c.id}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="pip-dyn-fields" id="dyn-${n}"></div>
+
+        <div style="margin-top:10px">
+          <div class="pip-input-group">
+            <input type="text" class="pip-input pip-input" id="cust-${n}"
+              list="pip-schema-opts" style="font-size:12px"
+              placeholder="${tx('b3.custom-field-ph')}">
+            <button type="button" class="pip-btn pip-btn--ghost pip-btn--sm"
+              onclick="P.addCustomField(${n})">${tx('b3.add-field')}</button>
+          </div>
+        </div>
+      </div>`;
+
+    document.getElementById('b3-products').appendChild(card);
+    P._renderCardFields(n,catId,prefill);
+    if(prefill?.nonce)P._updatePIDChip(n);
+  },
+
+  removeProduct(n){
+    document.getElementById('pip-card-'+n)?.remove();
+  },
+
+  onCardCatChange(n,catId){
+    P._renderCardFields(n,catId);
+  },
+
+  _renderCardFields(n,catId,prefill){
+    const cat=CATS.find(c=>c.id===catId)||CATS[0];
+    const container=document.getElementById('dyn-'+n);
+    if(!container)return;
+
+    // Group fields: 3-column for dimension triplets, 2-col for most, 1-col for name/description
+    const fields=cat.fields.filter(f=>f!=='nonce'&&f!=='category');
+    const def_pairs=[['length_mm','width_mm','height_mm']];
+
+    container.innerHTML='';
+
+    let i=0;
+    while(i<fields.length){
+      const fid=fields[i];
+      // Check for dimension row
+      const triple=def_pairs.find(g=>g[0]===fid&&g.every(id=>fields.includes(id)&&fields.indexOf(id)>=i));
+      if(triple){
+        const row=document.createElement('div');
+        row.className='pip-row-3';
+        triple.forEach(id=>{row.appendChild(P._makeField(n,id,prefill));});
+        container.appendChild(row);
+        i+=triple.length;
+      } else if(fid==='name'||fid==='description'){
+        container.appendChild(P._makeField(n,fid,prefill));
+        i++;
+      } else {
+        // pair next 2 non-special fields
+        const next=fields[i+1];
+        if(next&&next!=='name'&&next!=='description'){
+          const row=document.createElement('div');row.className='pip-row-2';
+          row.appendChild(P._makeField(n,fid,prefill));
+          row.appendChild(P._makeField(n,next,prefill));
+          container.appendChild(row);i+=2;
+        } else {
+          container.appendChild(P._makeField(n,fid,prefill));i++;
+        }
+      }
+    }
+  },
+
+  _makeField(n,fid,prefill){
+    const def=FDEFS[fid];if(!def)return document.createElement('div');
+    const wrap=document.createElement('div');
+    wrap.className='pip-field';wrap.dataset.field=fid;
+
+    const label=document.createElement('label');
+    label.className='pip-label';
+
+    const labelTxt=document.createElement('span');
+    labelTxt.dataset.i18n='field.'+fid;
+    labelTxt.textContent=T[P._lang]['field.'+fid]||fid;
+    label.appendChild(labelTxt);
+
+    if(def.required){const r=document.createElement('span');r.className='pip-req';r.textContent=' *';label.appendChild(r);}
+    const _specBadge={invariant:['inv',tx('badge.inv')],commerce:['MSRP',tx('badge.msrp')],dealer:['offer',tx('badge.dealer')]}[def.spec];
+    if(_specBadge){const b=document.createElement('span');b.className='pip-inv-badge';b.title=_specBadge[1];b.textContent=_specBadge[0];label.appendChild(b);}
+
+    const dupBtn=document.createElement('button');
+    dupBtn.type='button';dupBtn.className='pip-dup-btn'+(P._dupFields.has(fid)?' active':'');
+    dupBtn.dataset.field=fid;dupBtn.title=tx('b3.dup-enable');dupBtn.textContent='📌';
+    dupBtn.onclick=()=>P.toggleDup(fid,dupBtn);
+    label.appendChild(dupBtn);
+    wrap.appendChild(label);
+
+    // Value: prefer prefill, then dup value
+    let val=prefill?.[fid]!==undefined?prefill[fid]:(P._dupFields.has(fid)&&P._dupVals[fid]!==undefined?P._dupVals[fid]:'');
+    if(fid==='currency'&&!val)val=LANG_DEFAULTS[P._lang]?.currency||'UAH';
+
+    let input;
+    if(def.type==='select'){
+      input=document.createElement('select');
+      input.className='pip-select';
+      input.innerHTML=`<option value="">—</option>`+
+        def.options.map(o=>`<option value="${o}" ${val===o?'selected':''}>${T[P._lang]['opt.'+o.toLowerCase()]||o}</option>`).join('');
+      input.addEventListener('change',()=>{input.dataset.userChanged='1';});
+    } else if(def.type==='textarea'){
+      input=document.createElement('textarea');
+      input.className='pip-input pip-textarea';
+      input.rows=3;input.value=val;
+    } else {
+      input=document.createElement('input');
+      input.className='pip-input'+(def.ucase?' pip-uc':'');
+      input.type=def.type==='number'?'number':def.type==='url'?'url':'text';
+      if(def.type==='number'){if(def.min!==undefined)input.min=def.min;if(def.step)input.step=def.step;}
+      if(def.maxlen)input.maxLength=def.maxlen;
+      input.value=val;
+      const phKey='field.ph.'+fid;const ph=T[P._lang][phKey];
+      if(ph)input.placeholder=ph;
+      input.dataset.i18nPh=phKey;
+      if(def.validate)input.dataset.validate=def.validate;
+    }
+    input.dataset.card=n;input.dataset.field=fid;
+    const msgId=`fmsg-${n}-${fid}`;
+    input.addEventListener('input',()=>P.validateField(input,msgId));
+    input.addEventListener('blur',()=>P.validateField(input,msgId));
+    wrap.appendChild(input);
+
+    const hintKey='field.hint.'+fid;
+    const hint=T[P._lang][hintKey];
+    if(hint){const s=document.createElement('small');s.className='pip-hint-text';s.textContent=hint;wrap.appendChild(s);}
+
+    const msg=document.createElement('small');
+    msg.className='pip-field-msg';msg.id=msgId;
+    wrap.appendChild(msg);
+    return wrap;
+  },
+
+  addCustomField(n){
+    const inp=document.getElementById('cust-'+n);
+    const rawKey=(inp.value||'').trim();
+    if(!rawKey){P.showToast(P._lang==='uk'?'Введіть назву поля':'Enter field name','warn');return;}
+    const fid=sanitizeKey(rawKey);
+    if(!fid||fid.length<1){P.showToast(tx('validate.custom-key.err'),'err');return;}
+    // Guard: reserved pip: prefixes
+    const reserved=['pip','http','script','__proto__','constructor','prototype'];
+    if(reserved.some(r=>fid.startsWith(r))){
+      P.showToast((P._lang==='uk'?`Зарезервований префікс: "${fid}"`:`Reserved prefix: "${fid}"`),'err');return;
+    }
+    if(document.querySelector(`#pip-card-${n} [data-field="${CSS.escape(fid)}"]`)){
+      P.showToast((P._lang==='uk'?`Поле "${fid}" вже додано`:`Field "${fid}" already added`),'warn');inp.value='';return;
+    }
+    const container=document.getElementById('dyn-'+n);
+    if(FDEFS[fid]){
+      container.appendChild(P._makeField(n,fid));
+    } else {
+      container.appendChild(P._makeCustomFreeField(n,fid));
+    }
+    inp.value='';
+  },
+
+  _makeCustomFreeField(n,fid){
+    const wrap=document.createElement('div');
+    wrap.className='pip-field';wrap.dataset.field=fid;
+    const label=document.createElement('label');
+    label.className='pip-label';
+    const labelTxt=document.createElement('span');
+    labelTxt.textContent=fid;
+    const badge=document.createElement('span');
+    badge.style.cssText='font-size:9px;background:var(--c-warn-bg);color:var(--c-warn);border:1px solid var(--c-warn-bd);border-radius:3px;padding:0 4px;margin-left:6px;font-family:var(--pip-mono);flex-shrink:0';
+    badge.textContent='custom';
+    badge.title=P._lang==='uk'?'Поле поза реєстром — підписується у invariant.additionalProperty (§6.6)':'Non-registry field — signed into invariant.additionalProperty (§6.6)';
+    label.appendChild(labelTxt);label.appendChild(badge);
+    const removeBtn=document.createElement('button');
+    removeBtn.type='button';removeBtn.className='pip-icon-btn';removeBtn.textContent='✕';
+    removeBtn.style.marginLeft='auto';
+    removeBtn.title=P._lang==='uk'?'Видалити поле':'Remove field';
+    removeBtn.onclick=()=>wrap.remove();
+    label.appendChild(removeBtn);
+    wrap.appendChild(label);
+    const input=document.createElement('input');
+    input.type='text';input.className='pip-input';
+    input.dataset.card=String(n);input.dataset.field=fid;input.dataset.custom='1';
+    input.placeholder=tx('b3.custom-free-ph');
+    input.maxLength=500;
+    // Sanitize on every change
+    input.addEventListener('input',()=>{
+      const pos=input.selectionStart;
+      const clean=sanitizeStr(input.value,500);
+      if(clean!==input.value){input.value=clean;try{input.setSelectionRange(pos,pos);}catch(_){}}
+    });
+    input.addEventListener('blur',()=>{input.value=sanitizeStr(input.value,500);});
+    wrap.appendChild(input);
+    const hint=document.createElement('small');
+    hint.className='pip-hint-text';
+    hint.style.color='var(--c-t3)';
+    hint.textContent=P._lang==='uk'
+      ?`✓ Підписується у invariant.additionalProperty: {propertyID:"${fid}", value:…} (§6.6). Розширюваність без зміни ядра.`
+      :`✓ Signed into invariant.additionalProperty: {propertyID:"${fid}", value:…} (§6.6). Extensible without touching the core.`;
+    wrap.appendChild(hint);
+    return wrap;
+  },
+
+  autoNonce(n){
+    // Prefer SKU from same card → deterministic, reproducible PID
+    const skuInp=document.querySelector(`#pip-card-${n} [data-field="sku"] input, #pip-card-${n} [data-field="sku"] .pip-input`);
+    const sku=(skuInp?.value||'').trim().toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,30);
+    const seq=String(n).padStart(3,'0');
+    const val=sku?`product:${sku}`:`product:${seq}`;
+    const inp=document.getElementById('nonce-'+n);
+    if(inp){inp.value=val;P.validateField(inp,'nonce-msg-'+n);P._updatePIDChip(n);}
+  },
+
+  toggleDup(fieldId,btn){
+    if(P._dupFields.has(fieldId)){
+      P._dupFields.delete(fieldId);
+      delete P._dupVals[fieldId];
+      btn.classList.remove('active');
+      btn.title=tx('b3.dup-enable');
+    } else {
+      P._dupFields.add(fieldId);
+      // Capture value from first card
+      const firstCard=document.querySelector('.pip-card');
+      if(firstCard){
+        const inp=firstCard.querySelector(`[data-field="${fieldId}"] .pip-input, [data-field="${fieldId}"] .pip-select, [data-field="${fieldId}"] .pip-textarea`);
+        if(inp)P._dupVals[fieldId]=inp.value;
+      }
+      btn.classList.add('active');
+      btn.title=tx('b3.dup-disable');
+    }
+    // Update all other dup buttons for same field
+    document.querySelectorAll(`.pip-dup-btn[data-field="${fieldId}"]`).forEach(b=>{
+      b.classList.toggle('active',P._dupFields.has(fieldId));
+    });
+  },
+
+  async _updatePIDChip(n){
+    const chip=document.getElementById('pid-chip-'+n);if(!chip)return;
+    const privkey=(document.getElementById('b3-privkey')?.value||'').trim();
+    const nonce=(document.getElementById('nonce-'+n)?.value||'').trim();
+    if(!privkey||!nonce){chip.classList.add('pip-hidden');return;}
+    try{
+      const kp=keypairFromSeed(privkey);
+      const pid=await derivePID(bytesToHex(kp.publicKey),nonce);
+      chip.textContent=pid;chip.classList.remove('pip-hidden');
+    }catch{chip.classList.add('pip-hidden');}
+  },
+
+  async updatePIDPreviews(){
+    const cards=document.querySelectorAll('.pip-card');
+    for(const c of cards)await P._updatePIDChip(c.dataset.idx);
+  },
+
+  // ══════════════════════════════════════
+  // BLOCK 3 — EXISTING FEED LOADER
+  // ══════════════════════════════════════
+  handleFeedDrop(e){
+    e.preventDefault();
+    document.getElementById('b3-feed-dz').classList.remove('drag-over');
+    const f=e.dataTransfer.files[0];if(f)P._loadFeed(f);
+  },
+  loadFeedFile(inp){const f=inp.files[0];if(f)P._loadFeed(f);inp.value='';},
+  _loadFeed(file){
+    const rd=new FileReader();
+    rd.onload=e=>{
+      try{
+        const json=JSON.parse(e.target.result);
+        // §33: spec uses pip:feeds for bundled format; accept both for compatibility
+        const prods=json['pip:feeds']||json.products||[];
+        const last=prods[prods.length-1];
+        if(last){
+          // Compute hash of last signed payload for chaining
+          const sp=P._signedPayloadFromRecord(last);
+          sha256hex(canonicalJSON(sp)).then(h=>{
+            P._existingFeed=json;
+            P._feedCont={lastHash:'sha256:'+h,lastSeq:last['pip:seq']||prods.length};
+            P._showFeedStatus(prods.length,P._feedCont.lastSeq);
+          });
+        } else {
+          P._existingFeed=json;P._feedCont={lastHash:GENESIS_HASH,lastSeq:0};
+          P._showFeedStatus(0,0);
+        }
+      }catch(e){P.showToast('✗ Помилка читання фіду: '+e.message,'err');}
+    };
+    rd.readAsText(file);
+  },
+  _showFeedStatus(n,seq){
+    const st=document.getElementById('b3-feed-status');
+    st.classList.remove('pip-hidden');
+    st.innerHTML=`<div class="pip-feed-status">
+      <span class="status-icon">✅</span>
+      <span class="status-text">${tx('b3.feed-loaded',{n,seq})}</span>
+      <button class="pip-btn pip-btn--ghost pip-btn--sm" onclick="P.clearFeed()">${tx('b3.feed-clear')}</button>
+    </div>`;
+  },
+  clearFeed(){
+    P._existingFeed=null;P._feedCont={lastHash:GENESIS_HASH,lastSeq:0};
+    document.getElementById('b3-feed-status').classList.add('pip-hidden');
+    P.showToast('Фід очищено','ok');
+  },
+
+  // ══════════════════════════════════════
+  // BLOCK 3 — ZIP GENERATOR
+  // ══════════════════════════════════════
+  async generateZIP(){
+    const privRaw=(document.getElementById('b3-privkey')?.value||'').trim();
+    if(!privRaw){P.showToast(tx('toast.need-privkey'),'err');return;}
+    const pvr=vPrivkey(privRaw);
+    if(!pvr.ok){P.showToast('✗ '+pvr.msg,'err');return;}
+
+    const cards=document.querySelectorAll('#b3-products .pip-card');
+    if(!cards.length){P.showToast(tx('toast.no-products'),'err');return;}
+
+    const btn=document.getElementById('btn-gen-zip');
+    btn.disabled=true;btn.innerHTML='<span class="pip-spinner"></span>';
+
+    try{
+      const {products,ok}=P._collectProducts(cards);
+      if(!ok)return;
+      const feedUrl=sanitizeStr((document.getElementById('b3-feed-url')?.value||'').trim(),500);
+      const result=await P._buildFeed(products,privRaw,feedUrl);
+      const zip=new JSZip();
+      zip.file('index.json',JSON.stringify(result.indexJson,null,2));
+      zip.file('README.txt',P._buildReadme(result.builtProducts,result.pubB64u,feedUrl));
+      zip.file('test-vectors.json',JSON.stringify({
+        owner_pubkey:result.pubB64u,
+        owner_pubkey_hex:result.pubHex,
+        protocol_id:PROTOCOL_ID,
+        pip_constant:PIP_CONSTANT,
+        roles:P.getRoles(),
+        products:result.builtProducts.map(p=>({pid:p.pid,nonce:p.nonce,name:p.name}))
+      },null,2));
+      const blob=await zip.generateAsync({type:'blob'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');a.href=url;
+      a.download=`pip-package-${new Date().toISOString().slice(0,10)}.zip`;
+      a.click();URL.revokeObjectURL(url);
+      P.showToast(`${tx('toast.zip-ok')} (${result.builtProducts.length} PIDs)`,'ok');
+    }catch(e){P.showToast('✗ '+e.message,'err');console.error(e);}
+    finally{btn.disabled=false;btn.innerHTML=`<span data-i18n="b3.gen-zip">${tx('b3.gen-zip')}</span>`;}
+  },
+
+  async _buildFeed(products,privRaw,feedUrl){
+    const kp=keypairFromSeed(privRaw);
+    const pubB64u=bytesToB64u(kp.publicKey);
+    const pubHex=bytesToHex(kp.publicKey);
+    const roles=P.getRoles();
+    const anchorDomain=sanitizeStr((document.getElementById('b3-anchor-domain')?.value||'').trim(),253);
+
+    // Each product is its OWN genesis (pip:seq=1, prev_hash=GENESIS). The hash chain links a
+    // single PID's versions over time (spec §23.5, D.5), NOT products within a bundle.
+    const records=[];const builtProducts=[];
+
+    for(const prod of products){
+      const pid=await derivePID(pubHex,prod.nonce);
+      // signedPayload = fields that enter canonicalJSON → Ed25519 signature.
+      // Per spec §23.3 / §15.1 / §6.4 THREE data objects are signed:
+      //   invariant (physical, VID-locked) + localized (text/images) + commerce (MSRP).
+      // Only transport metadata (signature, signed_at, feed_url, roles) and the UNSIGNED
+      // owner offer (dealer fields, §6.3/§10) stay outside the signature.
+      const inv={...(prod.invariant||{})};
+      const commerce=prod.commerce&&Object.keys(prod.commerce).length?prod.commerce:null;
+      const signedPayload={
+        "invariant":inv,
+        ...(prod.localized&&Object.keys(prod.localized).length?{"localized":prod.localized}:{}),
+        ...(commerce?{"commerce":commerce}:{}),
+        "pip:pid":pid,
+        "pip:prev_hash":GENESIS_HASH,
+        "pip:product_nonce":prod.nonce,
+        "pip:protocol_id":PROTOCOL_ID,
+        "pip:pubkey":"base64url:"+pubB64u,
+        "pip:seq":1,
+        "pip:status":"active",
+        "pip:vid":1
+      };
+      const sig=signPayload(signedPayload,kp);
+      const canonical=canonicalJSON(signedPayload);
+
+      // record = signedPayload + unsigned transport metadata
+      const record={
+        ...signedPayload,
+        "pip:roles":roles,
+        "pip:signature":"base64url:"+sig,
+        "pip:signed_at":new Date().toISOString()
+      };
+      if(feedUrl)record["pip:feed_url"]=sanitizeStr(feedUrl,500);
+      // Owner-as-dealer operational fields → UNSIGNED Schema.org offers (NOT in signature).
+      // In production a dealer publishes a separate signed §10 listing; here we inline the
+      // owner's own current offer so the data isn't lost (spec §6.3, §10).
+      if(prod.dealer&&Object.keys(prod.dealer).length){
+        const km={availability:'availability',condition:'itemCondition',link:'url',sku:'sku'};
+        const offers={"@type":"Offer"};
+        for(const[k,v] of Object.entries(prod.dealer))offers[km[k]||k]=v;
+        if(commerce&&commerce.suggested_price!=null){
+          offers.price=commerce.suggested_price;
+          if(commerce.price_currency)offers.priceCurrency=commerce.price_currency;
+        }
+        record["offers"]=offers;
+      }
+
+      records.push(record);
+      builtProducts.push({pid,nonce:prod.nonce,name:prod.localized?.[P._lang]?.name||prod.nonce});
+      seq++;
+    }
+
+    // §33: continue from existing feed — accept both pip:feeds (spec) and products (legacy)
+    const existingRecords=P._existingFeed
+      ?(P._existingFeed['pip:feeds']||P._existingFeed.products||[])
+      :[];
+    const allProducts=[...existingRecords,...records];
+    // §33 Variant C: bundled feed uses pip:feeds key (not products)
+    const indexJson={
+      "pip:feed_version":"2.2",
+      "pip:feed_type":"bundle",
+      "pip:owner_pubkey":"base64url:"+pubB64u,
+      "pip:protocol_id":PROTOCOL_ID,
+      "pip:roles":roles,
+      "pip:generated_at":new Date().toISOString(),
+      "pip:feeds":allProducts
+    };
+    if(anchorDomain)indexJson["pip:anchor_domain"]=anchorDomain;
+    return{indexJson,builtProducts,pubB64u,pubHex};
+  },
+
+  _buildReadme(products,pubB64u,feedUrl){
+    const url=feedUrl||'https://yourdomain.ua/.well-known/pip/index.json';
+    const list=products.map((p,i)=>`  ${i+1}. PID: ${p.pid}  |  nonce: "${p.nonce}"  |  ${p.name}`).join('\n');
+    const dns=products.map(p=>`_pip.yourdomain.ua  TXT  "pip1 pid=${p.pid} pubkey=${pubB64u} nonce=${p.nonce}"`).join('\n');
+    const verify=products.map(p=>`https://openpip.org/verify/${p.pid}?pubkey=${pubB64u}&nonce=${encodeURIComponent(p.nonce)}`).join('\n');
+    return`PIP Package — Product Identity Protocol v2.2
+Generated: ${new Date().toISOString()}
+Tool: PIP Studio (openpip.org/tools)
+Spec: https://openpip.org/spec
+
+======== Owner pubkey ========
+base64url: ${pubB64u}
+
+======== Products (${products.length}) ========
+${list}
+
+======== Deployment ========
+1. Upload index.json to:
+   ${url}
+
+2. Add DNS TXT records (one per product):
+${dns}
+
+3. Verify:
+${verify}
+
+======== PID Algorithm ========
+pubkey_hex = base64url_to_bytes_to_hex(pip:pubkey)
+payload    = "${PIP_CONSTANT}" + pubkey_hex + product_nonce
+pid        = Base58(SHA-256(payload))[0:16]
+
+======== Protocol Constants ========
+PIP_CONSTANT = "${PIP_CONSTANT}"
+PROTOCOL_ID  = "${PROTOCOL_ID}"
+GENESIS_HASH = "sha256:" + "0"×64
+BASE58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+(excluded: 0, O, I, l)
+`;
+  },
+
+  // ══════════════════════════════════════
+  // BLOCK 3 — CSV IMPORTER
+  // ══════════════════════════════════════
+  handleCSVDrop(e){
+    e.preventDefault();
+    document.getElementById('b3-csv-dz').classList.remove('drag-over');
+    const f=e.dataTransfer.files[0];if(f)P._parseCSV(f);
+  },
+  loadCSV(inp){const f=inp.files[0];if(f)P._parseCSV(f);inp.value='';},
+
+  _parseCSV(file){
+    Papa.parse(file,{
+      header:true,skipEmptyLines:true,
+      complete(res){
+        P._csvRows=res.data;P._csvHeaders=res.meta.fields||[];
+        P._renderCSVMapping();
+      },
+      error(e){P.showToast('✗ CSV parse error: '+e.message,'err');}
+    });
+  },
+
+  _renderCSVMapping(){
+    const tb=document.getElementById('b3-csv-table');
+    const hdr=P._csvHeaders;
+    const pipFields=['name','brand','price','currency','gtin','mpn','description','color','material','weight_g','country_of_origin','image_url','sku','availability','condition','link','gender','age_group','size','size_system'];
+    const opts=`<option value="">— не маппувати —</option>`+hdr.map(h=>`<option value="${escHtml(h)}">${escHtml(h)}</option>`).join('');
+    tb.innerHTML=`<tr><th>${P._lang==='uk'?'PIP поле':'PIP field'}</th><th>${P._lang==='uk'?'Колонка з файлу':'Column from file'}</th></tr>`
+      +pipFields.map(f=>{
+        const def=FDEFS[f];const isReq=def?.required;
+        const autoMatch=hdr.find(h=>h.toLowerCase().includes(f.split('_')[0].toLowerCase()))||'';
+        return`<tr>
+          <td>${T[P._lang]['field.'+f]||f} ${isReq?'<span class="pip-csv-req-badge">required</span>':''}</td>
+          <td><select id="map-${f}">${opts.replace(`value="${escHtml(autoMatch)}"`,`value="${escHtml(autoMatch)}" selected`)}</select></td>
+        </tr>`;
+      }).join('');
+    document.getElementById('b3-csv-map').classList.remove('pip-hidden');
+    document.getElementById('b3-csv-generate').classList.remove('pip-hidden');
+    if(P._csvRows.length)P.showToast(`📊 Завантажено ${P._csvRows.length} рядків`,'ok');
+  },
+
+  async convertCSV(){
+    const privRaw=(document.getElementById('b3-csv-privkey')?.value||'').trim();
+    if(!privRaw){P.showToast(tx('toast.need-privkey'),'err');return;}
+    const pvr=vPrivkey(privRaw);if(!pvr.ok){P.showToast('✗ '+pvr.msg,'err');return;}
+    if(!P._csvRows.length){P.showToast(P._lang==='uk'?'Завантажте CSV файл':'Upload a CSV file','err');return;}
+
+    const btn=document.getElementById('btn-csv-convert');
+    btn.disabled=true;btn.innerHTML='<span class="pip-spinner"></span>';
+
+    try{
+      const mapping={};
+      ['name','brand','price','currency','gtin','mpn','description','color','material',
+       'weight_g','country_of_origin','image_url','sku','availability','condition','link',
+       'gender','age_group','size','size_system'].forEach(f=>{
+        const v=document.getElementById('map-'+f)?.value;
+        if(v)mapping[f]=v;
+      });
+
+      const date=new Date().toISOString().slice(0,10).replace(/-/g,'');
+      const products=P._csvRows.map((row,i)=>{
+        const b={inv:{},loc:{[P._lang]:{}},lang:P._lang,commerce:{},dealer:{}};
+        Object.keys(mapping).forEach(fid=>{
+          const col=mapping[fid];
+          const rawVal=(row[col]||'').trim();
+          const val=sanitizeStr(rawVal,fid==='description'?2000:500);
+          if(!val)return;
+          const def=FDEFS[fid];if(!def)return;
+          const tv=def.type==='number'&&val&&!isNaN(Number(val))?Number(val):val;
+          P._routeField(fid,def,val,tv,b);
+        });
+        if(Object.keys(b.loc[P._lang]).length){b.loc[P._lang].inLanguage=P._lang;b.loc[P._lang].source='manufacturer';}
+        // SKU-based nonce for reproducible PIDs
+        const sku=sanitizeStr((row[mapping['sku']]||'').trim(),30).toLowerCase().replace(/[^a-z0-9-]/g,'');
+        const nonce=sku?`import:${sku}`:`import:${date}:${String(i+1).padStart(4,'0')}`;
+        return P._packProduct(nonce,b);
+      });
+
+      const feedUrl=sanitizeStr((document.getElementById('b3-feed-url')?.value||'').trim(),500);
+      const result=await P._buildFeed(products,privRaw,feedUrl);
+      const zip=new JSZip();
+      zip.file('index.json',JSON.stringify(result.indexJson,null,2));
+      zip.file('README.txt',P._buildReadme(result.builtProducts,result.pubB64u,feedUrl));
+      const blob=await zip.generateAsync({type:'blob'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');a.href=url;
+      a.download=`pip-csv-import-${new Date().toISOString().slice(0,10)}.zip`;
+      a.click();URL.revokeObjectURL(url);
+      P.showToast(`${tx('toast.csv-ok')} (${result.builtProducts.length} PIDs)`,'ok');
+    }catch(e){P.showToast('✗ '+e.message,'err');console.error(e);}
+    finally{btn.disabled=false;btn.innerHTML=`<span>${tx('b3.csv-convert')}</span>`;}
+  },
+
+  // ══════════════════════════════════════
+  // BLOCK 3 — ROLES
+  // ══════════════════════════════════════
+  onRoleChange(){
+    const mfr=document.getElementById('role-manufacturer')?.checked;
+    document.getElementById('b3-anchor-wrap')?.classList.toggle('pip-hidden',!mfr);
+  },
+
+  getRoles(){
+    const roles=[];
+    ['creator','manufacturer','dealer'].forEach(r=>{
+      if(document.getElementById('role-'+r)?.checked)roles.push(r);
+    });
+    return roles.length?roles:['creator'];
+  },
+
+  // ══════════════════════════════════════
+  // BLOCK 3 — PUBLISH TO SERVER
+  // ══════════════════════════════════════
+  async publishFeed(){
+    const pubUrl=sanitizeStr((document.getElementById('b3-publish-url')?.value||'').trim(),500);
+    if(!pubUrl){P.showToast(P._lang==='uk'?'Введіть URL для публікації':'Enter publish URL','warn');return;}
+    const vurl=vURL(pubUrl);
+    if(!vurl.ok){P.showToast(vurl.msg,'err');return;}
+    const privRaw=(document.getElementById('b3-privkey')?.value||'').trim();
+    if(!privRaw){P.showToast(tx('toast.need-privkey'),'err');return;}
+    const pvr=vPrivkey(privRaw);if(!pvr.ok){P.showToast('✗ '+pvr.msg,'err');return;}
+    const cards=document.querySelectorAll('#b3-products .pip-card');
+    if(!cards.length){P.showToast(tx('toast.no-products'),'err');return;}
+
+    const btn=document.getElementById('btn-publish');
+    btn.disabled=true;btn.innerHTML='<span class="pip-spinner"></span>';
+    const resEl=document.getElementById('b3-publish-result');
+
+    try{
+      const {products,ok}=P._collectProducts(cards);
+      if(!ok){return;}
+      const feedUrl=sanitizeStr((document.getElementById('b3-feed-url')?.value||'').trim(),500);
+      const result=await P._buildFeed(products,privRaw,feedUrl);
+      const resp=await fetch(pubUrl,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(result.indexJson,null,2)
+      });
+      resEl.classList.remove('pip-hidden');
+      if(resp.ok){
+        resEl.innerHTML=`<div class="pip-result-row ok"><span class="pip-result-icon">✓</span>HTTP ${resp.status} — ${escHtml(pubUrl)}</div>`;
+        P.showToast(tx('toast.publish-ok'),'ok');
+      } else {
+        resEl.innerHTML=`<div class="pip-result-row err"><span class="pip-result-icon">✗</span>HTTP ${resp.status} ${escHtml(resp.statusText||'')}</div>`;
+        P.showToast(tx('toast.publish-err'),'err');
+      }
+    }catch(e){
+      resEl.classList.remove('pip-hidden');
+      const isCors=e.message.toLowerCase().includes('fetch')||e.message.toLowerCase().includes('network');
+      resEl.innerHTML=`<div class="pip-result-row err"><span class="pip-result-icon">✗</span>${escHtml(e.message)}${isCors?' — можливо CORS':''}</div>`;
+      P.showToast(tx('toast.publish-err'),'err');
+    }finally{
+      btn.disabled=false;
+      btn.innerHTML=`<span data-i18n="b3.publish-btn">${tx('b3.publish-btn')}</span>`;
+    }
+  },
+
+  // ── Field routing (single source of truth for manual & CSV) ──
+  // Routes a value into the correct bucket per FDEFS.spec:
+  //   invariant → signed invariant{}; localized → signed localized[lang]{} (image_url → images[]);
+  //   commerce  → signed commerce{} (MSRP); dealer → UNSIGNED owner offer (§6.3/§10).
+  _routeField(fid,def,val,tv,b){
+    if(def.spec==='invariant'){b.inv[fid]=def.ucase?String(tv).toUpperCase():tv;}
+    else if(def.spec==='localized'){
+      if(fid==='image_url'){(b.loc[b.lang].images=b.loc[b.lang].images||[]).push(val);}
+      else b.loc[b.lang][fid]=val;
+    }
+    else if(def.spec==='commerce'){b.commerce[def.out||fid]=tv;}
+    else if(def.spec==='dealer'){b.dealer[def.out||fid]=tv;}
+  },
+  // §6.6 extensibility: custom (non-registry) field → SIGNED invariant.additionalProperty
+  // [{propertyID,name,value}] (Schema.org PropertyValue), NOT an x_ mutable field.
+  _pushCustomProp(inv,key,val){
+    (inv.additionalProperty=inv.additionalProperty||[]).push({propertyID:key,name:key,value:val});
+  },
+  // Assemble the product object from collected buckets.
+  _packProduct(nonce,b){
+    return{
+      nonce,
+      invariant:b.inv,
+      localized:Object.keys(b.loc[b.lang]).length?b.loc:undefined,
+      commerce:Object.keys(b.commerce).length?b.commerce:undefined,
+      dealer:Object.keys(b.dealer).length?b.dealer:undefined
+    };
+  },
+
+  // Shared product collector used by generateZIP and publishFeed
+  _collectProducts(cards){
+    const products=[];
+    for(const card of cards){
+      const n=card.dataset.idx;
+      const nonce=sanitizeStr(document.getElementById('nonce-'+n)?.value||'',200);
+      if(!nonce){P.showToast(tx('toast.fill-nonces'),'err');return{products:[],ok:false};}
+      const b={inv:{},loc:{[P._lang]:{}},lang:P._lang,commerce:{},dealer:{}};
+      card.querySelectorAll('[data-field]').forEach(inp=>{
+        const fid=inp.dataset.field;
+        if(fid==='nonce'||fid==='category'||!fid)return;
+        const def=FDEFS[fid];
+        const maxLen=def?.type==='textarea'?2000:500;
+        const rawVal=(inp.value||'').trim();
+        const val=sanitizeStr(rawVal,maxLen);
+        if(!val)return;
+        // Custom (non-registry) field → signed invariant.additionalProperty (spec §6.6)
+        if(inp.dataset.custom){P._pushCustomProp(b.inv,sanitizeKey(fid),val);return;}
+        if(!def)return;
+        const tv=def.type==='number'&&val&&!isNaN(Number(val))?Number(val):val;
+        P._routeField(fid,def,val,tv,b);
+      });
+      if(Object.keys(b.loc[P._lang]).length>0){b.loc[P._lang].inLanguage=P._lang;b.loc[P._lang].source='manufacturer';}
+      products.push(P._packProduct(nonce,b));
+    }
+    return{products,ok:true};
+  },
+
+  // ══════════════════════════════════════
+  // UI UTILS
+  // ══════════════════════════════════════
+  switchTab(tab){
+    document.querySelectorAll('.pip-tab-btn').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);});
+    document.querySelectorAll('.pip-tab-pane').forEach(p=>{p.classList.toggle('active',p.id==='tab-'+tab);});
+  },
+
+  showToast(msg,type){
+    const el=document.getElementById('pip-toast');
+    el.textContent=msg;
+    el.className='pip-toast '+(type||'ok');
+    el.classList.remove('pip-hidden');
+    clearTimeout(P._toastTimer);
+    P._toastTimer=setTimeout(()=>el.classList.add('pip-hidden'),3200);
+  },
+};
+
+// ════════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  // Restore preferences
+  try{
+    const t=localStorage.getItem('pip-theme');
+    const l=localStorage.getItem('pip-lang');
+    if(t){document.documentElement.setAttribute('data-theme',t);
+      document.getElementById('theme-btn').textContent=t==='dark'?'☀️':'🌙';}
+    if(l)P.setLang(l);
+  }catch(_){}
+
+  // Init category dropdown
+  P._renderCatDd('');
+
+  // Init with one empty product card
+  P.addProduct();
+
+  // Apply initial lang
+  P.setLang(P._lang);
+
+  // Block 2: textarea keyboard shortcut (Ctrl+Enter = validate)
+  document.getElementById('b2-input')?.addEventListener('keydown',e=>{
+    if(e.ctrlKey&&e.key==='Enter')P.runValidation();
+  });
+});
+</script>
+</body>
+</html>

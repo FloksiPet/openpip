@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Documentation — Product Identity Protocol v2.2 | openpip.org</title>
+<link rel="canonical" href="https://openpip.org/openpip-docs.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Developer Documentation — Product Identity Protocol v2.2 | openpip.org">
+<meta property="og:description" content="PIP v2.2 developer docs: PID derivation, Ed25519 signing, canonical JSON, hash chains. Reference code in Python, JavaScript, PHP, Go.">
+<meta property="og:url" content="https://openpip.org/openpip-docs.html">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="description" content="Complete developer documentation for the Product Identity Protocol (PIP). Cryptographic product identity, Ed25519 signatures, PID derivation, feed format and code examples in JS, Python, Go.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<style>
+/* ═══════════════════════════════════════════════
+   openpip.org — Developer Documentation
+   PIP v2.2 | Standalone HTML
+═══════════════════════════════════════════════ */
+:root {
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono','Fira Code','Courier New',monospace;
+  --r:8px; --r-sm:4px; --r-lg:14px; --r-xl:20px;
+  --t:.18s ease; --t-slow:.3s ease;
+  --sidebar:260px; --content:780px;
+}
+/* ── Light ── */
+:root,[data-theme="light"]{
+  --bg:#f3f5f9; --bg2:#fff; --bg3:#f8fafd;
+  --bd:#e2e7ef; --bd-f:#2563eb;
+  --tx:#1a2033; --tx2:#4a5568; --tx3:#8a94a6;
+  --accent:#2563eb; --accent2:#1d4ed8; --accent-bg:#eff6ff;
+  --pi:#7c3aed; --pi-bg:#f5f3ff;
+  --ok:#16a34a; --ok-bg:#f0fdf4; --ok-bd:#bbf7d0;
+  --err:#dc2626; --err-bg:#fef2f2;
+  --warn:#b45309; --warn-bg:#fffbeb; --warn-bd:#fcd34d;
+  --inv:#0891b2; --inv-bg:#ecfeff; --inv-bd:#a5f3fc;
+  --mut:#7c3aed; --mut-bg:#f5f3ff; --mut-bd:#ddd6fe;
+  --loc:#0f766e; --loc-bg:#f0fdfa; --loc-bd:#99f6e4;
+  --code-bg:#0d1117; --code-tx:#e6edf3;
+  --sh:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);
+  --sh-md:0 4px 14px rgba(0,0,0,.09);
+  --nav-bg:#ffffffee;
+}
+/* ── Dark ── */
+[data-theme="dark"]{
+  --bg:#0d1117; --bg2:#161b22; --bg3:#1c2128;
+  --bd:#30363d; --bd-f:#58a6ff;
+  --tx:#e6edf3; --tx2:#8b949e; --tx3:#6e7681;
+  --accent:#388bfd; --accent2:#58a6ff; --accent-bg:rgba(56,139,253,.12);
+  --pi:#a371f7; --pi-bg:rgba(163,113,247,.12);
+  --ok:#3fb950; --ok-bg:rgba(63,185,80,.1); --ok-bd:rgba(63,185,80,.35);
+  --err:#f85149; --err-bg:rgba(248,81,73,.1);
+  --warn:#d29922; --warn-bg:rgba(210,153,34,.1); --warn-bd:rgba(210,153,34,.35);
+  --inv:#22d3ee; --inv-bg:rgba(34,211,238,.08); --inv-bd:rgba(34,211,238,.3);
+  --mut:#a371f7; --mut-bg:rgba(163,113,247,.1); --mut-bd:rgba(163,113,247,.3);
+  --loc:#34d399; --loc-bg:rgba(52,211,153,.08); --loc-bd:rgba(52,211,153,.3);
+  --code-bg:#010409; --code-tx:#e6edf3;
+  --sh:0 1px 4px rgba(0,0,0,.4);
+  --sh-md:0 4px 16px rgba(0,0,0,.5);
+  --nav-bg:#161b22ee;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.65;transition:background var(--t-slow),color var(--t-slow)}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent2);text-decoration:underline}
+*{transition:background var(--t),color var(--t),border-color var(--t)}
+
+/* ── NAVBAR ── */
+.nav{
+  position:sticky;top:0;z-index:200;
+  background:var(--nav-bg);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--bd);
+  padding:0 24px;height:58px;
+  display:flex;align-items:center;gap:20px;
+}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-pi{font-family:var(--mono);font-weight:700;font-size:20px;color:var(--pi);background:var(--pi-bg);padding:2px 9px;border-radius:var(--r-sm)}
+.nav-name{font-weight:700;font-size:15px;color:var(--tx)}
+.nav-ver{font-size:11px;color:var(--tx3);background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:1px 7px;margin-left:2px}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:16px;flex:1;overflow-x:auto}
+.nav-links a{font-size:13px;font-weight:500;color:var(--tx2);padding:5px 10px;border-radius:var(--r-sm);white-space:nowrap}
+.nav-links a:hover{color:var(--accent);background:var(--accent-bg);text-decoration:none}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.nav-theme{background:none;border:1px solid var(--bd);border-radius:var(--r-sm);cursor:pointer;padding:5px 9px;font-size:15px;color:var(--tx2)}
+.nav-theme:hover{background:var(--bg3)}
+.nav-btn{background:var(--accent);color:#fff;padding:6px 14px;border-radius:var(--r);font-size:13px;font-weight:500;border:none;cursor:pointer;text-decoration:none}
+.nav-btn:hover{background:var(--accent2);color:#fff;text-decoration:none}
+@media(max-width:700px){.nav-links{display:none}.nav-name{font-size:13px}}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px 80px}
+.page-grid{display:grid;grid-template-columns:var(--sidebar) 1fr;gap:40px;align-items:start;padding-top:40px}
+@media(max-width:860px){.page-grid{grid-template-columns:1fr}.sidebar{display:none}}
+
+/* ── SIDEBAR ── */
+.sidebar{position:sticky;top:78px;padding-bottom:40px}
+.sidebar-title{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-bottom:8px;padding:0 8px}
+.sidebar-group{margin-bottom:18px}
+.sidebar-link{
+  display:block;font-size:13px;color:var(--tx2);padding:4px 8px;
+  border-radius:var(--r-sm);border-left:2px solid transparent;
+  text-decoration:none;line-height:1.5;
+}
+.sidebar-link:hover{color:var(--accent);background:var(--accent-bg);text-decoration:none}
+.sidebar-link.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-bg);font-weight:500}
+.sidebar-link.sub{padding-left:20px;font-size:12px;color:var(--tx3)}
+.sidebar-link.sub:hover,.sidebar-link.sub.active{color:var(--accent)}
+
+/* ── CONTENT ── */
+.content{min-width:0}
+.section{margin-bottom:56px;scroll-margin-top:80px}
+
+/* ── TYPOGRAPHY ── */
+h1{font-size:32px;font-weight:800;line-height:1.2;color:var(--tx);margin-bottom:14px}
+h2{font-size:22px;font-weight:700;color:var(--tx);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+h3{font-size:16px;font-weight:600;color:var(--tx);margin:20px 0 8px}
+h4{font-size:14px;font-weight:600;color:var(--tx2);margin:14px 0 6px}
+p{margin-bottom:12px;color:var(--tx2);font-size:15px}
+p:last-child{margin-bottom:0}
+ul,ol{margin:10px 0 12px 22px;color:var(--tx2);font-size:15px}
+li{margin-bottom:5px}
+strong{color:var(--tx);font-weight:600}
+code{font-family:var(--mono);font-size:12.5px;background:var(--bg3);border:1px solid var(--bd);border-radius:3px;padding:1px 5px;color:var(--pi)}
+hr{border:none;border-top:1px solid var(--bd);margin:32px 0}
+
+/* ── HERO ── */
+.hero{padding:48px 0 40px;border-bottom:1px solid var(--bd);margin-bottom:0}
+.hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.badge{font-family:var(--mono);font-size:11px;font-weight:500;padding:3px 10px;border-radius:10px;border:1px solid var(--bd);color:var(--tx2)}
+.badge.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
+.badge.pi{background:var(--pi-bg);border-color:var(--mut-bd);color:var(--pi)}
+.badge.inv{background:var(--inv-bg);border-color:var(--inv-bd);color:var(--inv)}
+.hero p{font-size:17px;color:var(--tx2);max-width:620px;line-height:1.7}
+.hero-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-link-primary{background:var(--accent);color:#fff;padding:10px 22px;border-radius:var(--r);font-weight:600;font-size:14px}
+.hero-link-primary:hover{background:var(--accent2);color:#fff;text-decoration:none}
+.hero-link-ghost{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:10px 22px;border-radius:var(--r);font-size:14px;font-weight:500}
+.hero-link-ghost:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+/* ── CODE BLOCKS ── */
+.code-wrap{margin:14px 0;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--bd);box-shadow:var(--sh)}
+.code-header{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:#21262d;border-bottom:1px solid #30363d}
+.code-lang{font-family:var(--mono);font-size:11px;color:#8b949e;font-weight:500;text-transform:uppercase}
+.code-file{font-family:var(--mono);font-size:11px;color:#6e7681}
+.copy-btn{background:none;border:1px solid #30363d;border-radius:4px;cursor:pointer;padding:3px 10px;font-size:11px;color:#8b949e;font-family:var(--sans)}
+.copy-btn:hover{border-color:#58a6ff;color:#58a6ff}
+.copy-btn.ok{border-color:#3fb950;color:#3fb950}
+.code-wrap pre{margin:0!important;border-radius:0!important;border:none!important;box-shadow:none!important;max-height:520px;overflow:auto}
+.code-wrap pre code{font-size:13px!important;line-height:1.6!important}
+
+/* ── INLINE CODE HIGHLIGHT ── */
+.kw{color:#ff7b72}.cm{color:#8b949e}.str{color:#a5d6ff}.fn{color:#d2a8ff}.nm{color:#79c0ff}.op{color:#ff7b72}
+
+/* ── CARDS / CALLOUTS ── */
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r-lg);padding:20px 24px;margin:16px 0;box-shadow:var(--sh)}
+.callout{border-radius:var(--r);padding:12px 16px;margin:14px 0;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.callout-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.callout.info{background:var(--accent-bg);border:1px solid var(--bd-f);color:var(--accent)}
+.callout.warn{background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn)}
+.callout.ok{background:var(--ok-bg);border:1px solid var(--ok-bd);color:var(--ok)}
+.callout.pi{background:var(--pi-bg);border:1px solid var(--mut-bd);color:var(--pi)}
+
+/* ── CONST BLOCKS ── */
+.const-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:580px){.const-grid{grid-template-columns:1fr}}
+.const-item{background:var(--code-bg);border-radius:var(--r);padding:12px 14px;border:1px solid #30363d}
+.const-label{font-family:var(--mono);font-size:10px;color:#8b949e;margin-bottom:4px;text-transform:uppercase}
+.const-val{font-family:var(--mono);font-size:12px;color:#a5d6ff;word-break:break-all;line-height:1.5}
+
+/* ── ALGORITHM STEPS ── */
+.algo-steps{counter-reset:step;margin:14px 0}
+.algo-step{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start}
+.algo-step::before{counter-increment:step;content:counter(step);min-width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.algo-step-body{flex:1}
+.algo-step-body strong{display:block;font-size:14px;color:var(--tx);margin-bottom:3px}
+.algo-step-body p{font-size:13px;margin:0;color:var(--tx2)}
+
+/* ── TABLES ── */
+.table-wrap{overflow-x:auto;margin:14px 0;border-radius:var(--r-lg);border:1px solid var(--bd);box-shadow:var(--sh)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+thead{background:var(--bg3)}
+th{text-align:left;padding:9px 14px;font-weight:600;color:var(--tx2);border-bottom:1px solid var(--bd);white-space:nowrap}
+td{padding:8px 14px;border-bottom:1px solid var(--bd);color:var(--tx2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg3)}
+.tag{display:inline-block;font-size:10px;font-weight:600;padding:1px 6px;border-radius:3px;font-family:var(--mono);white-space:nowrap}
+.tag-inv{background:var(--inv-bg);color:var(--inv);border:1px solid var(--inv-bd)}
+.tag-mut{background:var(--mut-bg);color:var(--mut);border:1px solid var(--mut-bd)}
+.tag-loc{background:var(--loc-bg);color:var(--loc);border:1px solid var(--loc-bd)}
+.tag-req{background:var(--err-bg);color:var(--err);border:1px solid #fca5a5;font-size:9px}
+
+/* ── TEST VECTORS ── */
+.vec-block{background:var(--code-bg);border-radius:var(--r-lg);border:1px solid #30363d;margin:10px 0;overflow:hidden}
+.vec-hd{padding:10px 16px;background:#21262d;border-bottom:1px solid #30363d;font-family:var(--mono);font-size:12px;color:#8b949e;display:flex;justify-content:space-between;align-items:center}
+.vec-hd .tag{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
+.vec-body{padding:12px 16px}
+.vec-row{display:flex;gap:10px;margin-bottom:8px;font-size:12px}
+.vec-row:last-child{margin-bottom:0}
+.vec-k{font-family:var(--mono);color:#8b949e;min-width:120px;flex-shrink:0;padding-top:1px}
+.vec-v{font-family:var(--mono);color:#a5d6ff;word-break:break-all;line-height:1.5}
+.vec-v.ok{color:#3fb950}
+
+/* ── FIELD SPEC LEGEND ── */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+
+/* ── TABS ── */
+.tab-nav{display:flex;border-bottom:1px solid var(--bd);margin-bottom:0;gap:2px;background:var(--bg3);padding:6px 6px 0;border-radius:var(--r-lg) var(--r-lg) 0 0}
+.tab-btn{background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;padding:7px 16px;font-size:13px;font-weight:500;color:var(--tx3);font-family:var(--sans);border-radius:var(--r-sm) var(--r-sm) 0 0;margin-bottom:-1px}
+.tab-btn.active{background:var(--bg2);color:var(--accent);border-bottom-color:var(--accent)}
+.tab-btn:hover:not(.active){color:var(--tx2);background:var(--bg2)}
+.tab-pane{display:none}.tab-pane.active{display:block}
+.tabbed{border:1px solid var(--bd);border-radius:var(--r-lg);overflow:hidden;margin:14px 0;box-shadow:var(--sh)}
+.tabbed .code-wrap{margin:0;border-radius:0;border:none;box-shadow:none}
+
+/* ── FAQ ── */
+.faq-item{border:1px solid var(--bd);border-radius:var(--r);margin-bottom:8px;overflow:hidden}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;cursor:pointer;font-size:14px;font-weight:500;color:var(--tx);background:var(--bg2)}
+.faq-q:hover{background:var(--bg3)}
+.faq-q .arr{transition:transform var(--t);color:var(--tx3)}
+.faq-item.open .faq-q .arr{transform:rotate(90deg)}
+.faq-a{display:none;padding:12px 16px;font-size:14px;color:var(--tx2);background:var(--bg3);border-top:1px solid var(--bd)}
+.faq-item.open .faq-a{display:block}
+
+/* ── FOOTER ── */
+.footer{border-top:1px solid var(--bd);padding:28px 0;text-align:center;font-size:13px;color:var(--tx3)}
+.footer a{color:var(--tx2)}
+
+/* ── UTIL ── */
+.mono{font-family:var(--mono)}.pi-color{color:var(--pi)}.accent{color:var(--accent)}
+.inline-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mt-sm{margin-top:8px}.mt{margin-top:16px}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav class="nav">
+  <a href="#" class="nav-brand">
+    <span class="nav-pi">π</span>
+    <span class="nav-name">openpip.org</span>
+    <span class="nav-ver">v2.2</span>
+  </a>
+  <div class="nav-links">
+    <a href="#overview">Overview</a>
+    <a href="#quickstart">Quick Start</a>
+    <a href="#algorithm">Algorithm</a>
+    <a href="#feed-format">Feed Format</a>
+    <a href="#fields">Fields</a>
+    <a href="#code">Code</a>
+    <a href="#vectors">Test Vectors</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-theme" id="theme-btn" onclick="toggleTheme()">🌙</button>
+    <a href="./pip-studio.html" class="nav-btn">🛠 Studio →</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<div class="hero" id="top">
+  <div class="hero-badges">
+    <span class="badge pi">π = 3.14159265358979...</span>
+    <span class="badge ok">Ed25519</span>
+    <span class="badge ok">SHA-256</span>
+    <span class="badge inv">Base58</span>
+    <span class="badge">Spec v2.2</span>
+    <span class="badge">100% Client-side</span>
+  </div>
+  <h1>Product Identity Protocol</h1>
+  <p>A cryptographic standard for giving any physical or digital product a permanent, unforgeable, self-verifiable identity. No central registry. No fees. Anchored to the mathematical constant π.</p>
+  <div class="hero-links">
+    <a href="#quickstart" class="hero-link-primary">Quick Start (5 min)</a>
+    <a href="#algorithm" class="hero-link-ghost">Algorithm Reference</a>
+    <a href="./pip-studio.html" class="hero-link-ghost">🛠 Open Studio</a>
+  </div>
+</div>
+
+<div class="page-grid">
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-group">
+    <div class="sidebar-title">Getting Started</div>
+    <a href="#overview" class="sidebar-link">Overview</a>
+    <a href="#concepts" class="sidebar-link">Core Concepts</a>
+    <a href="#quickstart" class="sidebar-link">Quick Start</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-title">Algorithm</div>
+    <a href="#algo-keygen" class="sidebar-link">Key Generation</a>
+    <a href="#algo-pid" class="sidebar-link">PID Derivation</a>
+    <a href="#algo-canonical" class="sidebar-link">Canonical JSON</a>
+    <a href="#algo-sign" class="sidebar-link">Signing</a>
+    <a href="#algo-chain" class="sidebar-link">Hash Chain</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-title">Reference</div>
+    <a href="#feed-format" class="sidebar-link">Feed Format</a>
+    <a href="#fields" class="sidebar-link">Field Reference</a>
+    <a href="#roles" class="sidebar-link">Roles</a>
+    <a href="#discovery" class="sidebar-link">Discovery (DNS + .well-known)</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-title">Code Examples</div>
+    <a href="#code-js" class="sidebar-link">JavaScript / Node.js</a>
+    <a href="#code-py" class="sidebar-link">Python</a>
+    <a href="#code-go" class="sidebar-link">Go</a>
+    <a href="#code-php" class="sidebar-link">PHP</a>
+    <a href="#code-curl" class="sidebar-link">cURL / REST</a>
+    <a href="#code-ai" class="sidebar-link">AI Prompt Templates</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-title">Appendix</div>
+    <a href="#vectors" class="sidebar-link">Test Vectors (Appendix D)</a>
+    <a href="#faq" class="sidebar-link">FAQ</a>
+    <a href="#changelog" class="sidebar-link">Changelog</a>
+  </div>
+</aside>
+
+<!-- ══════════════ CONTENT ══════════════ -->
+<main class="content">
+
+<!-- ───────────── OVERVIEW ───────────── -->
+<section class="section" id="overview">
+  <h2>Overview</h2>
+  <p>PIP assigns every product a <strong>16-character PID</strong> (Product Identity) derived deterministically from the creator's Ed25519 public key and a product nonce. The PID is permanent, unforgeable without the private key, and verifiable by anyone offline.</p>
+
+  <div class="card">
+    <h4>What PIP solves</h4>
+    <ul>
+      <li><strong>Counterfeit prevention</strong> — a PID cryptographically proves it was created by the private-key holder</li>
+      <li><strong>No central authority</strong> — verification is pure math, no API calls required</li>
+      <li><strong>Immutable invariants</strong> — physical properties (brand, material, GTIN) are signed and cannot be altered post-publication</li>
+      <li><strong>Supply chain transparency</strong> — roles (creator / manufacturer / dealer) encoded in the feed</li>
+      <li><strong>Google Merchant Center compatible</strong> — feed fields map directly to Shopping feed requirements</li>
+    </ul>
+  </div>
+
+  <div class="callout pi">
+    <span class="callout-icon">π</span>
+    <span>The protocol is anchored to the infinite, non-repeating decimal expansion of π. This makes the genesis constant universally verifiable and impossible to claim ownership of.</span>
+  </div>
+</section>
+
+<!-- ───────────── CORE CONCEPTS ───────────── -->
+<section class="section" id="concepts">
+  <h2>Core Concepts</h2>
+
+  <h3>The PID (Product Identity)</h3>
+  <p>A PID is exactly <strong>16 Base58 characters</strong>, e.g. <code>5xcJLpHK3zUgNkT6</code>. It encodes the creator's identity and the product's unique nonce. Same inputs always produce the same PID — it is <em>deterministic</em>.</p>
+
+  <h3>Field model: invariant · localized · suggested price · dealer offer</h3>
+  <div class="legend">
+    <span class="tag tag-inv">invariant</span> Physical facts — <strong>signed</strong>, immutable after first publication (brand, material, GTIN, weight…)
+  </div>
+  <div class="legend">
+    <span class="tag tag-loc">localized</span> Human-readable text per language — <strong>signed</strong> (name, description, images)
+  </div>
+  <div class="legend">
+    <span class="tag tag-mut">suggested_price</span> Manufacturer's recommended price (MSRP) — <strong>signed</strong>, optional, just a guideline (spec §6.4)
+  </div>
+  <div class="legend">
+    <span class="tag tag-mut">dealer offer</span> Actual price &amp; availability — set by the <strong>dealer</strong> in <code>offers</code>, never inside the manufacturer feed (spec §6.3)
+  </div>
+
+  <h3>Hash Chain</h3>
+  <p>Each product in a bundle is an <strong>independent, self-verifying genesis feed</strong> (<code>pip:seq=1</code>, <code>pip:prev_hash=GENESIS_HASH</code>). The hash chain links a <em>single PID's own versions over time</em> — a later feed's <code>pip:prev_hash</code> equals the previous <code>feed_hash</code> of the <strong>same</strong> PID — not different products in the bundle. Tampering with any past version of a PID breaks that PID's chain and is detectable (spec §23.5, D.5).</p>
+
+  <h3>Feed Types</h3>
+  <p><strong>Single feed</strong> (most common) — one producer, one <code>products</code> array, one signing key.<br>
+  <strong>Bundled feed / Variant C</strong> — an aggregator bundles multiple single feeds into a <code>pip:feeds</code> array. Each sub-feed is independently verifiable.</p>
+</section>
+
+<!-- ───────────── QUICK START ───────────── -->
+<section class="section" id="quickstart">
+  <h2>Quick Start</h2>
+  <p>Publish your first signed PIP feed in 5 minutes using the <strong>browser-based Studio</strong> or the <strong>Node.js snippet</strong> below.</p>
+
+  <div class="callout ok">
+    <span class="callout-icon">🛠</span>
+    <span><strong>No-code path:</strong> open <a href="./pip-studio.html">PIP Studio</a>, generate a key pair (Block 1), fill in your product (Block 3), download the ZIP and upload <code>index.json</code> to <code>/.well-known/pip/index.json</code>. Done.</span>
+  </div>
+
+  <h3>Minimal Node.js example (no dependencies)</h3>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">quickstart.mjs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-javascript">// PIP v2.2 — Minimal quickstart (Node.js 18+, zero npm deps)
+import { createHash, generateKeyPairSync } from 'node:crypto';
+
+// ── Protocol constants ──────────────────────────────────────────────
+const PIP_CONSTANT = "3.14159265358979323846264338327950288";
+const PROTOCOL_ID  = "pip/1.0/db8dc559";
+const GENESIS_HASH = "sha256:" + "0".repeat(64);
+const BASE58       = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+
+// ── Utilities ───────────────────────────────────────────────────────
+function base58Encode(bytes) {
+  let n = 0n;
+  for (const b of bytes) n = n * 256n + BigInt(b);
+  let r = '';
+  while (n > 0n) { r = BASE58[Number(n % 58n)] + r; n /= 58n; }
+  for (const b of bytes) { if (b !== 0) break; r = BASE58[0] + r; }
+  return r;
+}
+
+function canonicalJSON(obj) {
+  if (obj === null || typeof obj !== 'object') return JSON.stringify(obj);
+  if (Array.isArray(obj)) return '[' + obj.map(canonicalJSON).join(',') + ']';
+  return '{' + Object.keys(obj).sort()
+    .map(k => JSON.stringify(k) + ':' + canonicalJSON(obj[k]))
+    .join(',') + '}';
+}
+
+function sha256(str) {
+  return createHash('sha256').update(str, 'utf8').digest();
+}
+
+// ── PID derivation ──────────────────────────────────────────────────
+// pid = Base58( SHA-256( PIP_CONSTANT + pubkeyHex + nonce ) ).slice(0, 16)
+function derivePID(pubkeyHex, nonce) {
+  const payload = PIP_CONSTANT + pubkeyHex + nonce;
+  return base58Encode(sha256(payload)).slice(0, 16);
+}
+
+// ── Key generation ──────────────────────────────────────────────────
+// Returns { privateKey: Buffer(64), publicKey: Buffer(32) }
+function generateKeyPair() {
+  const { privateKey, publicKey } =
+    generateKeyPairSync('ed25519', { privateKeyEncoding: { type: 'pkcs8', format: 'der' },
+                                     publicKeyEncoding:  { type: 'spki',  format: 'der' } });
+  // DER-encoded ed25519: last 32 bytes are the raw key material
+  const privSeed = privateKey.slice(-32);
+  const pubRaw   = publicKey.slice(-32);
+  return { privSeed, pubRaw };
+}
+
+// ── Sign ────────────────────────────────────────────────────────────
+function signPayload(payloadObj, privSeed) {
+  const { privateKey } = generateKeyPairSync('ed25519'); // placeholder
+  // In production use @noble/ed25519 or tweetnacl for seed-based signing
+  // This example uses Node's built-in (requires a key object, not shown for brevity)
+  const canonical = canonicalJSON(payloadObj);
+  // ... see full example in the Code section
+  return 'base64url:SIGNATURE';
+}
+
+// ── Build feed ──────────────────────────────────────────────────────
+async function buildFeed({ nonce, brand, name, price, currency, privSeed, pubRaw }) {
+  const pubHex = pubRaw.toString('hex');
+  const pubB64 = pubRaw.toString('base64url');
+  const pid    = derivePID(pubHex, nonce);
+
+  const signedPayload = {
+    "invariant":          { brand },
+    "pip:pid":            pid,
+    "pip:prev_hash":      GENESIS_HASH,   // first product: genesis
+    "pip:product_nonce":  nonce,
+    "pip:protocol_id":    PROTOCOL_ID,
+    "pip:pubkey":         "base64url:" + pubB64,
+    "pip:seq":            1,
+    "pip:status":         "active",
+    "pip:vid":            1
+  };
+
+  const canonical   = canonicalJSON(signedPayload);
+  const prevHash    = "sha256:" + sha256(canonical).toString('hex');
+
+  // §33 Variant C: key is "pip:feeds" (not "products")
+  return {
+    "pip:feed_version":  "2.2",
+    "pip:feed_type":     "bundle",
+    "pip:owner_pubkey":  "base64url:" + pubB64,
+    "pip:protocol_id":   PROTOCOL_ID,
+    "pip:roles":         ["creator"],
+    "pip:generated_at":  new Date().toISOString(),
+    "pip:feeds": [{
+      ...signedPayload,
+      "pip:roles":      ["creator"],
+      "pip:signature":  "base64url:<sign canonicalJSON above with Ed25519>",
+      "pip:signed_at":  new Date().toISOString()
+    }]
+  };
+}
+
+// ── Usage ───────────────────────────────────────────────────────────
+const { privSeed, pubRaw } = generateKeyPair();
+const feed = await buildFeed({
+  nonce: 'product:sku-001', brand: 'Floksi',
+  name:  'Cat Hoodie XS',  price: 350, currency: 'UAH',
+  privSeed, pubRaw
+});
+console.log(JSON.stringify(feed, null, 2));
+</code></pre>
+  </div>
+
+  <p>For a production-ready implementation with real Ed25519 signing, see the <a href="#code-js">full JavaScript example</a> using <code>tweetnacl</code>.</p>
+</section>
+
+<!-- ───────────── ALGORITHM ───────────── -->
+<section class="section" id="algorithm">
+  <h2>Algorithm Reference</h2>
+
+  <!-- KEY GEN -->
+  <h3 id="algo-keygen">Key Generation</h3>
+  <p>PIP uses <strong>Ed25519</strong> (RFC 8032). The user stores a 32-byte <em>seed</em> (private key). The public key is derived deterministically from the seed.</p>
+
+  <div class="const-grid">
+    <div class="const-item"><div class="const-label">Key type</div><div class="const-val">Ed25519 (Twisted Edwards)</div></div>
+    <div class="const-item"><div class="const-label">Seed (stored)</div><div class="const-val">32 bytes → base64url (43 chars)</div></div>
+    <div class="const-item"><div class="const-label">Public key</div><div class="const-val">32 bytes → base64url (43 chars) or 64 hex chars</div></div>
+    <div class="const-item"><div class="const-label">Signature</div><div class="const-val">64 bytes → base64url (86 chars)</div></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="callout-icon">⚠</span>
+    <span>The <strong>seed</strong> is what the user saves as their "private key". Never store or transmit the 64-byte extended key — always derive from the 32-byte seed.</span>
+  </div>
+
+  <!-- PID DERIVATION -->
+  <h3 id="algo-pid">PID Derivation</h3>
+  <p>The PID is a <strong>permanent cryptographic fingerprint</strong> of (creator identity + product nonce). It is computed entirely from public information — anyone can verify it.</p>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">pseudocode</span><span class="code-file">PID Algorithm</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-javascript">// Step 1: Convert public key to hex
+pubkey_hex = bytes_to_hex( base64url_decode( pip:pubkey ) )
+
+// Step 2: Build payload string (UTF-8)
+payload = PIP_CONSTANT + pubkey_hex + product_nonce
+// e.g. "3.14159265358979323846264338327950288"  (the bare number π — nothing else)
+//    + "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29"
+//    + "product:001"
+
+// Step 3: SHA-256 → 32 bytes
+hash = SHA256( UTF8(payload) )
+
+// Step 4: Base58 encode
+b58  = Base58Encode( hash )
+
+// Step 5: Take first 16 characters
+pid  = b58[0:16]
+</code></pre>
+  </div>
+
+  <div class="card">
+    <h4>Protocol constants (exact strings)</h4>
+    <div class="const-grid">
+      <div class="const-item" style="grid-column:1/-1">
+        <div class="const-label">PIP_CONSTANT — used as prefix in PID payload</div>
+        <div class="const-val">3.14159265358979323846264338327950288</div>
+      </div>
+      <div class="const-item" style="grid-column:1/-1">
+        <div class="const-label">PROTOCOL_ID — sha256("3.14159…")[:8] (the bare number π)</div>
+        <div class="const-val">pip/1.0/db8dc559</div>
+      </div>
+      <div class="const-item" style="grid-column:1/-1">
+        <div class="const-label">GENESIS_HASH — prev_hash for the first product in any feed</div>
+        <div class="const-val">sha256:0000000000000000000000000000000000000000000000000000000000000000</div>
+      </div>
+      <div class="const-item" style="grid-column:1/-1">
+        <div class="const-label">BASE58 alphabet (58 chars — excludes: 0, O, I, l)</div>
+        <div class="const-val">123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANONICAL JSON -->
+  <h3 id="algo-canonical">Canonical JSON (RFC 8785)</h3>
+  <p>Before signing or hashing, the payload object is serialized to <strong>canonical JSON</strong>: alphabetically sorted keys, no whitespace, Unicode characters preserved (not ASCII-escaped).</p>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">canonicalJSON.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-javascript">function canonicalJSON(obj) {
+  if (obj === null)           return 'null';
+  if (typeof obj === 'boolean') return String(obj);
+  if (typeof obj === 'number')  return JSON.stringify(obj);
+  if (typeof obj === 'string')  return JSON.stringify(obj); // Unicode preserved, not \\uXXXX
+  if (Array.isArray(obj))
+    return '[' + obj.map(canonicalJSON).join(',') + ']';
+  if (typeof obj === 'object')
+    return '{' + Object.keys(obj).sort()
+      .map(k => JSON.stringify(k) + ':' + canonicalJSON(obj[k]))
+      .join(',') + '}';
+}
+
+// Example:
+canonicalJSON({"name":"Дрон","brand":"Floksi","price":350})
+// → '{"brand":"Floksi","name":"Дрон","price":350}'
+</code></pre>
+  </div>
+
+  <!-- SIGNING -->
+  <h3 id="algo-sign">Signing</h3>
+  <p>The <strong>signed payload</strong> is the product record <em>minus</em> a small unsigned set. Everything else is hashed and signed — <code>invariant</code>, <code>localized</code>, <code>commerce</code>, <code>sku_variants</code>, and the <code>pip:</code> core fields. Only transport/presentation metadata stays outside the signature: <code>pip:signature</code>, <code>pip:signed_at</code>, <code>pip:feed_hash</code>, <code>pip:feed_url</code>, <code>pip:transfer_from</code>, <code>pip:roles</code>, and the dealer <code>offers</code> block. The rule is a single source of truth: <code>signed_payload = record \ SIGNING_EXCLUDED</code> — the signer builds it and every verifier reconstructs it identically.</p>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">signed-payload structure</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-javascript">// signed_payload = record MINUS the unsigned set. invariant, localized AND
+// commerce are all signed; canonicalJSON then sorts every key deterministically.
+const SIGNING_EXCLUDED = new Set([
+  "pip:signature", "pip:signed_at", "pip:feed_hash", "pip:feed_url",
+  "pip:transfer_from", "pip:roles", "offers"   // unsigned transport / presentation
+]);
+const signedPayload = {
+  "invariant":         { /* brand, gtin, color, material, weight_g… — signed, VID-locked */ },
+  "localized":         { /* uk:{name,description,images}, … — signed text & media */ },
+  "commerce":          { "suggested_price": 350, "price_currency": "UAH" }, // MSRP: signed, optional, updatable
+  "pip:pid":           "5xcJLpHK3zUgNkT6",
+  "pip:prev_hash":     "sha256:000...000",       // 71 chars
+  "pip:product_nonce": "product:sku-001",
+  "pip:protocol_id":   "pip/1.0/db8dc559",
+  "pip:pubkey":        "base64url:O2onvM62...",  // 43/44 chars
+  "pip:seq":           1,                         // integer, 1-based
+  "pip:status":        "active",  // §32.3: "draft"|"active"|"pending_transfer"|"deprecated"|"archived"
+  "pip:vid":           1                           // version, bumps only if invariant changes
+};
+
+// Sign:
+const canonical  = canonicalJSON(signedPayload);     // deterministic string
+const msgBytes   = new TextEncoder().encode(canonical);
+const sigBytes   = nacl.sign.detached(msgBytes, secretKey); // Ed25519
+const signature  = "base64url:" + bytesToBase64url(sigBytes);
+
+// This record's feed_hash = pip:prev_hash for the SAME pid's NEXT version
+// (bundle members are all genesis, seq=1 — do NOT chain into the next product):
+const hashBytes  = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical));
+const feedHash   = "sha256:" + bytesToHex(new Uint8Array(hashBytes));
+</code></pre>
+  </div>
+
+  <!-- HASH CHAIN -->
+  <h3 id="algo-chain">Hash Chain</h3>
+  <div class="algo-steps">
+    <div class="algo-step"><div class="algo-step-body"><strong>Product #1: prev_hash = GENESIS_HASH</strong><p><code>"sha256:" + "0".repeat(64)</code> — always, for the first product in any feed or after <code>clearFeed()</code>.</p></div></div>
+    <div class="algo-step"><div class="algo-step-body"><strong>After signing product #N: compute its hash</strong><p><code>hash_N = "sha256:" + sha256hex( canonicalJSON( signedPayload_N ) )</code></p></div></div>
+    <div class="algo-step"><div class="algo-step-body"><strong>Every bundle member: prev_hash = GENESIS_HASH, seq = 1</strong><p>Each product is its own genesis, regardless of position in the bundle. Do NOT chain one product's hash into the next product's <code>pip:prev_hash</code>.</p></div></div>
+    <div class="algo-step"><div class="algo-step-body"><strong>A PID advances to seq = 2 only for a NEW version of that SAME PID</strong><p>Re-sign the same <code>pip:pid</code> with updated data; then <code>pip:prev_hash</code> = that PID's previous <code>feed_hash</code>. Adding more products to a bundle just appends more genesis records.</p></div></div>
+  </div>
+</section>
+
+<!-- ───────────── FEED FORMAT ───────────── -->
+<section class="section" id="feed-format">
+  <h2>Feed Format</h2>
+  <p>A PIP feed is a single JSON file, typically published at <code>/.well-known/pip/index.json</code>.</p>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">json</span><span class="code-file">index.json — complete annotated example</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-json">{
+  "pip:feed_version":  "2.2",
+  "pip:feed_type":     "bundle",
+  "pip:owner_pubkey":  "base64url:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik",
+  "pip:protocol_id":   "pip/1.0/db8dc559",
+  "pip:roles":         ["creator", "manufacturer"],
+  "pip:anchor_domain": "floksi.ua",
+  "pip:generated_at":  "2026-06-13T12:00:00.000Z",
+  "pip:feeds": [
+    {
+      // ── SIGNED data: invariant + localized + commerce + pip: core ───
+      // §33 Variant C: the array key is "pip:feeds", not "products"
+      "invariant": {
+        "brand":             "Floksi",
+        "color":             "BLACK",
+        "material":          "COTTON",
+        "gtin":              "4820000000001",
+        "weight_g":          120,
+        "country_of_origin": "UA"
+      },
+      "localized": {            // signed text & media (§15.1)
+        "uk": { "name": "Худі для кота XS", "description": "М'яке флісове худі.", "images": ["https://floksi.ua/img/hoodie-xs-black.jpg"], "inLanguage": "uk", "source": "manufacturer" },
+        "en": { "name": "Cat Hoodie XS",    "description": "Soft fleece hoodie.",  "images": ["https://floksi.ua/img/hoodie-xs-black.jpg"], "inLanguage": "en", "source": "manufacturer" }
+      },
+      "commerce": {             // MSRP — signed, but updatable without a new VID (§6.4)
+        "suggested_price":   350,
+        "price_currency":    "UAH"
+      },
+      "pip:pid":            "5xcJLpHK3zUgNkT6",
+      "pip:prev_hash":      "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "pip:product_nonce":  "product:sku-001",
+      "pip:protocol_id":    "pip/1.0/db8dc559",
+      "pip:pubkey":         "base64url:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik",
+      "pip:seq":            1,
+      "pip:status":         "active",
+      "pip:vid":            1,
+
+      // ── UNSIGNED: transport metadata + dealer offer (§6.3/§10) ──────
+      "pip:roles":          ["creator", "manufacturer"],
+      "pip:signature":      "base64url:AAAA...SIGNATURE...BBBB",
+      "pip:signed_at":      "2026-06-13T12:00:00.000Z",
+      "pip:feed_url":       "https://floksi.ua/.well-known/pip/index.json",
+      "offers": {             // dealer's ACTUAL price & availability — never signed by the manufacturer
+        "@type":         "Offer",
+        "itemCondition": "new",
+        "price":         350,
+        "priceCurrency": "UAH",
+        "availability":  "InStock",
+        "sku":           "FLK-HOOD-XS-BLK",
+        "url":           "https://floksi.ua/products/cat-hoodie-xs"
+      }
+    }
+  ]
+}
+</code></pre>
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ</span>
+    <span><strong>§33 Variant C:</strong> the array key is always <code>"pip:feeds"</code>. The top-level <code>"pip:feed_type": "bundle"</code> identifies the structure. Legacy parsers may still encounter <code>"products"</code> — a compliant validator must handle both.</span>
+  </div>
+</section>
+
+<!-- ───────────── FIELDS ───────────── -->
+<section class="section" id="fields">
+  <h2>Field Reference</h2>
+
+  <div class="legend">
+    <span class="tag tag-inv">invariant</span> Signed, immutable after publication &nbsp;
+    <span class="tag tag-loc">localized</span> Per-language text/media — signed &nbsp;
+    <span class="tag tag-mut">commerce</span> MSRP — signed, updatable &nbsp;
+    <span class="tag tag-mut">offers</span> Dealer price/stock — unsigned (§6.3) &nbsp;
+    <span class="tag tag-req">required</span> Must be present for valid feed
+  </div>
+
+  <h3>Feed-level fields</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>pip:feed_version</code></td><td>string</td><td>Always <code>"2.2"</code></td></tr>
+        <tr><td><code>pip:owner_pubkey</code></td><td>string</td><td><code>"base64url:&lt;43 chars&gt;"</code> — Ed25519 public key of the feed owner <span class="tag tag-req">required</span></td></tr>
+        <tr><td><code>pip:protocol_id</code></td><td>string</td><td>Always <code>"pip/1.0/db8dc559"</code> <span class="tag tag-req">required</span></td></tr>
+        <tr><td><code>pip:roles</code></td><td>array</td><td><code>["creator"]</code> / <code>["manufacturer"]</code> / <code>["dealer"]</code> or combinations</td></tr>
+        <tr><td><code>pip:anchor_domain</code></td><td>string</td><td>Domain with DNS TXT record (e.g. <code>"floksi.ua"</code>). Required for manufacturer role.</td></tr>
+        <tr><td><code>pip:generated_at</code></td><td>ISO 8601</td><td>Feed generation timestamp</td></tr>
+        <tr><td><code>products</code></td><td>array</td><td>Array of product records <span class="tag tag-req">required</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Product record — signed payload fields</h3>
+  <p>These fields are <strong>canonicalized and signed</strong> (signed payload = record minus the unsigned set). <code>invariant</code>, <code>localized</code> and <code>commerce</code> carry the data; the <code>pip:</code> core fields anchor identity and the hash chain.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>invariant</code></td><td>object</td><td>Physical properties — signed, VID-locked (see invariant fields below)</td></tr>
+        <tr><td><code>localized</code></td><td>object</td><td>Language-keyed name/description/images — signed (see localized fields below)</td></tr>
+        <tr><td><code>commerce</code></td><td>object</td><td>MSRP: <code>suggested_price</code> + <code>price_currency</code> — signed, optional, updatable (§6.4)</td></tr>
+        <tr><td><code>pip:pid</code></td><td>string</td><td>16-char Base58 product identity <span class="tag tag-req">required</span></td></tr>
+        <tr><td><code>pip:prev_hash</code></td><td>string</td><td><code>"sha256:&lt;64 hex&gt;"</code> — <code>GENESIS_HASH</code> for a genesis (seq=1) record; for a later version of the SAME PID, the previous version's <code>feed_hash</code> <span class="tag tag-req">required</span></td></tr>
+        <tr><td><code>pip:product_nonce</code></td><td>string</td><td>Unique nonce used in PID derivation (e.g. <code>"product:sku-001"</code>) <span class="tag tag-req">required</span></td></tr>
+        <tr><td><code>pip:protocol_id</code></td><td>string</td><td><code>"pip/1.0/db8dc559"</code> <span class="tag tag-req">required</span></td></tr>
+        <tr><td><code>pip:pubkey</code></td><td>string</td><td><code>"base64url:&lt;43 chars&gt;"</code> — signer's public key <span class="tag tag-req">required</span></td></tr>
+        <tr><td><code>pip:seq</code></td><td>integer</td><td>1-based sequence number in this feed <span class="tag tag-req">required</span></td></tr>
+        <tr><td><code>pip:status</code></td><td>string</td><td>§32.3 lifecycle: <code>"draft"</code> → <code>"active"</code> → <code>"deprecated"</code> / <code>"archived"</code> / <code>"pending_transfer"</code></td></tr>
+        <tr><td><code>pip:vid</code></td><td>integer</td><td>Payload version, always <code>1</code> in v2.2</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Product record — unsigned metadata</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>pip:signature</code></td><td>string</td><td><code>"base64url:&lt;86 chars&gt;"</code> — Ed25519 signature of canonicalJSON(signedPayload)</td></tr>
+        <tr><td><code>pip:signed_at</code></td><td>ISO 8601</td><td>Signing timestamp</td></tr>
+        <tr><td><code>pip:roles</code></td><td>array</td><td>Roles for this specific product record</td></tr>
+        <tr><td><code>pip:feed_url</code></td><td>URL</td><td>Canonical URL of this feed</td></tr>
+        <tr><td><code>offers</code></td><td>object</td><td>Dealer's actual price/availability — Schema.org Offer, unsigned (§6.3/§10)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="fields-invariant">Invariant fields</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Format</th><th>Google MC</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>brand</code></td><td>string</td><td>Required</td><td>Brand name (canonical)</td></tr>
+        <tr><td><code>gtin</code></td><td>EAN-8/12/13/14</td><td>Required*</td><td>Luhn-validated</td></tr>
+        <tr><td><code>mpn</code></td><td>string</td><td>Required*</td><td>Manufacturer part number (* either gtin or mpn+brand)</td></tr>
+        <tr><td><code>condition</code></td><td>new / refurbished / used</td><td>Required</td><td>Product condition at manufacture</td></tr>
+        <tr><td><code>color</code></td><td>UPPERCASE string</td><td>Clothing req.</td><td>e.g. <code>RED</code>, <code>BLACK</code></td></tr>
+        <tr><td><code>material</code></td><td>UPPERCASE string</td><td>Optional</td><td>e.g. <code>COTTON</code>, <code>CERAMIC</code></td></tr>
+        <tr><td><code>gender</code></td><td>male / female / unisex</td><td>Clothing req.</td><td></td></tr>
+        <tr><td><code>age_group</code></td><td>adult / kids / infant / newborn</td><td>Clothing req.</td><td></td></tr>
+        <tr><td><code>size</code></td><td>string</td><td>Clothing req.</td><td>e.g. <code>40</code>, <code>XL</code></td></tr>
+        <tr><td><code>size_system</code></td><td>EU / US / UK / IT / FR / DE / JP / AU</td><td>Optional</td><td></td></tr>
+        <tr><td><code>weight_g</code></td><td>integer (grams)</td><td>Recommended</td><td></td></tr>
+        <tr><td><code>length_mm</code></td><td>integer (mm)</td><td>Optional</td><td></td></tr>
+        <tr><td><code>width_mm</code></td><td>integer (mm)</td><td>Optional</td><td></td></tr>
+        <tr><td><code>height_mm</code></td><td>integer (mm)</td><td>Optional</td><td></td></tr>
+        <tr><td><code>country_of_origin</code></td><td>ISO 3166-1 alpha-2</td><td>Optional</td><td>e.g. <code>UA</code>, <code>DE</code></td></tr>
+        <tr><td><code>hs_code</code></td><td>string</td><td>Optional</td><td>Harmonized System code for customs</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Commerce fields — signed MSRP (§6.4)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Format</th><th>Object</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>suggested_price</code></td><td>number (≤2 decimals)</td><td><code>commerce</code></td><td>Manufacturer MSRP — signed, optional, updatable without a new VID</td></tr>
+        <tr><td><code>price_currency</code></td><td>ISO 4217 (UAH, USD…)</td><td><code>commerce</code></td><td>Currency of <code>suggested_price</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Dealer-offer fields — unsigned (§6.3/§10)</h3>
+  <p>The dealer's <strong>actual</strong> terms live in a Schema.org <code>offers</code> object; the manufacturer never signs them.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Format</th><th>Google MC</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>price</code></td><td>number (≤2 decimals)</td><td>Required</td><td>Dealer's actual sale price</td></tr>
+        <tr><td><code>priceCurrency</code></td><td>ISO 4217 (UAH, USD…)</td><td>Required</td><td></td></tr>
+        <tr><td><code>availability</code></td><td>InStock / OutOfStock / PreOrder</td><td>Required</td><td></td></tr>
+        <tr><td><code>itemCondition</code></td><td>new / refurbished / used</td><td>Required</td><td>GMC: <code>offers.itemCondition</code></td></tr>
+        <tr><td><code>sku</code></td><td>string</td><td>Required (id)</td><td>Dealer's internal SKU</td></tr>
+        <tr><td><code>url</code></td><td>https:// URL</td><td>Required</td><td>Dealer product page</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Localized fields</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Format</th><th>Google MC</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code></td><td>string</td><td>Required (title)</td><td>Product name in this language</td></tr>
+        <tr><td><code>description</code></td><td>string</td><td>Required</td><td></td></tr>
+        <tr><td><code>images</code></td><td>array of https:// URLs</td><td>Required (image_link)</td><td>First entry is the primary image</td></tr>
+        <tr><td><code>inLanguage</code></td><td>BCP-47 tag</td><td>—</td><td>e.g. <code>uk</code>, <code>en</code>, <code>de</code></td></tr>
+        <tr><td><code>source</code></td><td>manufacturer / dealer / ai_generated</td><td>—</td><td>Origin of this localized content (§15.1)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">💡</span>
+    <span><strong>Custom fields:</strong> add fields not in the registry to <code>invariant.additionalProperty</code> as Schema.org <code>PropertyValue</code> entries — <code>{ "propertyID": "battery_capacity", "name": "battery_capacity", "value": "2000mAh" }</code> (§6.6). They are <strong>signed</strong> like the rest of <code>invariant</code> and extend the protocol without touching its core.</span>
+  </div>
+</section>
+
+<!-- ───────────── ROLES ───────────── -->
+<section class="section" id="roles">
+  <h2>Roles</h2>
+  <p>The <code>pip:roles</code> array describes the identity of the key holder in the product lifecycle. It is stored as <strong>unsigned metadata</strong> (not in the signed payload).</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Role</th><th>Meaning</th><th>pip:anchor_domain required?</th></tr></thead>
+      <tbody>
+        <tr><td><code>creator</code></td><td>Original author / designer</td><td>No</td></tr>
+        <tr><td><code>manufacturer</code></td><td>Physical producer</td><td>Yes — domain with DNS TXT record</td></tr>
+        <tr><td><code>dealer</code></td><td>Distributor / reseller (does not sign; references a PID)</td><td>No</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ───────────── DISCOVERY ───────────── -->
+<section class="section" id="discovery">
+  <h2>Discovery (DNS + .well-known)</h2>
+  <h3>.well-known path</h3>
+  <p>Publish your feed at the well-known path so verifiers can find it automatically:</p>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">text</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-text">https://yourdomain.ua/.well-known/pip/index.json
+
+# Required HTTP headers:
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+</code></pre>
+  </div>
+
+  <h3>DNS TXT Record (per product)</h3>
+  <p>For maximum verifiability, add a DNS TXT record for each product using the <code>_pip</code> subdomain:</p>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">dns</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-text">; Zone: yourdomain.ua
+_pip.yourdomain.ua.  TXT  "pip1 pid=5xcJLpHK3zUgNkT6 pubkey=O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik nonce=product:sku-001"
+
+; Lookup for verifiers:
+$ dig TXT _pip.yourdomain.ua
+</code></pre>
+  </div>
+</section>
+
+<!-- ───────────── CODE EXAMPLES ───────────── -->
+<section class="section" id="code">
+  <h2>Code Examples</h2>
+
+  <!-- ── JAVASCRIPT ── -->
+  <h3 id="code-js">JavaScript / Node.js (with tweetnacl)</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">pip-full.mjs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-javascript">/**
+ * PIP v2.2 — Full implementation
+ * Dependencies: tweetnacl, tweetnacl-util
+ * npm install tweetnacl tweetnacl-util
+ */
+import nacl      from 'tweetnacl';
+import naclUtil  from 'tweetnacl-util';
+import { createHash } from 'node:crypto';
+
+const PIP_CONSTANT = "3.14159265358979323846264338327950288";
+const PROTOCOL_ID  = "pip/1.0/db8dc559";
+const GENESIS_HASH = "sha256:" + "0".repeat(64);
+const BASE58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+
+// ── Encoding ──────────────────────────────────────────────────────
+const bytesToHex  = b => Buffer.from(b).toString('hex');
+const b64uToBytes = s => Buffer.from(s.replace(/-/g,'+').replace(/_/g,'/'), 'base64');
+const bytesToB64u = b => Buffer.from(b).toString('base64url');
+
+function base58Encode(bytes) {
+  let n = BigInt('0x' + bytesToHex(bytes));
+  let r = '';
+  while (n > 0n) { r = BASE58[Number(n % 58n)] + r; n /= 58n; }
+  for (const b of bytes) { if (b !== 0) break; r = BASE58[0] + r; }
+  return r;
+}
+
+function canonicalJSON(obj) {
+  if (obj === null || typeof obj !== 'object') return JSON.stringify(obj);
+  if (Array.isArray(obj)) return '[' + obj.map(canonicalJSON).join(',') + ']';
+  return '{' + Object.keys(obj).sort()
+    .map(k => JSON.stringify(k) + ':' + canonicalJSON(obj[k]))
+    .join(',') + '}';
+}
+
+function sha256hex(str) {
+  return createHash('sha256').update(str, 'utf8').digest('hex');
+}
+
+// ── PID ───────────────────────────────────────────────────────────
+export function derivePID(pubkeyHex, nonce) {
+  const payload  = PIP_CONSTANT + pubkeyHex + nonce;
+  const hashBuf  = createHash('sha256').update(payload, 'utf8').digest();
+  return base58Encode(hashBuf).slice(0, 16);
+}
+
+// ── Keys ─────────────────────────────────────────────────────────
+export function generateKeyPair() {
+  const kp = nacl.sign.keyPair();
+  return {
+    seed:     bytesToB64u(kp.secretKey.slice(0, 32)), // what user saves
+    pubkey:   bytesToB64u(kp.publicKey),
+    pubkeyHex: bytesToHex(kp.publicKey),
+    _secretKey: kp.secretKey,
+    _publicKey: kp.publicKey
+  };
+}
+
+export function keyPairFromSeed(seedB64u) {
+  const seed = b64uToBytes(seedB64u);
+  if (seed.length !== 32) throw new Error(`seed must be 32B, got ${seed.length}B`);
+  const kp = nacl.sign.keyPair.fromSeed(seed);
+  return {
+    pubkey:    bytesToB64u(kp.publicKey),
+    pubkeyHex: bytesToHex(kp.publicKey),
+    _secretKey: kp.secretKey,
+    _publicKey: kp.publicKey
+  };
+}
+
+// ── Build & sign a feed ────────────────────────────────────────────
+export function buildFeed({ products, seedB64u, feedUrl, roles = ['creator'], anchorDomain }) {
+  const kp      = keyPairFromSeed(seedB64u);
+  const records = [];
+  // Each product is its OWN genesis (pip:seq=1, pip:prev_hash=GENESIS_HASH). The hash chain
+  // links a single PID's versions over time (spec §23.5, D.5), NOT products within a bundle.
+
+  for (const prod of products) {
+    const pid = derivePID(kp.pubkeyHex, prod.nonce);
+
+    // SIGNED data objects: invariant + localized + commerce (+ pip: core).
+    const signedPayload = {
+      "invariant":         prod.invariant || {},
+      ...(prod.localized ? { "localized": prod.localized } : {}),
+      ...(prod.commerce  ? { "commerce":  prod.commerce  } : {}),
+      "pip:pid":           pid,
+      "pip:prev_hash":     GENESIS_HASH,
+      "pip:product_nonce": prod.nonce,
+      "pip:protocol_id":   PROTOCOL_ID,
+      "pip:pubkey":        "base64url:" + kp.pubkey,
+      "pip:seq":           1,
+      "pip:status":        "active",
+      "pip:vid":           1
+    };
+
+    const canonical = canonicalJSON(signedPayload);
+    const msgBytes  = naclUtil.decodeUTF8(canonical);
+    const sigBytes  = nacl.sign.detached(msgBytes, kp._secretKey);
+
+    // record = signedPayload + UNSIGNED transport/presentation (all in SIGNING_EXCLUDED)
+    const record = {
+      ...signedPayload,
+      "pip:roles":     roles,
+      "pip:signature": "base64url:" + bytesToB64u(sigBytes),
+      "pip:signed_at": new Date().toISOString()
+    };
+    if (feedUrl)     record["pip:feed_url"] = feedUrl;
+    if (prod.offers) record["offers"]       = prod.offers;   // dealer offer — unsigned (§6.3/§10)
+
+    records.push(record);
+    seq++;
+  }
+
+  // §33 Variant C: "pip:feeds" is the canonical key
+  const indexJson = {
+    "pip:feed_version":  "2.2",
+    "pip:feed_type":     "bundle",
+    "pip:owner_pubkey":  "base64url:" + kp.pubkey,
+    "pip:protocol_id":   PROTOCOL_ID,
+    "pip:roles":         roles,
+    "pip:generated_at":  new Date().toISOString(),
+    "pip:feeds":         records   // §33: NOT "products"
+  };
+  if (anchorDomain) indexJson["pip:anchor_domain"] = anchorDomain;
+  return indexJson;
+}
+
+// ── Verify a feed ─────────────────────────────────────────────────
+export function verifyFeed(indexJson) {
+  const errors = [];
+  if (indexJson['pip:protocol_id'] !== PROTOCOL_ID)
+    errors.push('wrong protocol_id');
+
+  // signed payload = record MINUS the unsigned set (single rule, mirrors the signer)
+  const SIGNING_EXCLUDED = new Set(["pip:signature","pip:signed_at","pip:feed_hash","pip:feed_url","pip:transfer_from","pip:roles","offers"]);
+  for (const [i, p] of (indexJson['pip:feeds'] || indexJson.products).entries()) {
+    // Each record is its OWN genesis — the chain links a PID's versions over time
+    // (spec §23.5, D.5), not products within the bundle.
+    if (Number(p['pip:seq']) === 1 && p['pip:prev_hash'] !== GENESIS_HASH)
+      errors.push(`[${i}] genesis record must have pip:prev_hash === GENESIS_HASH`);
+
+    const sp = {};
+    for (const k of Object.keys(p)) if (!SIGNING_EXCLUDED.has(k)) sp[k] = p[k];
+
+    const canonical = canonicalJSON(sp);
+    const msg       = naclUtil.decodeUTF8(canonical);
+    const pub       = b64uToBytes(p['pip:pubkey'].replace('base64url:', ''));
+    const sig       = b64uToBytes(p['pip:signature'].replace('base64url:', ''));
+    if (!nacl.sign.detached.verify(msg, sig, pub))
+      errors.push(`[${i}] invalid Ed25519 signature`);
+
+    const pid = derivePID(bytesToHex(pub), p['pip:product_nonce']);
+    if (pid !== p['pip:pid'])
+      errors.push(`[${i}] PID mismatch: got ${pid}`);
+  }
+  return { valid: errors.length === 0, errors };
+}
+
+// ── Example usage ─────────────────────────────────────────────────
+const kp   = generateKeyPair();
+const feed = buildFeed({
+  seedB64u:    kp.seed,
+  feedUrl:     'https://floksi.ua/.well-known/pip/index.json',
+  roles:       ['creator', 'manufacturer'],
+  anchorDomain:'floksi.ua',
+  products: [{
+    nonce:    'product:sku-001',
+    invariant:{ brand:'Floksi', color:'BLACK', material:'COTTON' },
+    localized:{ uk:{ name:'Худі XS', images:['https://floksi.ua/img/hoodie-xs.jpg'], inLanguage:'uk', source:'manufacturer' } },
+    commerce: { suggested_price:350, price_currency:'UAH' },          // signed MSRP (§6.4)
+    offers:   { '@type':'Offer', price:350, priceCurrency:'UAH',      // dealer offer — unsigned (§6.3)
+                availability:'InStock', itemCondition:'new',
+                url:'https://floksi.ua/products/hoodie-xs' }
+  }]
+});
+console.log(JSON.stringify(feed, null, 2));
+const result = verifyFeed(feed);
+console.log('Valid:', result.valid, result.errors);
+</code></pre>
+  </div>
+
+  <!-- ── PYTHON ── -->
+  <h3 id="code-py">Python 3.10+</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">python</span><span class="code-file">pip_v22.py</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-python"># PIP v2.2 — Python implementation
+# pip install cryptography
+import hashlib, json, base64
+from datetime import datetime, timezone
+from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+    Ed25519PrivateKey, Ed25519PublicKey
+)
+from cryptography.hazmat.primitives.serialization import (
+    Encoding, PublicFormat, PrivateFormat, NoEncryption
+)
+
+PIP_CONSTANT = "3.14159265358979323846264338327950288"
+PROTOCOL_ID  = "pip/1.0/db8dc559"
+GENESIS_HASH = "sha256:" + "0" * 64
+BASE58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+
+
+# ── Encoding ──────────────────────────────────────────────────────
+def base58_encode(data: bytes) -> str:
+    n = int.from_bytes(data, 'big')
+    r = ''
+    while n > 0:
+        n, rem = divmod(n, 58)
+        r = BASE58[rem] + r
+    for b in data:
+        if b != 0: break
+        r = BASE58[0] + r
+    return r
+
+def b64u_encode(b: bytes) -> str:
+    return base64.urlsafe_b64encode(b).rstrip(b'=').decode()
+
+def b64u_decode(s: str) -> bytes:
+    s = s.removeprefix('base64url:')
+    pad = (4 - len(s) % 4) % 4
+    return base64.urlsafe_b64decode(s + '=' * pad)
+
+def canonical_json(obj) -> str:
+    """RFC 8785 canonical JSON: sorted keys, no whitespace, unicode preserved."""
+    if isinstance(obj, dict):
+        return '{' + ','.join(
+            json.dumps(k) + ':' + canonical_json(v)
+            for k, v in sorted(obj.items())
+        ) + '}'
+    if isinstance(obj, list):
+        return '[' + ','.join(canonical_json(v) for v in obj) + ']'
+    # ensure_ascii=False preserves e.g. "Дрон" as-is
+    return json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
+
+
+# ── PID ───────────────────────────────────────────────────────────
+def derive_pid(pubkey_hex: str, nonce: str) -> str:
+    payload = (PIP_CONSTANT + pubkey_hex + nonce).encode('utf-8')
+    h = hashlib.sha256(payload).digest()
+    return base58_encode(h)[:16]
+
+
+# ── Keys ──────────────────────────────────────────────────────────
+def generate_keypair() -> dict:
+    priv = Ed25519PrivateKey.generate()
+    seed = priv.private_bytes(Encoding.Raw, PrivateFormat.Raw, NoEncryption())
+    pub  = priv.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+    return {'seed': b64u_encode(seed), 'pubkey': b64u_encode(pub),
+            'pubkey_hex': pub.hex(), '_priv': priv, '_pub_bytes': pub}
+
+def keypair_from_seed(seed_b64u: str) -> dict:
+    seed = b64u_decode(seed_b64u)
+    priv = Ed25519PrivateKey.from_private_bytes(seed)
+    pub  = priv.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+    return {'seed': seed_b64u, 'pubkey': b64u_encode(pub),
+            'pubkey_hex': pub.hex(), '_priv': priv, '_pub_bytes': pub}
+
+
+# ── Build ──────────────────────────────────────────────────────────
+def build_feed(products: list, seed_b64u: str,
+               feed_url: str = None, roles: list = None,
+               anchor_domain: str = None) -> dict:
+    if roles is None: roles = ['creator']
+    kp = keypair_from_seed(seed_b64u)
+    prev_hash = GENESIS_HASH
+    seq, records = 1, []
+
+    for prod in products:
+        pid = derive_pid(kp['pubkey_hex'], prod['nonce'])
+        sp = {
+            "invariant":         prod.get('invariant', {}),
+            **({"localized": prod['localized']} if prod.get('localized') else {}),
+            **({"commerce":  prod['commerce']}  if prod.get('commerce')  else {}),
+            "pip:pid":           pid,
+            "pip:prev_hash":     prev_hash,
+            "pip:product_nonce": prod['nonce'],
+            "pip:protocol_id":   PROTOCOL_ID,
+            "pip:pubkey":        "base64url:" + kp['pubkey'],
+            "pip:seq":           seq,
+            "pip:status":        "active",
+            "pip:vid":           1
+        }
+        canonical = canonical_json(sp)
+        sig_bytes = kp['_priv'].sign(canonical.encode('utf-8'))
+        prev_hash = "sha256:" + hashlib.sha256(canonical.encode('utf-8')).hexdigest()
+
+        rec = {**sp,
+               "pip:roles":     roles,
+               "pip:signature": "base64url:" + b64u_encode(sig_bytes),
+               "pip:signed_at": datetime.now(timezone.utc).isoformat()}
+        if feed_url:           rec["pip:feed_url"] = feed_url
+        if prod.get('offers'): rec["offers"]       = prod['offers']  # dealer offer — unsigned (§6.3/§10)
+        records.append(rec)
+        seq += 1
+
+    # §33 Variant C: canonical key is "pip:feeds"
+    index = {"pip:feed_version": "2.2",
+             "pip:feed_type":    "bundle",
+             "pip:owner_pubkey": "base64url:" + kp['pubkey'],
+             "pip:protocol_id":  PROTOCOL_ID,
+             "pip:roles":        roles,
+             "pip:generated_at": datetime.now(timezone.utc).isoformat(),
+             "pip:feeds":        records}  # §33: NOT "products"
+    if anchor_domain: index["pip:anchor_domain"] = anchor_domain
+    return index
+
+
+# ── Verify ────────────────────────────────────────────────────────
+from cryptography.exceptions import InvalidSignature
+
+def verify_feed(index: dict) -> dict:
+    errors = []
+    if index.get('pip:protocol_id') != PROTOCOL_ID:
+        errors.append('wrong protocol_id')
+    # §33: accept both "pip:feeds" (spec) and legacy "products"
+    records = index.get('pip:feeds') or index.get('products', [])
+    prev_hash = GENESIS_HASH
+    for i, p in enumerate(records):
+        if p['pip:prev_hash'] != prev_hash:
+            errors.append(f'[{i}] hash chain broken')
+        # signed payload = record MINUS the unsigned set (same rule as the signer)
+        SIGNING_EXCLUDED = {"pip:signature","pip:signed_at","pip:feed_hash","pip:feed_url",
+                            "pip:transfer_from","pip:roles","offers"}
+        sp = {k: v for k, v in p.items() if k not in SIGNING_EXCLUDED}
+        canonical = canonical_json(sp)
+        pub_bytes = b64u_decode(p['pip:pubkey'])
+        sig_bytes = b64u_decode(p['pip:signature'])
+        try:
+            Ed25519PublicKey.from_public_bytes(pub_bytes).verify(sig_bytes, canonical.encode())
+        except InvalidSignature:
+            errors.append(f'[{i}] invalid signature')
+        if derive_pid(pub_bytes.hex(), p['pip:product_nonce']) != p['pip:pid']:
+            errors.append(f'[{i}] PID mismatch')
+        prev_hash = "sha256:" + hashlib.sha256(canonical.encode()).hexdigest()
+    return {"valid": not errors, "errors": errors}
+
+
+# ── Usage ─────────────────────────────────────────────────────────
+if __name__ == '__main__':
+    kp   = generate_keypair()
+    feed = build_feed(
+        seed_b64u = kp['seed'],
+        roles     = ['creator'],
+        products  = [{
+            'nonce':    'product:sku-001',
+            'invariant':{'brand':'Floksi','color':'BLACK'},
+            'localized':{'uk':{'name':'Худі XS','images':['https://floksi.ua/img/hoodie-xs.jpg'],'inLanguage':'uk','source':'manufacturer'}},
+            'commerce': {'suggested_price':350,'price_currency':'UAH'},          # signed MSRP (§6.4)
+            'offers':   {'@type':'Offer','price':350,'priceCurrency':'UAH',      # dealer — unsigned (§6.3)
+                         'availability':'InStock','itemCondition':'new'}
+        }]
+    )
+    print(json.dumps(feed, ensure_ascii=False, indent=2))
+    print(verify_feed(feed))
+</code></pre>
+  </div>
+
+  <!-- ── GO ── -->
+  <h3 id="code-go">Go 1.21+</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">go</span><span class="code-file">pip/pip.go</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-go">// PIP v2.2 — Go implementation
+package pip
+
+import (
+	"crypto/ed25519"
+	"crypto/rand"
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"math/big"
+	"sort"
+	"strings"
+	"time"
+)
+
+const (
+	PIPConstant = "3.14159265358979323846264338327950288"
+	ProtocolID  = "pip/1.0/db8dc559"
+	GenesisHash = "sha256:" + strings.Repeat("0", 64)
+	base58Chars = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+)
+
+// ── Encoding ──────────────────────────────────────────────────────
+func base58Encode(data []byte) string {
+	n := new(big.Int).SetBytes(data)
+	b58 := []byte(base58Chars)
+	r := []byte{}
+	m := big.NewInt(58)
+	mod := new(big.Int)
+	for n.Sign() > 0 {
+		n.DivMod(n, m, mod)
+		r = append([]byte{b58[mod.Int64()]}, r...)
+	}
+	for _, b := range data {
+		if b != 0 { break }
+		r = append([]byte{b58[0]}, r...)
+	}
+	return string(r)
+}
+
+func b64uEncode(b []byte) string {
+	return strings.TrimRight(base64.URLEncoding.EncodeToString(b), "=")
+}
+
+func b64uDecode(s string) ([]byte, error) {
+	s = strings.TrimPrefix(s, "base64url:")
+	if pad := len(s) % 4; pad != 0 { s += strings.Repeat("=", 4-pad) }
+	return base64.URLEncoding.DecodeString(s)
+}
+
+// ── Canonical JSON ────────────────────────────────────────────────
+func canonicalJSON(v interface{}) (string, error) {
+	switch val := v.(type) {
+	case map[string]interface{}:
+		keys := make([]string, 0, len(val))
+		for k := range val { keys = append(keys, k) }
+		sort.Strings(keys)
+		parts := make([]string, 0, len(keys))
+		for _, k := range keys {
+			kj, _ := json.Marshal(k)
+			vj, err := canonicalJSON(val[k])
+			if err != nil { return "", err }
+			parts = append(parts, string(kj)+":"+vj)
+		}
+		return "{" + strings.Join(parts, ",") + "}", nil
+	default:
+		b, err := json.Marshal(v)
+		return string(b), err
+	}
+}
+
+// ── PID ───────────────────────────────────────────────────────────
+func DerivePID(pubkeyHex, nonce string) (string, error) {
+	payload := []byte(PIPConstant + pubkeyHex + nonce)
+	hash    := sha256.Sum256(payload)
+	b58     := base58Encode(hash[:])
+	if len(b58) < 10 { return "", fmt.Errorf("base58 too short") }
+	return b58[:16], nil
+}
+
+// ── Keys ──────────────────────────────────────────────────────────
+type KeyPair struct {
+	Seed       string // base64url, 32B
+	PubKey     string // base64url, 32B
+	PubKeyHex  string
+	privateKey ed25519.PrivateKey
+}
+
+func GenerateKeyPair() (KeyPair, error) {
+	pub, priv, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil { return KeyPair{}, err }
+	seed := priv.Seed()
+	return KeyPair{
+		Seed: b64uEncode(seed), PubKey: b64uEncode(pub),
+		PubKeyHex: hex.EncodeToString(pub), privateKey: priv,
+	}, nil
+}
+
+func KeyPairFromSeed(seedB64u string) (KeyPair, error) {
+	seed, err := b64uDecode(seedB64u)
+	if err != nil || len(seed) != 32 {
+		return KeyPair{}, fmt.Errorf("invalid seed")
+	}
+	priv := ed25519.NewKeyFromSeed(seed)
+	pub  := priv.Public().(ed25519.PublicKey)
+	return KeyPair{
+		Seed: seedB64u, PubKey: b64uEncode(pub),
+		PubKeyHex: hex.EncodeToString(pub), privateKey: priv,
+	}, nil
+}
+
+// ── Build ─────────────────────────────────────────────────────────
+type Product struct {
+	Nonce     string
+	Invariant map[string]interface{}
+	Localized map[string]interface{}
+	Commerce  map[string]interface{}  // signed MSRP (§6.4)
+	Offers    map[string]interface{}  // dealer offer — unsigned (§6.3/§10)
+}
+
+func BuildFeed(kp KeyPair, products []Product, roles []string, feedURL, anchorDomain string) (map[string]interface{}, error) {
+	records  := []interface{}{}
+
+	// Each product is its own genesis — no running prevHash across products (spec §23.5, D.5).
+	for _, prod := range products {
+		pid, err := DerivePID(kp.PubKeyHex, prod.Nonce)
+		if err != nil { return nil, err }
+
+		sp := map[string]interface{}{
+			"invariant":         prod.Invariant,
+			"pip:pid":           pid,
+			"pip:prev_hash":     GenesisHash,
+			"pip:product_nonce": prod.Nonce,
+			"pip:protocol_id":   ProtocolID,
+			"pip:pubkey":        "base64url:" + kp.PubKey,
+			"pip:seq":           1,
+			"pip:status":        "active",
+			"pip:vid":           1,
+		}
+		if prod.Localized != nil { sp["localized"] = prod.Localized } // signed text/media
+		if prod.Commerce  != nil { sp["commerce"]  = prod.Commerce  } // signed MSRP (§6.4)
+
+		canonical, err := canonicalJSON(sp)
+		if err != nil { return nil, err }
+
+		sig := ed25519.Sign(kp.privateKey, []byte(canonical))
+
+		rec := map[string]interface{}{}
+		for k, v := range sp { rec[k] = v }
+		rec["pip:roles"]     = roles
+		rec["pip:signature"] = "base64url:" + b64uEncode(sig)
+		rec["pip:signed_at"] = time.Now().UTC().Format(time.RFC3339)
+		if feedURL != ""      { rec["pip:feed_url"] = feedURL }
+		if prod.Offers != nil { rec["offers"]      = prod.Offers }   // dealer offer — unsigned (§6.3/§10)
+		records = append(records, rec)
+	}
+
+	// §33 Variant C: "pip:feeds" is the canonical key
+	index := map[string]interface{}{
+		"pip:feed_version":  "2.2",
+		"pip:feed_type":     "bundle",
+		"pip:owner_pubkey":  "base64url:" + kp.PubKey,
+		"pip:protocol_id":   ProtocolID,
+		"pip:roles":         roles,
+		"pip:generated_at":  time.Now().UTC().Format(time.RFC3339),
+		"pip:feeds":         records,  // §33: NOT "products"
+	}
+	if anchorDomain != "" { index["pip:anchor_domain"] = anchorDomain }
+	return index, nil
+}
+</code></pre>
+  </div>
+
+  <!-- ── PHP ── -->
+  <h3 id="code-php">PHP 8.1+</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">php</span><span class="code-file">PIP.php</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-php">&lt;?php
+// PIP v2.2 — PHP implementation
+// Requires: ext-sodium (bundled with PHP 7.2+)
+
+const PIP_CONSTANT = "3.14159265358979323846264338327950288";
+const PROTOCOL_ID  = "pip/1.0/db8dc559";
+const GENESIS_HASH = "sha256:" . str_repeat("0", 64);
+const BASE58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+
+function base58Encode(string $bytes): string {
+    $n = gmp_import($bytes);
+    $r = '';
+    while (gmp_cmp($n, 0) > 0) {
+        [$n, $rem] = gmp_div_qr($n, 58);
+        $r = BASE58[gmp_intval($rem)] . $r;
+    }
+    foreach (str_split($bytes) as $b) {
+        if (ord($b) !== 0) break;
+        $r = BASE58[0] . $r;
+    }
+    return $r;
+}
+
+function b64uEncode(string $bytes): string {
+    return rtrim(strtr(base64_encode($bytes), '+/', '-_'), '=');
+}
+function b64uDecode(string $s): string {
+    $s = str_replace('base64url:', '', $s);
+    return base64_decode(strtr($s, '-_', '+/') . str_repeat('=', (4 - strlen($s) % 4) % 4));
+}
+
+function canonicalJson(mixed $v): string {
+    if (is_array($v) && array_is_list($v)) {
+        return '[' . implode(',', array_map('canonicalJson', $v)) . ']';
+    }
+    if (is_array($v)) {
+        ksort($v);
+        $parts = [];
+        foreach ($v as $k => $val) {
+            $parts[] = json_encode($k, JSON_UNESCAPED_UNICODE) . ':' . canonicalJson($val);
+        }
+        return '{' . implode(',', $parts) . '}';
+    }
+    return json_encode($v, JSON_UNESCAPED_UNICODE);
+}
+
+function derivePid(string $pubkeyHex, string $nonce): string {
+    $payload = PIP_CONSTANT . $pubkeyHex . $nonce;
+    $hash    = hash('sha256', $payload, true);
+    return substr(base58Encode($hash), 0, 16);
+}
+
+function generateKeypair(): array {
+    $seed    = random_bytes(32);
+    $keypair = sodium_crypto_sign_seed_keypair($seed);
+    $priv    = sodium_crypto_sign_secretkey($keypair);
+    $pub     = sodium_crypto_sign_publickey($keypair);
+    return ['seed' => b64uEncode($seed), 'pubkey' => b64uEncode($pub),
+            'pubkey_hex' => bin2hex($pub), '_priv' => $priv];
+}
+
+function buildFeed(array $products, string $seedB64u,
+                   array $roles = ['creator'], string $feedUrl = ''): array {
+    $seed    = b64uDecode($seedB64u);
+    $kp      = sodium_crypto_sign_seed_keypair($seed);
+    $priv    = sodium_crypto_sign_secretkey($kp);
+    $pub     = sodium_crypto_sign_publickey($kp);
+    $pubB64u = b64uEncode($pub);
+    $pubHex  = bin2hex($pub);
+
+    $records  = [];
+
+    // Each product is its own genesis — no running $prevHash across products (spec §23.5, D.5).
+    foreach ($products as $prod) {
+        $pid = derivePid($pubHex, $prod['nonce']);
+        $sp = [
+            'invariant'         => $prod['invariant'] ?? (object)[],
+            'pip:pid'           => $pid,
+            'pip:prev_hash'     => GENESIS_HASH,
+            'pip:product_nonce' => $prod['nonce'],
+            'pip:protocol_id'   => PROTOCOL_ID,
+            'pip:pubkey'        => "base64url:{$pubB64u}",
+            'pip:seq'           => 1,
+            'pip:status'        => 'active',
+            'pip:vid'           => 1,
+        ];
+        if (!empty($prod['localized'])) $sp['localized'] = $prod['localized']; // signed text/media
+        if (!empty($prod['commerce']))  $sp['commerce']  = $prod['commerce'];  // signed MSRP (§6.4)
+        $canonical = canonicalJson($sp);
+        $sig       = sodium_crypto_sign_detached($canonical, $priv);
+
+        $rec = array_merge($sp, [
+            'pip:roles'     => $roles,
+            'pip:signature' => 'base64url:' . b64uEncode($sig),
+            'pip:signed_at' => gmdate('Y-m-d\TH:i:s\Z'),
+        ]);
+        if ($feedUrl)                $rec['pip:feed_url'] = $feedUrl;
+        if (!empty($prod['offers']))  $rec['offers']      = $prod['offers']; // dealer offer — unsigned (§6.3/§10)
+        $records[] = $rec;
+        $seq++;
+    }
+
+    return [
+        'pip:feed_version' => '2.2',
+        'pip:owner_pubkey' => "base64url:{$pubB64u}",
+        'pip:protocol_id'  => PROTOCOL_ID,
+        'pip:roles'        => $roles,
+        'pip:generated_at' => gmdate('Y-m-d\TH:i:s\Z'),
+        'products'         => $records,
+    ];
+}
+</code></pre>
+  </div>
+
+  <!-- ── CURL ── -->
+  <h3 id="code-curl">cURL — Publish &amp; Discover</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-bash"># Publish feed to your server
+curl -X POST https://yourserver.ua/api/pip/upload \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d @index.json
+
+# Verify a PID manually
+curl -s "https://floksi.ua/.well-known/pip/index.json" | \
+  python3 -c "
+import json,sys,hashlib
+feed = json.load(sys.stdin)
+for p in feed['products']:
+    print(f\"PID: {p['pip:pid']}  seq:{p['pip:seq']}  status:{p['pip:status']}\")
+"
+
+# Check DNS TXT record
+dig TXT _pip.floksi.ua +short
+
+# Validate feed with PIP Studio API (example)
+curl -s https://openpip.org/api/validate \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://floksi.ua/.well-known/pip/index.json"}'
+</code></pre>
+  </div>
+
+  <!-- ── AI PROMPTS ── -->
+  <h3 id="code-ai">AI Prompt Templates</h3>
+  <div class="callout pi">
+    <span class="callout-icon">🤖</span>
+    <span>PIP is designed to be AI-implementable. These prompts give Claude, GPT-4o, Gemini, or any other LLM exactly what they need to implement a compliant parser or generator.</span>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">prompt</span><span class="code-file">Implement PIP parser</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-text">Implement a PIP v2.2 product feed verifier in [LANGUAGE].
+
+## Protocol constants (exact strings, copy verbatim)
+PIP_CONSTANT = "3.14159265358979323846264338327950288"
+PROTOCOL_ID  = "pip/1.0/db8dc559"
+GENESIS_HASH = "sha256:" + "0" * 64
+BASE58       = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+
+## PID derivation
+pid = Base58Encode( SHA256( UTF8(PIP_CONSTANT + pubkey_hex + product_nonce) ) )[:16]
+pubkey_hex = hex( base64url_decode( pip:pubkey.removePrefix("base64url:") ) )
+
+## Canonical JSON (RFC 8785)
+- Sort object keys alphabetically (recursive)
+- No whitespace
+- Unicode preserved (NOT \\uXXXX escaped)
+- Numbers: standard JSON serialization
+
+## signedPayload = record MINUS the unsigned set
+## SIGNING_EXCLUDED = { pip:signature, pip:signed_at, pip:feed_hash, pip:feed_url,
+##                      pip:transfer_from, pip:roles, offers }
+{
+  "invariant":         <object>,   // signed, VID-locked
+  "localized":         <object>,   // signed text/media (optional)
+  "commerce":          <object>,   // signed MSRP: suggested_price + price_currency (optional)
+  "pip:pid":           <string>,
+  "pip:prev_hash":     <string>,
+  "pip:product_nonce": <string>,
+  "pip:protocol_id":   <string>,
+  "pip:pubkey":        <string>,
+  "pip:seq":           <integer>,
+  "pip:status":        <string>,
+  "pip:vid":           <integer>
+}
+
+## Signature
+Ed25519 detached signature of UTF8(canonicalJSON(signedPayload))
+pip:signature = "base64url:" + base64url( ed25519_sign(secretKey, canonical_bytes) )
+
+## Hash chain (PER-PID, over time — NOT across products in a bundle)
+# In a bundle every product is its own genesis:
+prev_hash = GENESIS_HASH   for every record   (pip:seq = 1)
+# A PID advances only when you re-sign the SAME pid with new data:
+prev_hash(seq = n) = "sha256:" + sha256hex( canonicalJSON(signedPayload of THAT pid at seq = n-1) )
+
+## Test vectors (from Appendix D)
+pubkey_b64u = "O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"
+pubkey_hex  = "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29"
+nonce "product:001"             → PID "5xcJLpHK3zUgNkT6"
+nonce "product:002"             → PID "44XZwC2i2u6BRShw"
+nonce "handmade-zucchini-red-2026" → PID "2QMbLiwWmfnoLDHB"
+canonicalJSON({"b":2,"a":1}) = '{"a":1,"b":2}'
+sha256("3.14159265358979323846264338327950288")[:8] = "db8dc559"
+
+Implement: derivePID(), canonicalJSON(), verifyFeed(indexJson).
+Verify all test vectors in your implementation.
+</code></pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">prompt</span><span class="code-file">Generate PIP feed from CSV</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-text">Using the PIP v2.2 protocol, convert the attached CSV to a signed feed.
+
+Input CSV columns: [name, brand, price, sku, gtin, description]
+My private key (seed, base64url 43 chars): [YOUR_KEY]
+My domain: [yourdomain.ua]
+Language: uk
+
+Rules:
+- nonce = "product:" + sku.toLowerCase()
+- invariant fields: brand, gtin
+- commerce (signed MSRP): suggested_price, price_currency="UAH"
+- offers (dealer, unsigned): price, priceCurrency="UAH", availability="InStock", itemCondition="new", sku
+- localized: { "uk": { "name": ..., "description": ..., "images": [...], "inLanguage": "uk", "source": "manufacturer" } }
+- pip:roles = ["creator"]
+- pip:anchor_domain = "[yourdomain.ua]"
+- First product: pip:prev_hash = GENESIS_HASH
+- Output: valid JSON ready to publish at /.well-known/pip/index.json
+
+Verify each PID using test vector:
+pubkey → derive_pid(pubkey_hex, nonce)[:16]
+</code></pre>
+  </div>
+</section>
+
+<!-- ───────────── TEST VECTORS ───────────── -->
+<section class="section" id="vectors">
+  <h2>Test Vectors (Appendix D)</h2>
+  <p>Use these vectors to validate your implementation before deploying. A correct PIP implementation must pass all of them.</p>
+
+  <div class="vec-block">
+    <div class="vec-hd"><span>D.1 — protocol_id derivation</span><span class="tag">SHA-256</span></div>
+    <div class="vec-body">
+      <div class="vec-row"><span class="vec-k">input</span><span class="vec-v">3.14159265358979323846264338327950288</span></div>
+      <div class="vec-row"><span class="vec-k">sha256(input)[:8]</span><span class="vec-v ok">db8dc559</span></div>
+      <div class="vec-row"><span class="vec-k">PROTOCOL_ID</span><span class="vec-v ok">pip/1.0/db8dc559</span></div>
+    </div>
+  </div>
+
+  <div class="vec-block">
+    <div class="vec-hd"><span>D.2 — PID derivation (3 cases)</span><span class="tag">PID algorithm</span></div>
+    <div class="vec-body">
+      <div class="vec-row"><span class="vec-k">pubkey (b64u)</span><span class="vec-v">O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik</span></div>
+      <div class="vec-row"><span class="vec-k">pubkey (hex)</span><span class="vec-v">3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29</span></div>
+      <hr style="border-color:#30363d;margin:8px 0">
+      <div class="vec-row"><span class="vec-k">nonce</span><span class="vec-v">product:001</span></div>
+      <div class="vec-row"><span class="vec-k">PID</span><span class="vec-v ok">5xcJLpHK3zUgNkT6</span></div>
+      <hr style="border-color:#30363d;margin:8px 0">
+      <div class="vec-row"><span class="vec-k">nonce</span><span class="vec-v">product:002</span></div>
+      <div class="vec-row"><span class="vec-k">PID</span><span class="vec-v ok">44XZwC2i2u6BRShw</span></div>
+      <hr style="border-color:#30363d;margin:8px 0">
+      <div class="vec-row"><span class="vec-k">nonce</span><span class="vec-v">handmade-zucchini-red-2026</span></div>
+      <div class="vec-row"><span class="vec-k">PID</span><span class="vec-v ok">2QMbLiwWmfnoLDHB</span></div>
+    </div>
+  </div>
+
+  <div class="vec-block">
+    <div class="vec-hd"><span>D.3 — canonicalJSON</span><span class="tag">RFC 8785</span></div>
+    <div class="vec-body">
+      <div class="vec-row"><span class="vec-k">input</span><span class="vec-v">{"b":2,"a":1}</span></div>
+      <div class="vec-row"><span class="vec-k">canonical</span><span class="vec-v ok">{"a":1,"b":2}</span></div>
+      <hr style="border-color:#30363d;margin:8px 0">
+      <div class="vec-row"><span class="vec-k">input</span><span class="vec-v">{"name":"Дрон"}</span></div>
+      <div class="vec-row"><span class="vec-k">canonical</span><span class="vec-v ok">{"name":"Дрон"}  ← Unicode preserved, NOT \u0414\u0440\u043e\u043d</span></div>
+    </div>
+  </div>
+
+  <div class="vec-block">
+    <div class="vec-hd"><span>D.4b — pubkey encoding conversion</span><span class="tag">base64url ↔ hex</span></div>
+    <div class="vec-body">
+      <div class="vec-row"><span class="vec-k">base64url</span><span class="vec-v">O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik</span></div>
+      <div class="vec-row"><span class="vec-k">hex</span><span class="vec-v ok">3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29</span></div>
+    </div>
+  </div>
+
+  <div class="vec-block">
+    <div class="vec-hd"><span>D.5 — GENESIS_HASH</span><span class="tag">Hash chain</span></div>
+    <div class="vec-body">
+      <div class="vec-row"><span class="vec-k">value</span><span class="vec-v ok">sha256:0000000000000000000000000000000000000000000000000000000000000000</span></div>
+      <div class="vec-row"><span class="vec-k">length</span><span class="vec-v ok">71 characters</span></div>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <span class="callout-icon">🧪</span>
+    <span>Run these vectors automatically in <a href="./pip-studio.html#b1">PIP Studio → Block 1 → Self-test spec vectors</a>. All 5 test groups verified in-browser with live Ed25519 and SHA-256.</span>
+  </div>
+</section>
+
+<!-- ───────────── FAQ ───────────── -->
+<section class="section" id="faq">
+  <h2>FAQ</h2>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Can I retire a product after publishing? <span class="arr">›</span></div>
+    <div class="faq-a">Yes. Per §32.3, add a new signed record with the same <code>pip:pid</code> and transition the status: <code>"active"</code> → <code>"deprecated"</code> (soft retire, still referenceable) or <code>"archived"</code> (hard retire, no further updates). The hash chain continues. Parsers treat the last record for a given PID as authoritative. Note: <code>"revoked"</code> is not a valid lifecycle state in the spec — use <code>"deprecated"</code> or <code>"archived"</code>.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">What if I lose my private key? <span class="arr">›</span></div>
+    <div class="faq-a">PIDs generated with that key are orphaned — you cannot publish updates. Generate a new key pair, start a new feed, and publish new PIDs. This is a feature, not a bug: it prevents unauthorized key rotation.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Can two different nonces give the same PID? <span class="arr">›</span></div>
+    <div class="faq-a">Theoretically yes (SHA-256 collision), but the probability is astronomically small (≈2⁻²¹⁶). In practice, treat PIDs as globally unique within a single pubkey's feed.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Why π as the protocol constant? <span class="arr">›</span></div>
+    <div class="faq-a">π (pi) is a universal mathematical constant known to humanity for millennia. It has no owner, no authority, and its digits are universally verifiable. Anchoring the protocol to π makes it jurisdiction-neutral and unforgeable from inception.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Is "products" vs "pip:feeds" the right array name? <span class="arr">›</span></div>
+    <div class="faq-a">Per <strong>§33 Variant C</strong> (the only defined bundled format), the array key is <code>"pip:feeds"</code>. PIP Studio generates bundles with <code>"pip:feed_type":"bundle"</code> and <code>"pip:feeds":[...]</code>. The validator handles both <code>pip:feeds</code> (spec-canonical) and the legacy <code>products</code> key for backwards compatibility. If you write your own generator, always use <code>"pip:feeds"</code>.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Should pip:roles be inside the signed payload? <span class="arr">›</span></div>
+    <div class="faq-a"><strong>No.</strong> <code>pip:roles</code> is unsigned metadata, stored in the record alongside <code>pip:signature</code> and <code>pip:signed_at</code>. The signed payload is the record minus the unsigned set (<code>pip:signature</code>, <code>pip:signed_at</code>, <code>pip:feed_hash</code>, <code>pip:feed_url</code>, <code>pip:transfer_from</code>, <code>pip:roles</code>, <code>offers</code>) — i.e. <code>invariant</code>, <code>localized</code>, <code>commerce</code> and the <code>pip:</code> core fields. The signer and every verifier apply this one rule identically, so the canonical bytes match.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">How do I add product variants (sizes, colors)? <span class="arr">›</span></div>
+    <div class="faq-a">Each variant gets its own PID (different nonce). Group them with a shared <code>invariant.parent_pid</code> (the parent group's PID); the invariant fields (<code>color</code>, <code>size</code>) differentiate the variants cryptographically. Single-PID multi-SKU products can instead be listed under <code>sku_variants</code>.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Is PIP compatible with Google Merchant Center? <span class="arr">›</span></div>
+    <div class="faq-a">Yes. The required Google Merchant Center fields (<code>id</code>, <code>title</code>, <code>description</code>, <code>link</code>, <code>image_link</code>, <code>availability</code>, <code>price</code>, <code>brand</code>, <code>gtin</code>/<code>mpn</code>, <code>condition</code>) are all represented in PIP's field schema. For clothing: <code>gender</code>, <code>age_group</code>, <code>size</code>, <code>size_system</code> are also included. Map the <code>commerce</code> (MSRP) and dealer <code>offers</code> fields to your Merchant Center feed generator.</div>
+  </div>
+</section>
+
+<!-- ───────────── CHANGELOG ───────────── -->
+<section class="section" id="changelog">
+  <h2>Changelog</h2>
+  <h3>v2.2 (current)</h3>
+  <ul>
+    <li>Added <code>pip:roles</code> as unsigned feed-level and record-level metadata</li>
+    <li>Added <code>pip:anchor_domain</code> for manufacturer identity anchoring</li>
+    <li>Added signed <code>commerce</code> object (MSRP): <code>suggested_price</code> + <code>price_currency</code> (§6.4)</li>
+    <li>Defined signed payload as <code>record \ SIGNING_EXCLUDED</code>; dealer price/stock moved to the unsigned <code>offers</code> block (<code>condition</code>, <code>link</code>, <code>availability</code>, <code>sku</code>) (§6.3)</li>
+    <li>Added <code>gender</code>, <code>age_group</code>, <code>size</code>, <code>size_system</code> for Google Merchant Center apparel compliance</li>
+    <li>Clarified: <code>pip:roles</code> must NOT enter the canonical signed payload</li>
+    <li>Added Variant C (bundled feed) <code>pip:feeds</code> structure</li>
+    <li>Custom fields via signed <code>invariant.additionalProperty</code> (<code>PropertyValue</code>, §6.6)</li>
+  </ul>
+  <h3>v2.1</h3>
+  <ul>
+    <li>Initial public specification release</li>
+    <li>PID derivation algorithm stabilized with π constant</li>
+    <li>Ed25519 + SHA-256 + Base58 finalized</li>
+    <li>Appendix D test vectors published</li>
+  </ul>
+</section>
+
+</main>
+</div><!-- end page-grid -->
+
+<footer class="footer">
+  <p>Product Identity Protocol v2.2 &nbsp;·&nbsp; π = 3.14159265358979323846264338327950288...
+  <br><a href="./pip-studio.html">PIP Studio</a> &nbsp;·&nbsp;
+  <a href="#overview">Docs</a> &nbsp;·&nbsp;
+  <a href="#vectors">Test Vectors</a> &nbsp;·&nbsp;
+  Protocol is open and permission-free.
+  </p>
+</footer>
+
+</div><!-- end wrap -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script>
+// ── Theme ─────────────────────────────────────────────────────────
+function toggleTheme() {
+  const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('theme-btn').textContent = t === 'dark' ? '☀️' : '🌙';
+  try { localStorage.setItem('pip-docs-theme', t); } catch(_) {}
+}
+(function() {
+  try {
+    const t = localStorage.getItem('pip-docs-theme');
+    if (t) {
+      document.documentElement.setAttribute('data-theme', t);
+      const btn = document.getElementById('theme-btn');
+      if (btn) btn.textContent = t === 'dark' ? '☀️' : '🌙';
+    }
+  } catch(_) {}
+})();
+
+// ── Copy code buttons ─────────────────────────────────────────────
+function copyCode(btn) {
+  const pre = btn.closest('.code-wrap').querySelector('pre');
+  const text = pre ? pre.innerText : '';
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '✓ Copied';
+    btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('ok'); }, 2000);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+  });
+}
+
+// ── FAQ accordion ─────────────────────────────────────────────────
+function toggleFaq(el) {
+  el.closest('.faq-item').classList.toggle('open');
+}
+
+// ── Active sidebar highlight ───────────────────────────────────────
+const sections = document.querySelectorAll('.section[id]');
+const sideLinks = document.querySelectorAll('.sidebar-link');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      sideLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.sidebar-link[href="#${e.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>

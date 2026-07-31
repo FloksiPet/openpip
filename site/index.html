@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>openpip.org — цифровий паспорт товару, який неможливо підробити</title>
+<meta name="description" content="PIP (Product Identity Protocol) — відкритий протокол цифрової ідентичності товарів. Зробіть ключ, опишіть товар, отримайте підписаний фід. Перевірити справжність може будь-хто, без жодного сервера. Корінь — число π.">
+<link rel="canonical" href="https://openpip.org/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="openpip.org — цифровий паспорт товару, який неможливо підробити">
+<meta property="og:description" content="Відкритий протокол цифрової ідентичності товарів. Безкоштовно, децентралізовано, математично верифіковано.">
+<meta property="og:url" content="https://openpip.org/">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="openpip.org — цифровий паспорт товару">
+<meta name="twitter:description" content="PIP — відкритий протокол цифрової ідентичності товарів. Безкоштовно, децентралізовано, математично верифіковано.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono','Courier New',monospace;
+  --r:10px;--r-lg:16px;--r-xl:24px;--t:.18s ease;
+}
+:root,[data-theme="light"]{
+  --bg:#f3f5f9;--bg2:#fff;--bg3:#f8fafd;
+  --bd:#e2e7ef;--tx:#1a2033;--tx2:#4a5568;--tx3:#8a94a6;
+  --accent:#2563eb;--accent2:#1d4ed8;--accent-bg:#eff6ff;
+  --pi:#7c3aed;--pi-bg:#f5f3ff;--ok:#059669;--ok-bg:#ecfdf5;
+  --shadow:0 1px 3px rgba(20,30,60,.08),0 8px 24px rgba(20,30,60,.06);
+}
+[data-theme="dark"]{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2230;
+  --bd:#2a3140;--tx:#e6edf3;--tx2:#a9b4c2;--tx3:#6b7684;
+  --accent:#4d8bff;--accent2:#6ea0ff;--accent-bg:#132033;
+  --pi:#a78bfa;--pi-bg:#1e1a33;--ok:#34d399;--ok-bg:#0f2820;
+  --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t)}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+.pi{color:var(--pi)}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg2) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.nav{display:flex;align-items:center;gap:14px;height:62px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--pi),var(--accent));color:#fff;display:grid;place-items:center;font-size:16px;font-weight:700}
+.nav .spacer{flex:1}
+.nav a.link{color:var(--tx2);font-weight:500;font-size:14px;padding:6px 4px}
+.nav a.link:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-weight:600;font-size:14px;padding:9px 16px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;transition:var(--t);white-space:nowrap}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent2)}
+.btn-ghost{background:var(--bg2);color:var(--tx);border-color:var(--bd)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn{width:36px;height:36px;border-radius:9px;border:1px solid var(--bd);background:var(--bg2);color:var(--tx2);cursor:pointer;font-size:15px;transition:var(--t)}
+.icon-btn:hover{color:var(--tx);border-color:var(--accent)}
+.hide-sm{display:inline-flex}
+@media(max-width:720px){.hide-sm{display:none}}
+
+/* Hero */
+.hero{padding:70px 0 48px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"π";position:absolute;font-family:var(--mono);font-size:520px;color:var(--pi);opacity:.04;top:-90px;right:-40px;pointer-events:none;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--pi-bg);color:var(--pi);font-weight:600;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.1;letter-spacing:-.03em;font-weight:800;max-width:800px;margin:0 auto 20px}
+.hero p.sub{font-size:clamp(17px,2.4vw,21px);color:var(--tx2);max-width:640px;margin:0 auto 30px}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-lg{padding:14px 26px;font-size:16px;border-radius:var(--r-lg)}
+
+/* Sections */
+section.block{padding:56px 0}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-align:center;margin-bottom:10px}
+h2.sec{font-size:clamp(24px,3.6vw,34px);letter-spacing:-.02em;font-weight:800;text-align:center;max-width:720px;margin:0 auto 12px}
+p.lead{text-align:center;color:var(--tx2);font-size:17px;max-width:640px;margin:0 auto 40px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:800px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow);transition:var(--t)}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 40%,var(--bd))}
+.card .emoji{font-size:32px;margin-bottom:14px;display:block}
+.card h3{font-size:19px;font-weight:700;margin-bottom:8px;letter-spacing:-.01em}
+.card p{color:var(--tx2);font-size:15px}
+.card .go{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:600;font-size:14px;color:var(--accent)}
+.card.path{display:flex;flex-direction:column}
+.card.path .who{font-size:13px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+
+/* Steps */
+.steps{counter-reset:s;max-width:760px;margin:0 auto;display:grid;gap:14px}
+.step{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r-lg);padding:20px 22px;display:flex;gap:18px;align-items:flex-start}
+.step .num{counter-increment:s;flex-shrink:0;width:38px;height:38px;border-radius:11px;background:var(--accent-bg);color:var(--accent);font-weight:800;font-size:17px;display:grid;place-items:center}
+.step .num::before{content:counter(s)}
+.step h4{font-size:16px;font-weight:700;margin-bottom:3px}
+.step p{color:var(--tx2);font-size:14px}
+
+/* Why band */
+.band{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:800px){.why{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.why{grid-template-columns:1fr}}
+.why .item h4{font-size:16px;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:8px}
+.why .item p{color:var(--tx2);font-size:14px}
+.why .item .k{color:var(--ok)}
+
+/* pi callout */
+.pi-callout{background:linear-gradient(135deg,var(--pi-bg),var(--accent-bg));border:1px solid var(--bd);border-radius:var(--r-xl);padding:36px;text-align:center}
+.pi-callout .num{font-family:var(--mono);font-size:clamp(14px,2.4vw,20px);color:var(--pi);font-weight:600;word-break:break-all;margin:14px 0 6px}
+.pi-callout h3{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.pi-callout p{color:var(--tx2);max-width:600px;margin:8px auto 0;font-size:15px}
+
+/* Footer */
+footer{padding:44px 0;border-top:1px solid var(--bd);color:var(--tx3);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+.foot .col{display:flex;flex-direction:column;gap:8px}
+.foot .col b{color:var(--tx);font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.foot a{color:var(--tx2)}
+.foot a:hover{color:var(--accent)}
+.cta-final{text-align:center;padding:60px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="dot pi">π</span> openpip<span style="color:var(--tx3);font-weight:600">.org</span></a>
+    <div class="spacer"></div>
+    <a class="link hide-sm" href="#what" data-i18n="nav.what">Що це</a>
+    <a class="link hide-sm" href="#paths" data-i18n="nav.paths">Кому підходить</a>
+    <a class="link hide-sm" href="#how" data-i18n="nav.how">Як працює</a>
+    <a class="link hide-sm" href="./getting-started.html" data-i18n="nav.start">Перші кроки</a>
+    <a class="link hide-sm" href="./openpip-docs.html" data-i18n="nav.dev">Розробникам</a>
+    <button class="icon-btn" id="lang" title="EN / UA">UA</button>
+    <button class="icon-btn" id="theme" title="Light / Dark">🌙</button>
+    <a class="btn btn-primary hide-sm" href="./pip-studio.html" data-i18n="nav.try">Спробувати</a>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="wrap">
+    <span class="badge">✦ <span data-i18n="hero.badge">Відкритий протокол · корінь — число π</span></span>
+    <h1 data-i18n="hero.h1">Ваш товар отримує цифровий паспорт, який неможливо підробити</h1>
+    <p class="sub" data-i18n="hero.sub">PIP дає кожному товару стабільний ідентифікатор і підписані дані. Перевірити, що товар справжній, може будь-хто — без жодного сервера, компанії чи посередника.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="./getting-started.html">🚀 <span data-i18n="hero.cta1">Почати за 5 хвилин</span></a>
+      <a class="btn btn-ghost btn-lg" href="#what" data-i18n="hero.cta2">Що це означає?</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT -->
+<section class="block" id="what">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="what.eyebrow">Простими словами</div>
+    <h2 class="sec" data-i18n="what.h2">Три речі, і все стає зрозуміло</h2>
+    <p class="lead" data-i18n="what.lead">Не треба бути програмістом. Ось уся суть.</p>
+    <div class="grid g3">
+      <div class="card"><span class="emoji">🪪</span><h3 data-i18n="what.c1t">Паспорт для товару</h3><p data-i18n="what.c1p">Кожен товар отримує унікальний код (PID) і опис: вага, розмір, матеріал, назва, фото. Це «паспорт», що подорожує разом із товаром.</p></div>
+      <div class="card"><span class="emoji">🔏</span><h3 data-i18n="what.c2t">Підпис, який не підробити</h3><p data-i18n="what.c2p">Ви підписуєте паспорт своїм таємним ключем. Змінити дані без вашого ключа математично неможливо. Підробка одразу видно.</p></div>
+      <div class="card"><span class="emoji">🌍</span><h3 data-i18n="what.c3t">Працює без «головного» сервера</h3><p data-i18n="what.c3p">Немає компанії, яка «володіє» реєстром. Корінь довіри — число π, вписане в специфікацію. Тому систему не можна «закрити».</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PATHS -->
+<section class="block band" id="paths">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="paths.eyebrow">Оберіть свій шлях</div>
+    <h2 class="sec" data-i18n="paths.h2">Що ви хочете зробити?</h2>
+    <p class="lead" data-i18n="paths.lead">Від майстрині-початківця до інженера — кожному є звідки почати.</p>
+    <div class="grid g3">
+      <div class="card path">
+        <span class="who" data-i18n="paths.p1who">Продавець / майстер</span>
+        <span class="emoji">🧶</span>
+        <h3 data-i18n="paths.p1t">Я роблю або продаю товари</h3>
+        <p data-i18n="paths.p1p">Без коду. Створіть ключ, опишіть товар (можна імпортом із Google Sheets — з фото), отримайте готовий підписаний фід і викладіть його.</p>
+        <a class="go" href="./getting-started.html"><span data-i18n="paths.p1go">Почати покроково</span> →</a>
+      </div>
+      <div class="card path">
+        <span class="who" data-i18n="paths.p2who">Магазин / дилер</span>
+        <span class="emoji">🏪</span>
+        <h3 data-i18n="paths.p2t">Я перепродаю чужі товари</h3>
+        <p data-i18n="paths.p2p">Вставте PID виробника — і отримайте перевірені дані з «галочкою» справжності. Інтеграція з Shopify/WooCommerce.</p>
+        <a class="go" href="./openpip-dealer.html"><span data-i18n="paths.p2go">Гайд для дилера</span> →</a>
+      </div>
+      <div class="card path">
+        <span class="who" data-i18n="paths.p3who">Розробник / айтішник</span>
+        <span class="emoji">⚙️</span>
+        <h3 data-i18n="paths.p3t">Я інтегрую протокол</h3>
+        <p data-i18n="paths.p3p">Специфікація, тест-вектори і референс-код на Python, JavaScript, PHP та Go. Верифікація локальна, без API.</p>
+        <a class="go" href="./openpip-docs.html"><span data-i18n="paths.p3go">Документація</span> →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="how.eyebrow">Як це працює</div>
+    <h2 class="sec" data-i18n="how.h2">Чотири кроки — від ідеї до перевіреного товару</h2>
+    <p class="lead"></p>
+    <div class="steps">
+      <div class="step"><div class="num"></div><div><h4 data-i18n="how.s1t">Зробіть ключ</h4><p data-i18n="how.s1p">Один клік у майстерні. Таємний ключ лишається у вас, публічний — стає вашим підписом. Це як печатка, яку неможливо скопіювати.</p></div></div>
+      <div class="step"><div class="num"></div><div><h4 data-i18n="how.s2t">Опишіть товари</h4><p data-i18n="how.s2p">Заповніть поля або імпортуйте таблицю з Google Sheets / CSV — разом із посиланнями на фото. Кожен товар отримає свій PID.</p></div></div>
+      <div class="step"><div class="num"></div><div><h4 data-i18n="how.s3t">Отримайте підписаний фід</h4><p data-i18n="how.s3p">Майстерня згенерує один файл (index.json) з усіма товарами, підписаний вашим ключем. Відредагували щось згодом — версія оновиться, а історія лишиться незмінною.</p></div></div>
+      <div class="step"><div class="num"></div><div><h4 data-i18n="how.s4t">Опублікуйте — і будь-хто перевірить</h4><p data-i18n="how.s4p">Викладіть файл на свій сайт (напр. yourdomain/.well-known/pip/index.json). Покупці й магазини перевіряють справжність самі, без звернення до вас.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PI callout -->
+<section class="block">
+  <div class="wrap">
+    <div class="pi-callout">
+      <h3 data-i18n="picall.h3">Чому корінь — саме число π?</h3>
+      <div class="num">3.14159265358979323846264338327950288</div>
+      <p data-i18n="picall.p">Це загальновідома світова константа, яку ніхто не «вигадав» і не контролює. Її значення вписане у протокол як доказ відсутності прихованого «чорного ходу». Будь-хто впізнає число й перевірить незалежно — так само, як SHA-256 бере корені простих чисел.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="block band">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="why.eyebrow">Чому цьому можна довіряти</div>
+    <h2 class="sec" data-i18n="why.h2">Довіра — з математики, не з адміністратора</h2>
+    <p class="lead"></p>
+    <div class="why">
+      <div class="item"><h4><span class="k">✓</span> <span data-i18n="why.i1t">Математично, не «на слово»</span></h4><p data-i18n="why.i1p">Справжність доводить підпис і формула, а не чиясь обіцянка.</p></div>
+      <div class="item"><h4><span class="k">✓</span> <span data-i18n="why.i2t">Без центру</span></h4><p data-i18n="why.i2p">Немає єдиної компанії-власника. openpip.org — лише зручний покажчик, не авторитет.</p></div>
+      <div class="item"><h4><span class="k">✓</span> <span data-i18n="why.i3t">Відкритий протокол</span></h4><p data-i18n="why.i3p">Специфікація й код відкриті. Будь-хто може реалізувати або підняти свій індекс.</p></div>
+      <div class="item"><h4><span class="k">✓</span> <span data-i18n="why.i4t">Ваші дані — ваші</span></h4><p data-i18n="why.i4p">Фід живе там, де ви скажете: ваш сайт, GitHub Pages чи IPFS. Жодного «замка» на постачальника.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="cta-final">
+  <div class="wrap">
+    <h2 class="sec" data-i18n="final.h2">Готові дати товарам справжній паспорт?</h2>
+    <p class="lead" data-i18n="final.lead">Це безкоштовно, відкрито і не потребує програміста.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="./pip-studio.html">🔑 <span data-i18n="final.cta1">Почати в майстерні</span></a>
+      <a class="btn btn-ghost btn-lg" href="https://github.com/pip-protocol/pip-protocol/blob/main/spec/v2.2/PIP_Specification_v2_2.md" target="_blank" rel="noopener" data-i18n="final.cta2">Читати специфікацію</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="col" style="max-width:280px">
+      <div class="logo" style="font-size:17px"><span class="dot pi">π</span> openpip.org</div>
+      <p style="color:var(--tx3);font-size:13px;margin-top:6px" data-i18n="foot.tag">Product Identity Protocol — відкритий протокол цифрової ідентичності товарів. Ліцензія: Open Protocol.</p>
+    </div>
+    <div class="col">
+      <b data-i18n="foot.start">Почати</b>
+      <a href="./pip-studio.html" data-i18n="foot.studio">Майстерня (ключі + фіди)</a>
+      <a href="./openpip-dealer.html" data-i18n="foot.dealer">Гайд для дилера</a>
+      <a href="./openpip-docs.html" data-i18n="foot.docs">Документація</a>
+    </div>
+    <div class="col">
+      <b data-i18n="foot.protocol">Протокол</b>
+      <a href="https://github.com/pip-protocol/pip-protocol/blob/main/spec/v2.2/PIP_Specification_v2_2.md" target="_blank" rel="noopener" data-i18n="foot.spec">Специфікація v2.2</a>
+      <a href="https://github.com/pip-protocol/pip-protocol/blob/main/test-vectors/pip-test-vectors.json" target="_blank" rel="noopener">Тест-вектори</a>
+      <a href="https://github.com/pip-protocol/pip-protocol/blob/main/reference/python/pip_core.py" target="_blank" rel="noopener" data-i18n="foot.ref">Референс-код</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  uk:{}, // uk is the source in the HTML; en overrides below
+  en:{
+    "nav.what":"What it is","nav.paths":"Who it's for","nav.how":"How it works","nav.start":"Getting started","nav.dev":"Developers","nav.try":"Try it",
+    "hero.badge":"Open protocol · rooted in the number π",
+    "hero.h1":"Your product gets a digital passport that can't be faked",
+    "hero.sub":"PIP gives every product a stable identifier and signed data. Anyone can check a product is genuine — with no server, company or middleman.",
+    "hero.cta1":"Start in 5 minutes","hero.cta2":"What does that mean?",
+    "what.eyebrow":"In plain words","what.h2":"Three things, and it all makes sense","what.lead":"You don't need to be a programmer. Here's the whole idea.",
+    "what.c1t":"A passport for your product","what.c1p":"Every product gets a unique code (PID) and a description: weight, size, material, name, photos. A “passport” that travels with the product.",
+    "what.c2t":"A signature that can't be forged","what.c2p":"You sign the passport with your secret key. Changing the data without your key is mathematically impossible — tampering is instantly visible.",
+    "what.c3t":"Works with no “main” server","what.c3p":"No company “owns” the registry. The root of trust is the number π, written into the spec. So the system can't be “shut down”.",
+    "paths.eyebrow":"Choose your path","paths.h2":"What do you want to do?","paths.lead":"From a first-time maker to an engineer — everyone has a place to start.",
+    "paths.p1who":"Seller / maker","paths.p1t":"I make or sell products","paths.p1p":"No code. Create a key, describe a product (import from Google Sheets with photos), get a ready signed feed and publish it.","paths.p1go":"Start step by step",
+    "paths.p2who":"Shop / dealer","paths.p2t":"I resell others' products","paths.p2p":"Paste the maker's PID and get verified data with a genuineness “check mark”. Shopify/WooCommerce integration.","paths.p2go":"Dealer guide",
+    "paths.p3who":"Developer / IT","paths.p3t":"I integrate the protocol","paths.p3p":"Spec, test vectors and reference code in Python, JavaScript, PHP and Go. Verification is local, no API.","paths.p3go":"Documentation",
+    "how.eyebrow":"How it works","how.h2":"Four steps — from idea to a verified product",
+    "how.s1t":"Make a key","how.s1p":"One click in the studio. The secret key stays with you; the public one becomes your signature — like a seal that can't be copied.",
+    "how.s2t":"Describe your products","how.s2p":"Fill in the fields or import a table from Google Sheets / CSV — with photo links. Each product gets its own PID.",
+    "how.s3t":"Get a signed feed","how.s3p":"The studio builds one file (index.json) with all products, signed by your key. Edit something later — the version updates while the history stays tamper-evident.",
+    "how.s4t":"Publish — and anyone can verify","how.s4p":"Put the file on your site (e.g. yourdomain/.well-known/pip/index.json). Buyers and shops verify authenticity themselves, without contacting you.",
+    "picall.h3":"Why is the root the number π?",
+    "picall.p":"It's a world-known constant nobody “invented” or controls. Its value is written into the protocol as proof there's no hidden back door. Anyone recognises the number and verifies independently — just like SHA-256 uses roots of prime numbers.",
+    "why.eyebrow":"Why you can trust it","why.h2":"Trust from mathematics, not an administrator",
+    "why.i1t":"Math, not “their word”","why.i1p":"Authenticity is proven by a signature and a formula, not someone's promise.",
+    "why.i2t":"No central authority","why.i2p":"No single owning company. openpip.org is just a convenient index, not an authority.",
+    "why.i3t":"Open protocol","why.i3p":"Spec and code are open. Anyone can implement it or run their own index.",
+    "why.i4t":"Your data is yours","why.i4p":"The feed lives wherever you choose: your site, GitHub Pages or IPFS. No vendor lock-in.",
+    "final.h2":"Ready to give your products a real passport?","final.lead":"It's free, open, and needs no programmer.",
+    "final.cta1":"Start in the studio","final.cta2":"Read the spec",
+    "foot.tag":"Product Identity Protocol — an open protocol for product digital identity. License: Open Protocol.",
+    "foot.start":"Start","foot.studio":"Studio (keys + feeds)","foot.dealer":"Dealer guide","foot.docs":"Documentation",
+    "foot.protocol":"Protocol","foot.spec":"Specification v2.2","foot.ref":"Reference code",
+    "nav.paths":"Who it's for"
+  }
+};
+// Capture the original Ukrainian text as the "uk" dictionary
+document.querySelectorAll('[data-i18n]').forEach(el=>{ I18N.uk[el.getAttribute('data-i18n')] = el.innerHTML; });
+
+const root=document.documentElement;
+function setLang(l){
+  root.lang=l;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n'); const v=(I18N[l]||{})[k];
+    if(v!==undefined) el.innerHTML=v;
+  });
+  document.getElementById('lang').textContent = l==='uk' ? 'EN' : 'UA';
+  try{localStorage.setItem('pip_lang',l)}catch(e){}
+}
+function setTheme(t){
+  root.setAttribute('data-theme',t);
+  document.getElementById('theme').textContent = t==='dark' ? '☀️' : '🌙';
+  try{localStorage.setItem('pip_theme',t)}catch(e){}
+}
+document.getElementById('lang').onclick=()=>setLang(root.lang==='uk'?'en':'uk');
+document.getElementById('theme').onclick=()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');
+(function init(){
+  let l=null,t=null;
+  try{ l=localStorage.getItem('pip_lang'); t=localStorage.getItem('pip_theme'); }catch(e){}
+  if(!l) l=(navigator.language||'').toLowerCase().startsWith('uk')?'uk':'en';   // UA browsers → UA, else EN
+  if(!t){ try{ t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }catch(e){ t='light'; } }
+  setLang(l==='en'?'en':'uk');
+  setTheme(t==='dark'?'dark':'light');
+})();
+</script>
+</body>
+</html>

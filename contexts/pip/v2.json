@@ -1,0 +1,170 @@
+{
+  "@context": {
+    "@version": 1.1,
+
+    "_comment": "PIP Protocol v2.2 — JSON-LD Context. Served at https://openpip.org/contexts/pip/v2. Maps pip: namespace to full URIs for Schema.org and W3C compatibility.",
+
+    "pip":  "https://openpip.org/ns#",
+    "xsd":  "http://www.w3.org/2001/XMLSchema#",
+    "schema": "https://schema.org/",
+
+    "pip:pid": {
+      "@id": "pip:pid",
+      "@type": "xsd:string",
+      "rdfs:comment": "16-character Base58 Product Identity number. Derived as Base58(SHA256(PIP_CONSTANT + pubkey_hex + nonce))[:16]."
+    },
+
+    "pip:pubkey": {
+      "@id": "pip:pubkey",
+      "@type": "xsd:string",
+      "rdfs:comment": "Ed25519 public key of the brand_owner. Format: 'base64url:{44 chars}' or 64-char hex."
+    },
+
+    "pip:product_nonce": {
+      "@id": "pip:product_nonce",
+      "@type": "xsd:string",
+      "rdfs:comment": "Brand-owner chosen nonce. Together with pubkey derives the PID. Immutable."
+    },
+
+    "pip:protocol_id": {
+      "@id": "pip:protocol_id",
+      "@type": "xsd:string",
+      "rdfs:comment": "PIP protocol version string. pip/1.0/db8dc559 = pip/1.0/ + SHA256(π_string)[:8]."
+    },
+
+    "pip:seq": {
+      "@id": "pip:seq",
+      "@type": "xsd:integer",
+      "rdfs:comment": "Feed sequence number. 1 for genesis, increments by 1 each update."
+    },
+
+    "pip:vid": {
+      "@id": "pip:vid",
+      "@type": "xsd:integer",
+      "rdfs:comment": "Version ID. Increments on significant feed updates."
+    },
+
+    "pip:prev_hash": {
+      "@id": "pip:prev_hash",
+      "@type": "xsd:string",
+      "rdfs:comment": "SHA256 of the previous feed's canonical JSON. sha256:{64 hex chars}."
+    },
+
+    "pip:status": {
+      "@id": "pip:status",
+      "@type": "xsd:string",
+      "rdfs:comment": "PID lifecycle state. One of: draft, active, pending_transfer, deprecated, archived."
+    },
+
+    "pip:signature": {
+      "@id": "pip:signature",
+      "@type": "xsd:string",
+      "rdfs:comment": "Ed25519 signature of the signing payload canonical JSON. base64url:{88 chars}."
+    },
+
+    "pip:signed_at": {
+      "@id": "pip:signed_at",
+      "@type": "xsd:dateTime",
+      "rdfs:comment": "ISO 8601 UTC timestamp of signing."
+    },
+
+    "pip:feed_hash": {
+      "@id": "pip:feed_hash",
+      "@type": "xsd:string",
+      "rdfs:comment": "SHA256 of the complete signed feed canonical JSON including pip:signature."
+    },
+
+    "pip:feed_url": {
+      "@id": "pip:feed_url",
+      "@type": "@id",
+      "rdfs:comment": "HTTPS URL where this signed feed JSON is publicly hosted."
+    },
+
+    "pip:transfer_from": {
+      "@id": "pip:transfer_from",
+      "@type": "xsd:string",
+      "rdfs:comment": "Previous owner pubkey. Present only after completed Voluntary Ownership Transfer."
+    },
+
+    "pip:event_type": {
+      "@id": "pip:event_type",
+      "@type": "xsd:string",
+      "rdfs:comment": "Type of PIP event: TransferOffer, TransferAccept, TransferReject, TransferCancel, TransferComplete, KeyRotation."
+    },
+
+    "pip:offer_id": {
+      "@id": "pip:offer_id",
+      "@type": "xsd:string",
+      "rdfs:comment": "UUID v4 identifying a transfer offer."
+    },
+
+    "pip:sender_pubkey": {
+      "@id": "pip:sender_pubkey",
+      "@type": "xsd:string"
+    },
+
+    "pip:receiver_pubkey": {
+      "@id": "pip:receiver_pubkey",
+      "@type": "xsd:string"
+    },
+
+    "pip:offer_expires": {
+      "@id": "pip:offer_expires",
+      "@type": "xsd:dateTime"
+    },
+
+    "invariant": {
+      "@id": "pip:invariant",
+      "@type": "@id",
+      "rdfs:comment": "Immutable physical product characteristics.",
+      "@context": {
+        "weight_g":            { "@id": "pip:weight_g",            "@type": "xsd:decimal" },
+        "weight_gross_g":      { "@id": "pip:weight_gross_g",      "@type": "xsd:decimal" },
+        "length_mm":           { "@id": "pip:length_mm",           "@type": "xsd:decimal" },
+        "width_mm":            { "@id": "pip:width_mm",            "@type": "xsd:decimal" },
+        "height_mm":           { "@id": "pip:height_mm",           "@type": "xsd:decimal" },
+        "gtin":                { "@id": "schema:gtin",             "@type": "xsd:string"  },
+        "mpn":                 { "@id": "schema:mpn",              "@type": "xsd:string"  },
+        "brand_name":          { "@id": "schema:brand",            "@type": "xsd:string"  },
+        "country_of_origin":   { "@id": "schema:countryOfOrigin",  "@type": "xsd:string"  },
+        "material":            { "@id": "schema:material",         "@type": "xsd:string"  },
+        "color":               { "@id": "schema:color",            "@type": "xsd:string"  },
+        "isbn":                { "@id": "schema:isbn",             "@type": "xsd:string"  }
+      }
+    },
+
+    "localized": {
+      "@id": "pip:localized",
+      "@type": "@id",
+      "rdfs:comment": "Language-keyed localized product data. Keys are ISO 639-1 language codes.",
+      "@context": {
+        "name":        { "@id": "schema:name",        "@type": "xsd:string" },
+        "description": { "@id": "schema:description", "@type": "xsd:string" },
+        "images":      { "@id": "schema:image",       "@type": "@id",       "@container": "@list" },
+        "keywords":    { "@id": "schema:keywords",    "@type": "xsd:string" },
+        "category":    { "@id": "schema:category",    "@type": "xsd:string" }
+      }
+    }
+  },
+
+  "_schema_org_mapping": {
+    "_comment": "How to convert a PIP feed to Schema.org Product JSON-LD. Used by GET /p/{pid}?format=schema_org.",
+    "@type": "schema:Product",
+    "schema:name":        "localized.{lang}.name",
+    "schema:description": "localized.{lang}.description",
+    "schema:image":       "localized.{lang}.images[0]",
+    "schema:gtin":        "invariant.gtin",
+    "schema:mpn":         "invariant.mpn",
+    "schema:brand":       "invariant.brand_name",
+    "schema:material":    "invariant.material",
+    "schema:color":       "invariant.color",
+    "schema:weight": {
+      "@type": "schema:QuantitativeValue",
+      "schema:value":    "invariant.weight_g / 1000",
+      "schema:unitCode": "KGM"
+    },
+    "pip:pid":    "pip:pid",
+    "pip:pubkey": "pip:pubkey",
+    "pip:status": "pip:status"
+  }
+}

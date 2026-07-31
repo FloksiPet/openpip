@@ -1,0 +1,53 @@
+{
+  "_meta": {
+    "description": "PIP Protocol — openpip.org signing public key. Served at https://openpip.org/.well-known/pip-pubkey.json. Used to verify signatures from the openpip.org index (TransferComplete events, deny list entries). Do NOT use this key to verify brand_owner feed signatures — each brand has its own pip:pubkey in their signed feed.",
+    "spec_version": "2.2",
+    "key_version": 1,
+    "key_algorithm": "Ed25519",
+    "key_encoding": "base64url",
+    "canonical_source": "https://openpip.org/.well-known/pip-pubkey.json",
+    "pinned_in_spec": "Section 24.5 — DENY_LIST_PUBKEY constant"
+  },
+
+  "index_signing_key": {
+    "purpose": "Signs TransferComplete events and the global deny list",
+    "pubkey": "base64url:PLACEHOLDER_FIXED_AT_FIRST_DEPLOY",
+    "key_id": "openpip-index-v1",
+    "created_at": "YYYY-MM-DDT00:00:00Z",
+    "expires_at": null,
+    "revoked": false,
+    "revoked_at": null,
+    "successor_key_id": null
+  },
+
+  "deny_list_signing_key": {
+    "purpose": "Signs global deny list (deny-lists/global.json). May be rotated independently of index_signing_key.",
+    "pubkey": "base64url:PLACEHOLDER_FIXED_AT_FIRST_DEPLOY",
+    "key_id": "openpip-denylist-v1",
+    "created_at": "YYYY-MM-DDT00:00:00Z",
+    "expires_at": null,
+    "revoked": false,
+    "revoked_at": null,
+    "successor_key_id": null
+  },
+
+  "revoked_keys": [],
+
+  "key_rotation_policy": {
+    "scheduled_rotation_months": 24,
+    "notice_period_days": 90,
+    "emergency_rotation": "Immediate. Announced via GitHub Security Advisory and pinned GitHub issue.",
+    "old_key_grace_period_days": 30,
+    "rotation_triggers_spec_version": "MINOR"
+  },
+
+  "verification_instructions": {
+    "step_1": "Fetch this document from https://openpip.org/.well-known/pip-pubkey.json",
+    "step_2": "Compare pubkey with the DENY_LIST_PUBKEY constant in your local copy of Section 24.5",
+    "step_3": "If they match AND the key is not revoked — trust is established",
+    "step_4": "Use this pubkey to verify Ed25519 signatures on TransferComplete events and deny list entries",
+    "warning": "If this document's pubkey DOES NOT match Section 24.5 of the spec — one of them was tampered with. Do not trust either. Report to security@openpip.org."
+  },
+
+  "schema_version": "1.0"
+}

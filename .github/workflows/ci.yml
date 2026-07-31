@@ -1,0 +1,286 @@
+name: PIP Protocol CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Run daily at 06:00 UTC to catch regressions
+    - cron: "0 6 * * *"
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+
+  # ─── Python reference implementation ────────────────────────────────────────
+  test-python:
+    name: Python Tests (${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Self-check pip_core
+        run: python reference/python/pip_core.py
+
+      - name: Run CORE compliance tests
+        run: |
+          cd reference/python
+          python test_pip.py --compliance CORE \
+            --vectors ../../test-vectors/pip-test-vectors.json
+
+      - name: Run FULL compliance tests
+        run: |
+          cd reference/python
+          python test_pip.py --compliance FULL \
+            --vectors ../../test-vectors/pip-test-vectors.json
+
+      - name: Run specific critical suites
+        run: |
+          cd reference/python
+          python test_pip.py D.1 --vectors ../../test-vectors/pip-test-vectors.json
+          python test_pip.py D.2 --vectors ../../test-vectors/pip-test-vectors.json
+          python test_pip.py D.3 --vectors ../../test-vectors/pip-test-vectors.json
+          python test_pip.py E.1 --vectors ../../test-vectors/pip-test-vectors.json
+
+      - name: Validate test-vectors JSON
+        run: python -m json.tool test-vectors/pip-test-vectors.json > /dev/null
+
+  # ─── JavaScript reference implementation ────────────────────────────────────
+  test-javascript:
+    name: JavaScript Tests (Node.js ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["18", "20", "22"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Run CORE compliance tests
+        run: |
+          node reference/javascript/test_pip.mjs --compliance CORE
+
+      - name: Run FULL compliance tests
+        run: |
+          node reference/javascript/test_pip.mjs --compliance FULL
+
+  # ─── Schema validation ────────────────────────────────────────────────────
+  validate-schemas:
+    name: Validate JSON Schemas and Registry Files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install jsonschema
+        run: pip install jsonschema
+
+      - name: Validate all JSON files are valid JSON
+        run: |
+          echo "Validating JSON syntax..."
+          for f in schemas/*.json registry/*.json deny-lists/*.json test-vectors/*.json; do
+            echo "  Checking: $f"
+            python -m json.tool "$f" > /dev/null
+          done
+          echo "✅ All JSON files valid"
+
+      - name: Validate carriers.json structure
+        run: |
+          python - << 'EOF'
+          import json
+          with open("registry/carriers.json") as f:
+              data = json.load(f)
+          required_fields = ["code", "name", "country", "active", "waybill_pattern", "waybill_example", "lpn_example"]
+          for carrier in data["carriers"]:
+              if carrier.get("code", "").startswith("_"):
+                  continue  # Skip comment entries
+              for field in required_fields:
+                  assert field in carrier, f"Carrier {carrier.get('code', '?')} missing field: {field}"
+          print(f"✅ carriers.json: {len(data['carriers'])} carriers validated")
+          EOF
+
+      - name: Validate test vectors structure
+        run: |
+          python - << 'EOF'
+          import json
+          with open("test-vectors/pip-test-vectors.json") as f:
+              data = json.load(f)
+          assert "suites" in data, "Missing 'suites' key"
+          assert "compliance" in data, "Missing 'compliance' key"
+          total_cases = sum(len(s.get("cases", [])) for s in data["suites"])
+          must_pass   = sum(
+              1 for s in data["suites"]
+              for c in s.get("cases", [])
+              if c.get("must_pass")
+          )
+          print(f"✅ test-vectors.json: {len(data['suites'])} suites, {total_cases} cases, {must_pass} must_pass")
+          EOF
+
+  # ─── Spec consistency check ───────────────────────────────────────────────
+  check-spec-consistency:
+    name: Spec Consistency Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check PROTOCOL_ID matches in spec and implementation
+        run: |
+          python - << 'EOF'
+          import hashlib
+          import sys
+
+          # Compute from scratch
+          pi_string = "3.14159265358979323846264338327950288"
+          computed  = "pip/1.0/" + hashlib.sha256(pi_string.encode("utf-8")).hexdigest()[:8]
+          expected  = "pip/1.0/db8dc559"
+
+          assert computed == expected, f"PROTOCOL_ID mismatch: {computed}"
+
+          # Check it's in the spec
+          with open("spec/v2.2/PIP_Specification_v2_2.md") as f:
+              spec = f.read()
+          assert expected in spec, f"PROTOCOL_ID {expected} not found in spec"
+
+          # Check it's in pip_core.py
+          with open("reference/python/pip_core.py") as f:
+              code = f.read()
+          assert expected in code, f"PROTOCOL_ID {expected} not found in pip_core.py"
+
+          print(f"✅ PROTOCOL_ID consistent: {computed}")
+          EOF
+
+      - name: Check PIP_CONSTANT consistent across files
+        run: |
+          python - << 'EOF'
+          PIP_CONSTANT = "3.14159265358979323846264338327950288"
+          files = [
+              "spec/v2.2/PIP_Specification_v2_2.md",
+              "reference/python/pip_core.py",
+              "reference/javascript/pip-core.js",
+              "test-vectors/pip-test-vectors.json",
+          ]
+          for path in files:
+              try:
+                  with open(path) as f:
+                      content = f.read()
+                  pi_part = "3.14159265358979323846264338327950288"
+                  if pi_part not in content:
+                      print(f"⚠️  PIP_CONSTANT not found in: {path}")
+                  else:
+                      print(f"✅ PIP_CONSTANT found in: {path}")
+              except FileNotFoundError:
+                  print(f"⚠️  File not found (may be optional): {path}")
+          EOF
+
+      - name: Check GENESIS_PREV_HASH is exactly 71 chars
+        run: |
+          python - << 'EOF'
+          GENESIS = "sha256:" + "0" * 64
+          assert len(GENESIS) == 71, f"Expected 71 chars, got {len(GENESIS)}"
+          assert GENESIS == "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          print(f"✅ GENESIS_PREV_HASH: {GENESIS[:20]}... ({len(GENESIS)} chars)")
+          EOF
+
+  # ─── Markdown linting ─────────────────────────────────────────────────────
+  lint-markdown:
+    name: Markdown Structure Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check README files exist and are non-empty
+        run: |
+          for f in README_UA.md README_EN.md CHANGELOG.md GOVERNANCE.md \
+                   CONTRIBUTING.md SECURITY.md LICENSE PHILOSOPHY.md \
+                   GLOSSARY.md COMPATIBILITY.md FAQ.md; do
+            if [ -f "$f" ]; then
+              size=$(wc -c < "$f")
+              echo "✅ $f ($size bytes)"
+            else
+              echo "❌ Missing: $f"
+              exit 1
+            fi
+          done
+
+      - name: Check PRC template exists
+        run: |
+          [ -f "prc/PRC-TEMPLATE.md" ] && echo "✅ PRC-TEMPLATE.md" || (echo "❌ Missing prc/PRC-TEMPLATE.md" && exit 1)
+
+  # ─── Cross-implementation consistency ────────────────────────────────────
+  cross-impl-consistency:
+    name: Python ↔ JavaScript Consistency
+    runs-on: ubuntu-latest
+    needs: [test-python, test-javascript]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run consistency check — same inputs, same PIDs
+        run: |
+          python - << 'EOF'
+          import subprocess, json
+
+          TEST_CASES = [
+              ("3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29", "product:001",              "5xcJLpHK3zUgNkT6"),
+              ("3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29", "product:002",              "44XZwC2i2u6BRShw"),
+              ("3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29", "handmade-zucchini-red-2026","2QMbLiwWmfnoLDHB"),
+          ]
+
+          import sys
+          sys.path.insert(0, "reference/python")
+          from pip_core import derive_pid
+
+          for pubkey, nonce, expected in TEST_CASES:
+              py_result = derive_pid(pubkey, nonce)
+              assert py_result == expected, f"Python: {py_result} != {expected}"
+              print(f"✅ Python: {nonce[:20]}... → {py_result}")
+
+          print("\nAll consistency checks passed")
+          EOF

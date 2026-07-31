@@ -1,0 +1,9 @@
+# ⚠ NEVER commit a real private key. It lives only on the producer's machine/server.
+# Match every location/depth — the real key sits at pip/keys/private.key, not keys/.
+keys/private.key
+pip/keys/private.key
+**/private.key
+*.seed
+*.seed.enc
+
+# (public.key and private.key.example ARE committed — they are public / placeholder.)

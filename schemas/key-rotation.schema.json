@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpip.org/schemas/key-rotation.schema.json",
+  "title": "PIP KeyRotation Event v2.2",
+  "description": "JSON Schema for a KeyRotation event. Used when a brand_owner changes their Ed25519 signing key. Spec reference: Section 30. SQL: key_rotation_events.",
+
+  "type": "object",
+
+  "required": [
+    "pip:event_type",
+    "pip:pid",
+    "pip:old_pubkey",
+    "pip:new_pubkey",
+    "pip:rotation_type",
+    "pip:protocol_id",
+    "pip:pubkey",
+    "pip:seq",
+    "pip:prev_hash",
+    "pip:signed_at",
+    "pip:signature"
+  ],
+
+  "additionalProperties": false,
+
+  "properties": {
+
+    "pip:event_type": {
+      "type": "string",
+      "const": "KeyRotation",
+      "description": "Always 'KeyRotation' for this event type."
+    },
+
+    "pip:pid": {
+      "type": "string",
+      "pattern": "^[123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]{16}$",
+      "description": "PID for which the key is being rotated."
+    },
+
+    "pip:old_pubkey": {
+      "type": "string",
+      "description": "The pubkey being replaced. Must match the current pip:pubkey in the signed feed.",
+      "examples": ["base64url:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"]
+    },
+
+    "pip:new_pubkey": {
+      "type": "string",
+      "description": "The replacement pubkey. After rotation, this key signs all future feeds.",
+      "examples": ["base64url:NEWKEYPLACEHOLDERAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]
+    },
+
+    "pip:rotation_type": {
+      "type": "string",
+      "enum": ["scheduled", "emergency"],
+      "description": "Rotation type. 'scheduled' requires 30-day cooldown (I-038). 'emergency' bypasses cooldown but requires DNS or .well-known proof (ADR-021)."
+    },
+
+    "pip:rotation_reason": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Human-readable reason for rotation. Required for 'emergency' type.",
+      "examples": [
+        "Scheduled annual key rotation",
+        "Private key potentially compromised — precautionary rotation",
+        "Team member with key access departed"
+      ]
+    },
+
+    "pip:dns_proof": {
+      "type": "object",
+      "description": "DNS TXT record proof for emergency rotation (ADR-021). Required when rotation_type='emergency'.",
+      "required": ["domain", "txt_record", "txt_value"],
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "type": "string",
+          "description": "Domain being used as proof of ownership.",
+          "examples": ["floksipet.com"]
+        },
+        "txt_record": {
+          "type": "string",
+          "description": "Full DNS TXT record name queried.",
+          "examples": ["_pip.floksipet.com"]
+        },
+        "txt_value": {
+          "type": "string",
+          "description": "Value present at the DNS TXT record at time of rotation.",
+          "examples": ["pip1 pid=2QMbLiwWmfnoLDHB pubkey=base64url:NEWKEY... nonce=product:001"]
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when openpip.org verified the DNS record."
+        }
+      }
+    },
+
+    "pip:wellknown_proof": {
+      "type": "object",
+      "description": "Alternative proof via .well-known/pip/rotate.json for emergency rotation (ADR-021).",
+      "required": ["url", "verified_at"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "examples": ["https://floksipet.com/.well-known/pip/rotate.json"]
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+
+    "pip:protocol_id": {
+      "type": "string",
+      "const": "pip/1.0/db8dc559"
+    },
+
+    "pip:pubkey": {
+      "type": "string",
+      "description": "The key SIGNING this event. For scheduled rotation: pip:old_pubkey (old key signs the rotation). For emergency: accepted by index after proof verification.",
+      "examples": ["base64url:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"]
+    },
+
+    "pip:seq": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Feed sequence number at time of rotation. Must be seq+1 from last feed."
+    },
+
+    "pip:prev_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA256 of the previous feed. Maintains hash chain continuity."
+    },
+
+    "pip:vid": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Version ID. Increments on KeyRotation."
+    },
+
+    "pip:signed_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "description": "ISO 8601 UTC timestamp of signing."
+    },
+
+    "pip:signature": {
+      "type": "string",
+      "pattern": "^base64url:[A-Za-z0-9_-]{86}={0,2}$",
+      "description": "Ed25519 signature over canonical_json({all fields except pip:signature})."
+    },
+
+    "pip:grace_period_ends_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the old key's grace period ends (I-043). During grace period, index accepts feeds signed by EITHER old or new key. Duration: 30 days."
+    },
+
+    "pip:cooldown_ends_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "For scheduled rotation: when the next rotation is allowed (I-038). pip:signed_at + 30 days."
+    }
+
+  },
+
+  "if": {
+    "properties": { "pip:rotation_type": { "const": "emergency" } }
+  },
+  "then": {
+    "anyOf": [
+      { "required": ["pip:dns_proof"] },
+      { "required": ["pip:wellknown_proof"] }
+    ],
+    "required": ["pip:rotation_reason"]
+  },
+
+  "examples": [
+    {
+      "pip:event_type":      "KeyRotation",
+      "pip:pid":             "2QMbLiwWmfnoLDHB",
+      "pip:old_pubkey":      "base64url:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik",
+      "pip:new_pubkey":      "base64url:NEWKEYPLACEHOLDERAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "pip:rotation_type":   "scheduled",
+      "pip:rotation_reason": "Annual key rotation per security policy",
+      "pip:protocol_id":     "pip/1.0/db8dc559",
+      "pip:pubkey":          "base64url:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik",
+      "pip:seq":             8,
+      "pip:vid":             3,
+      "pip:prev_hash":       "sha256:72e03ec42e333fa29fce0b6df10b9923ad2a6a065cad4215ba9eb084ba9b3c6c",
+      "pip:signed_at":       "2026-06-12T14:30:00Z",
+      "pip:signature":       "base64url:3dGkX7vL2mN9pQrS4tUw8yZaB1cD5eF6gH0iJ2kL4mN6oP8qR0sT2uV4wX6yZ8aA3bB5cC7dD9eE1fF",
+      "pip:grace_period_ends_at": "2026-07-12T14:30:00Z",
+      "pip:cooldown_ends_at":     "2026-07-12T14:30:00Z"
+    }
+  ]
+}

@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dealer Guide — Product Identity Protocol v2.2 | openpip.org</title>
+<link rel="canonical" href="https://openpip.org/openpip-dealer.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dealer Guide — Product Identity Protocol v2.2 | openpip.org">
+<meta property="og:description" content="Complete dealer guide for PIP v2.2. Verify products cryptographically, build dealer catalogs, integrate with Shopify/WooCommerce, display verification badges.">
+<meta property="og:url" content="https://openpip.org/openpip-dealer.html">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="description" content="Complete dealer guide for PIP v2.2. Verify products cryptographically, build dealer catalogs, integrate with Shopify/WooCommerce, display verification badges.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<style>
+:root{
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono','Fira Code','Courier New',monospace;
+  --r:8px;--r-sm:4px;--r-lg:14px;--r-xl:20px;
+  --t:.18s ease;--t-slow:.3s ease;
+  --sidebar:260px;
+}
+:root,[data-theme="light"]{
+  --bg:#f3f5f9;--bg2:#fff;--bg3:#f8fafd;
+  --bd:#e2e7ef;--bd-f:#2563eb;
+  --tx:#1a2033;--tx2:#4a5568;--tx3:#8a94a6;
+  --accent:#2563eb;--accent2:#1d4ed8;--accent-bg:#eff6ff;
+  --pi:#7c3aed;--pi-bg:#f5f3ff;
+  --dealer:#0f766e;--dealer-bg:#f0fdfa;--dealer-bd:#99f6e4;
+  --ok:#16a34a;--ok-bg:#f0fdf4;--ok-bd:#bbf7d0;
+  --err:#dc2626;--err-bg:#fef2f2;--err-bd:#fca5a5;
+  --warn:#b45309;--warn-bg:#fffbeb;--warn-bd:#fcd34d;
+  --inv:#0891b2;--inv-bg:#ecfeff;--inv-bd:#a5f3fc;
+  --mut:#7c3aed;--mut-bg:#f5f3ff;--mut-bd:#ddd6fe;
+  --code-bg:#0d1117;
+  --sh:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);
+  --sh-md:0 4px 14px rgba(0,0,0,.09);
+  --nav-bg:#ffffffee;
+}
+[data-theme="dark"]{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2128;
+  --bd:#30363d;--bd-f:#58a6ff;
+  --tx:#e6edf3;--tx2:#8b949e;--tx3:#6e7681;
+  --accent:#388bfd;--accent2:#58a6ff;--accent-bg:rgba(56,139,253,.12);
+  --pi:#a371f7;--pi-bg:rgba(163,113,247,.12);
+  --dealer:#34d399;--dealer-bg:rgba(52,211,153,.08);--dealer-bd:rgba(52,211,153,.3);
+  --ok:#3fb950;--ok-bg:rgba(63,185,80,.1);--ok-bd:rgba(63,185,80,.35);
+  --err:#f85149;--err-bg:rgba(248,81,73,.1);--err-bd:rgba(248,81,73,.35);
+  --warn:#d29922;--warn-bg:rgba(210,153,34,.1);--warn-bd:rgba(210,153,34,.35);
+  --inv:#22d3ee;--inv-bg:rgba(34,211,238,.08);--inv-bd:rgba(34,211,238,.3);
+  --mut:#a371f7;--mut-bg:rgba(163,113,247,.1);--mut-bd:rgba(163,113,247,.3);
+  --code-bg:#010409;
+  --sh:0 1px 4px rgba(0,0,0,.4);--sh-md:0 4px 16px rgba(0,0,0,.5);
+  --nav-bg:#161b22ee;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.65;transition:background var(--t-slow),color var(--t-slow)}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent2);text-decoration:underline}
+*{transition:background var(--t),color var(--t),border-color var(--t)}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:200;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);padding:0 24px;height:58px;display:flex;align-items:center;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-pi{font-family:var(--mono);font-weight:700;font-size:20px;color:var(--pi);background:var(--pi-bg);padding:2px 9px;border-radius:var(--r-sm)}
+.nav-name{font-weight:700;font-size:15px;color:var(--tx)}
+.nav-role{font-size:11px;color:var(--dealer);background:var(--dealer-bg);border:1px solid var(--dealer-bd);border-radius:10px;padding:1px 8px;margin-left:4px;font-weight:600}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:16px;flex:1;overflow-x:auto}
+.nav-links a{font-size:13px;font-weight:500;color:var(--tx2);padding:5px 10px;border-radius:var(--r-sm);white-space:nowrap}
+.nav-links a:hover{color:var(--accent);background:var(--accent-bg);text-decoration:none}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.nav-theme{background:none;border:1px solid var(--bd);border-radius:var(--r-sm);cursor:pointer;padding:5px 9px;font-size:15px;color:var(--tx2)}
+.nav-btn{background:var(--accent);color:#fff;padding:6px 14px;border-radius:var(--r);font-size:13px;font-weight:500;border:none;cursor:pointer;text-decoration:none}
+.nav-btn:hover{background:var(--accent2);color:#fff;text-decoration:none}
+.nav-btn.ghost{background:none;border:1px solid var(--bd);color:var(--tx2)}
+.nav-btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:700px){.nav-links{display:none}}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px 80px}
+.page-grid{display:grid;grid-template-columns:var(--sidebar) 1fr;gap:40px;align-items:start;padding-top:40px}
+@media(max-width:860px){.page-grid{grid-template-columns:1fr}.sidebar{display:none}}
+
+/* ── SIDEBAR ── */
+.sidebar{position:sticky;top:78px;padding-bottom:40px}
+.sidebar-title{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-bottom:8px;padding:0 8px}
+.sidebar-group{margin-bottom:18px}
+.sidebar-link{display:block;font-size:13px;color:var(--tx2);padding:4px 8px;border-radius:var(--r-sm);border-left:2px solid transparent;text-decoration:none;line-height:1.5}
+.sidebar-link:hover{color:var(--accent);background:var(--accent-bg);text-decoration:none}
+.sidebar-link.active{color:var(--dealer);border-left-color:var(--dealer);background:var(--dealer-bg);font-weight:500}
+.sidebar-link.sub{padding-left:20px;font-size:12px;color:var(--tx3)}
+.sidebar-link.sub:hover,.sidebar-link.sub.active{color:var(--dealer)}
+
+/* ── CONTENT ── */
+.content{min-width:0}
+.section{margin-bottom:56px;scroll-margin-top:80px}
+
+/* ── TYPOGRAPHY ── */
+h1{font-size:32px;font-weight:800;line-height:1.2;color:var(--tx);margin-bottom:14px}
+h2{font-size:22px;font-weight:700;color:var(--tx);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+h3{font-size:16px;font-weight:600;color:var(--tx);margin:20px 0 8px}
+h4{font-size:14px;font-weight:600;color:var(--tx2);margin:14px 0 6px}
+p{margin-bottom:12px;color:var(--tx2);font-size:15px}
+p:last-child{margin-bottom:0}
+ul,ol{margin:10px 0 12px 22px;color:var(--tx2);font-size:15px}
+li{margin-bottom:5px}
+strong{color:var(--tx);font-weight:600}
+code{font-family:var(--mono);font-size:12.5px;background:var(--bg3);border:1px solid var(--bd);border-radius:3px;padding:1px 5px;color:var(--pi)}
+hr{border:none;border-top:1px solid var(--bd);margin:28px 0}
+
+/* ── HERO ── */
+.hero{padding:48px 0 40px;border-bottom:1px solid var(--bd)}
+.hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:10px;border:1px solid var(--bd);color:var(--tx2);font-family:var(--mono)}
+.badge.dealer{background:var(--dealer-bg);border-color:var(--dealer-bd);color:var(--dealer)}
+.badge.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
+.badge.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn)}
+.hero p{font-size:17px;color:var(--tx2);max-width:640px;line-height:1.7}
+.hero-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-link-primary{background:var(--dealer);color:#fff;padding:10px 22px;border-radius:var(--r);font-weight:600;font-size:14px}
+.hero-link-primary:hover{opacity:.9;color:#fff;text-decoration:none}
+.hero-link-ghost{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:10px 22px;border-radius:var(--r);font-size:14px;font-weight:500}
+.hero-link-ghost:hover{border-color:var(--dealer);color:var(--dealer);text-decoration:none}
+
+/* ── CODE BLOCKS ── */
+.code-wrap{margin:14px 0;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--bd);box-shadow:var(--sh)}
+.code-header{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:#21262d;border-bottom:1px solid #30363d}
+.code-lang{font-family:var(--mono);font-size:11px;color:#8b949e;font-weight:500;text-transform:uppercase}
+.code-file{font-family:var(--mono);font-size:11px;color:#6e7681}
+.copy-btn{background:none;border:1px solid #30363d;border-radius:4px;cursor:pointer;padding:3px 10px;font-size:11px;color:#8b949e;font-family:var(--sans)}
+.copy-btn:hover{border-color:#58a6ff;color:#58a6ff}
+.copy-btn.ok{border-color:#3fb950;color:#3fb950}
+.code-wrap pre{margin:0!important;border-radius:0!important;border:none!important;box-shadow:none!important;max-height:540px;overflow:auto}
+.code-wrap pre code{font-size:13px!important;line-height:1.6!important}
+
+/* ── CALLOUTS ── */
+.callout{border-radius:var(--r);padding:12px 16px;margin:14px 0;font-size:14px;display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.callout-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.callout.info{background:var(--accent-bg);border:1px solid rgba(37,99,235,.3);color:var(--accent)}
+.callout.ok{background:var(--ok-bg);border:1px solid var(--ok-bd);color:var(--ok)}
+.callout.warn{background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn)}
+.callout.err{background:var(--err-bg);border:1px solid var(--err-bd);color:var(--err)}
+.callout.dealer{background:var(--dealer-bg);border:1px solid var(--dealer-bd);color:var(--dealer)}
+
+/* ── WORKFLOW ── */
+.workflow{margin:18px 0;counter-reset:wf}
+.wf-step{display:grid;grid-template-columns:44px 1fr;gap:0 16px;margin-bottom:0;position:relative}
+.wf-step::before{content:'';position:absolute;left:22px;top:44px;bottom:-1px;width:2px;background:var(--bd);z-index:0}
+.wf-step:last-child::before{display:none}
+.wf-num{width:44px;height:44px;border-radius:50%;background:var(--dealer);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;position:relative;margin-top:2px}
+.wf-body{padding:2px 0 28px}
+.wf-body strong{display:block;font-size:15px;color:var(--tx);margin-bottom:4px}
+.wf-body p{font-size:13px;color:var(--tx2);margin:0 0 6px}
+.wf-tag{display:inline-block;font-size:10px;font-weight:600;font-family:var(--mono);padding:1px 6px;border-radius:3px}
+.wf-tag.can{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd)}
+.wf-tag.must{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-bd)}
+.wf-tag.code{background:var(--inv-bg);color:var(--inv);border:1px solid var(--inv-bd)}
+
+/* ── CARD ── */
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r-lg);padding:20px 24px;margin:16px 0;box-shadow:var(--sh)}
+.card-dealer{border-color:var(--dealer-bd);background:var(--dealer-bg)}
+.card h4{margin-top:0}
+
+/* ── COMPARE TABLE ── */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media(max-width:580px){.compare{grid-template-columns:1fr}}
+.compare-box{border-radius:var(--r-lg);padding:16px;border:1px solid var(--bd);background:var(--bg2)}
+.compare-box.creator{border-color:var(--mut-bd)}
+.compare-box.dealer-box{border-color:var(--dealer-bd)}
+.compare-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.compare-title.creator{color:var(--mut)}
+.compare-title.dealer-c{color:var(--dealer)}
+.compare-box li{font-size:13px;color:var(--tx2);margin-bottom:4px}
+
+/* ── TABLES ── */
+.table-wrap{overflow-x:auto;margin:14px 0;border-radius:var(--r-lg);border:1px solid var(--bd);box-shadow:var(--sh)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+thead{background:var(--bg3)}
+th{text-align:left;padding:9px 14px;font-weight:600;color:var(--tx2);border-bottom:1px solid var(--bd);white-space:nowrap}
+td{padding:8px 14px;border-bottom:1px solid var(--bd);color:var(--tx2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg3)}
+.tag{display:inline-block;font-size:10px;font-weight:600;padding:1px 6px;border-radius:3px;font-family:var(--mono);white-space:nowrap}
+.tag-ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd)}
+.tag-no{background:var(--err-bg);color:var(--err);border:1px solid var(--err-bd)}
+.tag-opt{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-bd)}
+.tag-dealer{background:var(--dealer-bg);color:var(--dealer);border:1px solid var(--dealer-bd)}
+
+/* ── VERIFICATION RESULT ── */
+.ver-result{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--bd);margin:14px 0}
+.ver-row{display:flex;align-items:flex-start;gap:10px;padding:9px 14px;border-bottom:1px solid var(--bd);font-size:13px}
+.ver-row:last-child{border-bottom:none}
+.ver-row.ok{background:var(--ok-bg);color:var(--ok)}
+.ver-row.err{background:var(--err-bg);color:var(--err)}
+.ver-row.warn{background:var(--warn-bg);color:var(--warn)}
+.ver-row.info{background:var(--bg3);color:var(--tx2)}
+.ver-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+
+/* ── BADGE WIDGET ── */
+.badge-demo{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.pip-badge-light,.pip-badge-dark,.pip-badge-mini{
+  display:inline-flex;align-items:center;gap:8px;
+  border-radius:8px;padding:8px 14px;font-family:'Inter',sans-serif;
+  font-size:13px;font-weight:500;cursor:default;
+  box-shadow:0 1px 3px rgba(0,0,0,.1);
+}
+.pip-badge-light{background:#fff;border:1px solid #e2e7ef;color:#1a2033}
+.pip-badge-light .pi{color:#7c3aed;font-family:monospace;font-weight:700;font-size:15px}
+.pip-badge-light .check{color:#16a34a;font-size:15px}
+.pip-badge-dark{background:#161b22;border:1px solid #30363d;color:#e6edf3}
+.pip-badge-dark .pi{color:#a371f7;font-family:monospace;font-weight:700;font-size:15px}
+.pip-badge-dark .check{color:#3fb950;font-size:15px}
+.pip-badge-mini{background:#f0fdf4;border:1px solid #bbf7d0;color:#16a34a;padding:4px 10px;font-size:11px;border-radius:20px}
+.pip-badge-mini .pi{color:#7c3aed;font-weight:700}
+.badge-pid{font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.6}
+
+/* ── CONST BLOCKS ── */
+.const-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:580px){.const-grid{grid-template-columns:1fr}}
+.const-item{background:var(--code-bg);border-radius:var(--r);padding:12px 14px;border:1px solid #30363d}
+.const-label{font-family:var(--mono);font-size:10px;color:#8b949e;margin-bottom:4px;text-transform:uppercase}
+.const-val{font-family:var(--mono);font-size:12px;color:#a5d6ff;word-break:break-all;line-height:1.5}
+
+/* ── FAQ ── */
+.faq-item{border:1px solid var(--bd);border-radius:var(--r);margin-bottom:8px;overflow:hidden}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;cursor:pointer;font-size:14px;font-weight:500;color:var(--tx);background:var(--bg2)}
+.faq-q:hover{background:var(--bg3)}
+.faq-q .arr{transition:transform var(--t);color:var(--tx3)}
+.faq-item.open .faq-q .arr{transform:rotate(90deg)}
+.faq-a{display:none;padding:12px 16px;font-size:14px;color:var(--tx2);background:var(--bg3);border-top:1px solid var(--bd);line-height:1.6}
+.faq-item.open .faq-a{display:block}
+
+/* ── TABS ── */
+.tab-nav{display:flex;border-bottom:1px solid var(--bd);gap:2px;background:var(--bg3);padding:6px 6px 0;border-radius:var(--r-lg) var(--r-lg) 0 0}
+.tab-btn{background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;padding:7px 16px;font-size:13px;font-weight:500;color:var(--tx3);font-family:var(--sans);border-radius:var(--r-sm) var(--r-sm) 0 0;margin-bottom:-1px}
+.tab-btn.active{background:var(--bg2);color:var(--dealer);border-bottom-color:var(--dealer)}
+.tab-btn:hover:not(.active){color:var(--tx2);background:var(--bg2)}
+.tab-pane{display:none}.tab-pane.active{display:block}
+.tabbed{border:1px solid var(--bd);border-radius:var(--r-lg);overflow:hidden;margin:14px 0;box-shadow:var(--sh)}
+.tabbed .code-wrap{margin:0;border-radius:0;border:none;box-shadow:none}
+
+/* ── ECOMMERCE CARD ── */
+.ecom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:14px 0}
+.ecom-card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r-lg);padding:16px;text-align:center;cursor:default}
+.ecom-card .icon{font-size:28px;margin-bottom:8px}
+.ecom-card h4{font-size:13px;margin:0 0 4px;color:var(--tx)}
+.ecom-card p{font-size:12px;color:var(--tx3);margin:0}
+.ecom-card .status{font-size:10px;margin-top:8px;font-weight:600}
+.ecom-card .status.ok{color:var(--ok)}
+.ecom-card .status.soon{color:var(--warn)}
+
+/* ── FOOTER ── */
+.footer{border-top:1px solid var(--bd);padding:28px 0;text-align:center;font-size:13px;color:var(--tx3)}
+.footer a{color:var(--tx2)}
+.footer a:hover{color:var(--accent)}
+
+/* ── MISC ── */
+.mono{font-family:var(--mono)}
+.dealer-color{color:var(--dealer)}
+.mt{margin-top:16px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="./openpip-docs.html" class="nav-brand">
+    <span class="nav-pi">π</span>
+    <span class="nav-name">openpip.org</span>
+    <span class="nav-role">Dealer Guide</span>
+  </a>
+  <div class="nav-links">
+    <a href="#overview">Overview</a>
+    <a href="#verify">Verification</a>
+    <a href="#discover">Discovery</a>
+    <a href="#catalog">Catalog</a>
+    <a href="#ecommerce">E-commerce</a>
+    <a href="#badge">Badge</a>
+    <a href="#code">Code</a>
+    <a href="#monitor">Monitor</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="nav-right">
+    <a href="./openpip-docs.html" class="nav-btn ghost">← Dev Docs</a>
+    <button class="nav-theme" id="theme-btn" onclick="toggleTheme()">🌙</button>
+    <a href="./pip-studio.html" class="nav-btn">🛠 Studio →</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<div class="hero" id="top">
+  <div class="hero-badges">
+    <span class="badge dealer">pip:roles — dealer</span>
+    <span class="badge ok">Ed25519 Verify</span>
+    <span class="badge ok">Zero-trust</span>
+    <span class="badge warn">Read-only PID</span>
+    <span class="badge">PIP v2.2</span>
+  </div>
+  <h1>Dealer Guide</h1>
+  <p>You sell products — not create them. This guide covers everything a dealer needs: how to <strong>cryptographically verify</strong> any product with a PID, build a signed <strong>dealer catalog</strong>, display <strong>trust badges</strong> to customers, and integrate with your existing e-commerce stack.</p>
+  <div class="hero-links">
+    <a href="#verify" class="hero-link-primary">Verify a Product →</a>
+    <a href="#catalog" class="hero-link-ghost">Build Dealer Catalog</a>
+    <a href="#badge" class="hero-link-ghost">Display Badge</a>
+  </div>
+</div>
+
+<div class="page-grid">
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-group">
+    <div class="sidebar-title">Getting Started</div>
+    <a href="#overview" class="sidebar-link">Overview</a>
+    <a href="#roles" class="sidebar-link">Your role in PIP</a>
+    <a href="#quickstart" class="sidebar-link">Quick Start (3 min)</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-title">Verification</div>
+    <a href="#verify" class="sidebar-link">Verify a PID</a>
+    <a href="#verify-feed" class="sidebar-link sub">Verify a full feed</a>
+    <a href="#verify-errors" class="sidebar-link sub">Verification errors</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-title">Catalog</div>
+    <a href="#discover" class="sidebar-link">Feed Discovery</a>
+    <a href="#catalog" class="sidebar-link">Dealer Catalog Format</a>
+    <a href="#catalog-sign" class="sidebar-link sub">Signing your catalog</a>
+    <a href="#import" class="sidebar-link">Batch Import</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-title">Integration</div>
+    <a href="#ecommerce" class="sidebar-link">E-commerce Platforms</a>
+    <a href="#badge" class="sidebar-link">Verification Badge</a>
+    <a href="#qr" class="sidebar-link">QR Code Verification</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-title">Code Examples</div>
+    <a href="#code-verify-js" class="sidebar-link">JS — Verify PID</a>
+    <a href="#code-import-py" class="sidebar-link">Python — Import Feed</a>
+    <a href="#code-catalog-js" class="sidebar-link">JS — Build Catalog</a>
+    <a href="#code-shopify" class="sidebar-link">Shopify Integration</a>
+    <a href="#code-widget" class="sidebar-link">Badge Widget</a>
+    <a href="#code-monitor" class="sidebar-link">Monitoring Script</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-title">Reference</div>
+    <a href="#monitor" class="sidebar-link">Monitoring</a>
+    <a href="#trust-levels" class="sidebar-link">Trust Levels</a>
+    <a href="#faq" class="sidebar-link">FAQ</a>
+  </div>
+</aside>
+
+<!-- ── CONTENT ── -->
+<main class="content">
+
+<!-- ───────── OVERVIEW ───────── -->
+<section class="section" id="overview">
+  <h2>Overview</h2>
+  <p>In the PIP ecosystem, a <strong class="dealer-color">dealer</strong> is any reseller, marketplace, or distributor who lists products created by someone else. You did not produce the PID — you verify it, reference it, and sell.</p>
+
+  <div class="compare">
+    <div class="compare-box creator">
+      <div class="compare-title creator">Creator / Manufacturer</div>
+      <ul>
+        <li>Generates Ed25519 key pair</li>
+        <li>Derives PID from pubkey + nonce</li>
+        <li>Signs invariant product data</li>
+        <li>Publishes <code>index.json</code></li>
+        <li>Controls the PID forever</li>
+      </ul>
+    </div>
+    <div class="compare-box dealer-box">
+      <div class="compare-title dealer-c">Dealer (you)</div>
+      <ul>
+        <li>Receives products with PIDs</li>
+        <li>Verifies PID cryptographically</li>
+        <li>References PID in your catalog</li>
+        <li>Sets own price / availability</li>
+        <li>Displays trust badge to customers</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout err">
+    <span class="callout-icon">🚫</span>
+    <span><strong>You cannot modify a PID or re-sign it</strong> — only the original private key holder can. If you alter a PID or sign a product as if you created it, verification will fail and your catalog will be flagged as invalid.</span>
+  </div>
+
+  <div class="callout dealer">
+    <span class="callout-icon">✅</span>
+    <span><strong>What you CAN sign:</strong> your own dealer catalog listing — a signed reference that says "I, dealer X, have verified PID Y at this price and this date." This proves you are an authenticated dealer of this specific verified product.</span>
+  </div>
+</section>
+
+<!-- ───────── ROLES ───────── -->
+<section class="section" id="roles">
+  <h2>Your Role in PIP</h2>
+  <p>Your feed declares <code>"pip:roles": ["dealer"]</code>. This tells verifiers, marketplaces, and customers exactly where you stand in the supply chain.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Action</th><th>Creator</th><th>Manufacturer</th><th>Dealer</th></tr></thead>
+      <tbody>
+        <tr><td>Generate PID</td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-no">✗</span></td></tr>
+        <tr><td>Sign <code>invariant</code> fields</td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-no">✗</span></td></tr>
+        <tr><td>Verify a PID</td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td></tr>
+        <tr><td>Reference a PID in your catalog</td><td>—</td><td>—</td><td><span class="tag tag-ok">✓</span></td></tr>
+        <tr><td>Set own price / availability</td><td>—</td><td>—</td><td><span class="tag tag-ok">✓</span></td></tr>
+        <tr><td>Sign your dealer listing</td><td>—</td><td>—</td><td><span class="tag tag-ok">✓</span></td></tr>
+        <tr><td>Display PIP badge</td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td></tr>
+        <tr><td>Require <code>pip:anchor_domain</code></td><td>No</td><td>Yes</td><td>No</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ───────── QUICK START ───────── -->
+<section class="section" id="quickstart">
+  <h2>Quick Start — 3 min</h2>
+
+  <div class="workflow">
+    <div class="wf-step">
+      <div class="wf-num">1</div>
+      <div class="wf-body">
+        <strong>Get a PID from your supplier</strong>
+        <p>The manufacturer provides you with: a PID (16 chars), their pubkey (<code>base64url:…</code>), and the nonce used to generate it. Often embedded in a QR code or accompanying document.</p>
+        <span class="wf-tag must">required</span>
+      </div>
+    </div>
+    <div class="wf-step">
+      <div class="wf-num">2</div>
+      <div class="wf-body">
+        <strong>Verify the PID mathematically</strong>
+        <p>Run <code>derivePID(pubkeyHex, nonce)</code> and confirm it equals the PID on the product. Then fetch the manufacturer's feed and verify the Ed25519 signature.</p>
+        <span class="wf-tag code">derivePID()</span>
+        <span class="wf-tag code">verifySignature()</span>
+      </div>
+    </div>
+    <div class="wf-step">
+      <div class="wf-num">3</div>
+      <div class="wf-body">
+        <strong>Add to your catalog</strong>
+        <p>Create a dealer listing (<code>@type: "pip:DealerListing"</code>) that references <code>pip:linked_pid</code>, includes your <code>pip:dealer_key</code>, and adds your own price/availability in the <code>offers</code> block. Optionally sign it — the signature goes in <code>pip:listing_sig</code>.</p>
+        <span class="wf-tag can">optional signing</span>
+      </div>
+    </div>
+    <div class="wf-step">
+      <div class="wf-num">4</div>
+      <div class="wf-body">
+        <strong>Display the badge to customers</strong>
+        <p>Embed the 3-line badge widget on your product page. Customers can click to verify the PID themselves via <code>openpip.org/verify/&lt;PID&gt;</code>.</p>
+        <span class="wf-tag can">3 lines HTML</span>
+      </div>
+    </div>
+    <div class="wf-step">
+      <div class="wf-num">5</div>
+      <div class="wf-body">
+        <strong>Monitor for updates or revocations</strong>
+        <p>Poll <code>/.well-known/pip/index.json</code> daily. If <code>pip:status</code> changes to <code>"deprecated"</code> or <code>"archived"</code> (§32.3 lifecycle) — remove the product from your active catalog immediately. Note: <code>"revoked"</code> is not a valid spec status.</p>
+        <span class="wf-tag must">critical</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── VERIFICATION ───────── -->
+<section class="section" id="verify">
+  <h2>Verifying a Product</h2>
+  <p>Verification is <strong>pure math</strong> — no API, no internet required. You only need the PID, the pubkey, and the nonce. Optionally fetch the feed for full signature check.</p>
+
+  <h3>Level 1 — PID check (offline, instant)</h3>
+  <p>Sufficient to confirm the PID was generated by the holder of this pubkey and nonce. Does not check the invariant fields.</p>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">verify-level1.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-javascript">// Level 1: PID math check (offline, no network)
+const PIP_CONSTANT = "3.14159265358979323846264338327950288";
+const BASE58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+
+async function derivePID(pubkeyHex, nonce) {
+  const payload  = PIP_CONSTANT + pubkeyHex + nonce;
+  const msgBytes = new TextEncoder().encode(payload);
+  const hashBuf  = await crypto.subtle.digest('SHA-256', msgBytes);
+  const bytes    = new Uint8Array(hashBuf);
+
+  // Base58 encode
+  let n = 0n;
+  for (const b of bytes) n = n * 256n + BigInt(b);
+  let r = '';
+  while (n > 0n) { r = BASE58[Number(n % 58n)] + r; n /= 58n; }
+  for (const b of bytes) { if (b !== 0) break; r = BASE58[0] + r; }
+
+  return r.slice(0, 16);
+}
+
+// Convert pubkey from base64url to hex
+function pubkeyToHex(b64u) {
+  b64u = b64u.replace('base64url:', '');
+  const pad = (4 - b64u.length % 4) % 4;
+  const bin = atob(b64u.replace(/-/g,'+').replace(/_/g,'/') + '='.repeat(pad));
+  return Array.from(bin).map(c => c.charCodeAt(0).toString(16).padStart(2,'0')).join('');
+}
+
+// ── Usage ────────────────────────────────────────────────────────
+async function verifyPIDLevel1(pid, pubkeyB64u, nonce) {
+  const pubkeyHex = pubkeyToHex(pubkeyB64u);
+  const computed  = await derivePID(pubkeyHex, nonce);
+  return {
+    valid:    computed === pid,
+    computed,
+    provided: pid
+  };
+}
+
+// Example
+const result = await verifyPIDLevel1(
+  '5xcJLpHK3zUgNkT6',
+  'O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik',
+  'product:001'
+);
+console.log(result);
+// { valid: true, computed: '5xcJLpHK3zUgNkT6', provided: '5xcJLpHK3zUgNkT6' }
+</code></pre>
+  </div>
+
+  <h3 id="verify-feed">Level 2 — Full feed verification (recommended)</h3>
+  <p>Fetches the manufacturer's <code>index.json</code>, verifies the Ed25519 signature on the specific product, checks the hash chain, and confirms the invariant fields match.</p>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">verify-level2.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-javascript">// Level 2: Full cryptographic verification
+// Requires tweetnacl (via CDN or npm)
+// &lt;script src="https://cdnjs.cloudflare.com/ajax/libs/tweetnacl/1.0.3/nacl.min.js"&gt;&lt;/script&gt;
+
+const PROTOCOL_ID  = "pip/1.0/db8dc559";
+const GENESIS_HASH = "sha256:" + "0".repeat(64);
+
+function canonicalJSON(obj) {
+  if (obj === null || typeof obj !== 'object') return JSON.stringify(obj);
+  if (Array.isArray(obj)) return '[' + obj.map(canonicalJSON).join(',') + ']';
+  return '{' + Object.keys(obj).sort()
+    .map(k => JSON.stringify(k) + ':' + canonicalJSON(obj[k])).join(',') + '}';
+}
+
+function b64uToBytes(s) {
+  s = s.replace('base64url:', '').replace(/-/g,'+').replace(/_/g,'/');
+  return Uint8Array.from(atob(s + '='.repeat((4-s.length%4)%4)), c=>c.charCodeAt(0));
+}
+
+async function sha256hex(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+/**
+ * Verify a single PID in a fetched feed.
+ * Returns { valid, errors, product, invariant }
+ */
+async function verifyPIDInFeed(feedUrl, targetPID) {
+  const errors   = [];
+  const warnings = [];
+
+  // 1. Fetch feed
+  let feed;
+  try {
+    const res = await fetch(feedUrl, { headers: { 'Accept': 'application/json' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    feed = await res.json();
+  } catch (e) {
+    return { valid: false, errors: [`Feed fetch failed: ${e.message}`] };
+  }
+
+  // 2. Check protocol_id
+  if (feed['pip:protocol_id'] !== PROTOCOL_ID)
+    errors.push(`Wrong protocol_id: "${feed['pip:protocol_id']}"`);
+
+  // 3. Find target product
+  const product = (feed['pip:feeds'] || feed.products || []).find(p => p['pip:pid'] === targetPID);
+  if (!product) return { valid: false, errors: [`PID "${targetPID}" not found in feed`] };
+
+  // 4. Check revocation
+  // §32.3: check for deprecated or archived (not 'revoked' — not in spec)
+  const inactiveStatus = product['pip:status'];
+  if (inactiveStatus === 'deprecated' || inactiveStatus === 'archived')
+    errors.push(`Product status is "${inactiveStatus}" (§32.3) — do not list`);
+
+  // 5. Reconstruct the signed payload: record MINUS the unsigned set (§23.3).
+  // Identical rule to the signer & reference — keeps invariant, localized, commerce,
+  // sku_variants automatically; drops only transport/presentation keys.
+  const SIGNING_EXCLUDED = new Set(["pip:signature","pip:signed_at","pip:feed_hash","pip:feed_url","pip:transfer_from","pip:roles","offers"]);
+  const sp = {};
+  for (const k of Object.keys(product)) if (!SIGNING_EXCLUDED.has(k)) sp[k] = product[k];
+
+  // 6. Verify Ed25519 signature
+  try {
+    const canonical = canonicalJSON(sp);
+    const msg = new TextEncoder().encode(canonical);
+    const pub = b64uToBytes(product['pip:pubkey']);
+    const sig = b64uToBytes(product['pip:signature']);
+    const valid = nacl.sign.detached.verify(msg, sig, pub);
+    if (!valid) errors.push('Ed25519 signature INVALID');
+  } catch (e) {
+    errors.push(`Signature check error: ${e.message}`);
+  }
+
+  // 7. Verify PID math
+  const pubBytes  = b64uToBytes(product['pip:pubkey']);
+  const pubHex    = Array.from(pubBytes).map(b=>b.toString(16).padStart(2,'0')).join('');
+  const computedPID = await derivePID(pubHex, product['pip:product_nonce']);
+  if (computedPID !== targetPID)
+    errors.push(`PID mismatch: computed ${computedPID}`);
+
+  // 8. Compute verification hash (for your dealer catalog)
+  const canonical     = canonicalJSON(sp);
+  const verifyHash    = 'sha256:' + await sha256hex(canonical);
+
+  return {
+    valid:            errors.length === 0,
+    errors,
+    warnings,
+    product,
+    invariant:        product.invariant || {},
+    localized:        product.localized || {},
+    suggestedPrice:   (product.commerce || {}).suggested_price ?? null,  // manufacturer MSRP baseline, SIGNED in commerce (§6.4)
+    priceCurrency:    (product.commerce || {}).price_currency ?? null,
+    verificationHash: verifyHash,   // store this in your dealer catalog
+    verifiedAt:       new Date().toISOString()
+  };
+}
+
+// ── Usage ────────────────────────────────────────────────────────
+const result = await verifyPIDInFeed(
+  'https://floksi.ua/.well-known/pip/index.json',
+  '5xcJLpHK3zUgNkT6'
+);
+if (result.valid) {
+  console.log('✓ Verified:', result.invariant);
+  console.log('  Use verificationHash for your catalog:', result.verificationHash);
+} else {
+  console.error('✗ Verification failed:', result.errors);
+}
+</code></pre>
+  </div>
+
+  <h3 id="verify-errors">Verification errors and what to do</h3>
+  <div class="ver-result">
+    <div class="ver-row err"><span class="ver-icon">✗</span><div><strong>PID mismatch</strong> — computed PID ≠ provided PID. The nonce or pubkey is wrong, or the PID was tampered. <em>Do not list this product.</em></div></div>
+    <div class="ver-row err"><span class="ver-icon">✗</span><div><strong>Ed25519 signature INVALID</strong> — the invariant fields were altered after signing. The product data is compromised. <em>Refuse the shipment.</em></div></div>
+    <div class="ver-row err"><span class="ver-icon">✗</span><div><strong>pip:status = "deprecated" / "archived"</strong> — product retired per §32.3 lifecycle. <em>Remove from your active catalog.</em></div></div>
+    <div class="ver-row warn"><span class="ver-icon">⚠</span><div><strong>Feed fetch failed (CORS / 404)</strong> — manufacturer hasn't published a feed yet, or the URL moved. <em>Ask supplier for correct feed URL. Use Level 1 check only.</em></div></div>
+    <div class="ver-row warn"><span class="ver-icon">⚠</span><div><strong>Wrong protocol_id</strong> — feed uses a non-standard protocol. <em>Validate manually; treat with caution.</em></div></div>
+    <div class="ver-row ok"><span class="ver-icon">✓</span><div><strong>All checks passed</strong> — safe to list. Store <code>verificationHash</code> in your catalog to prove you verified this specific version of the product record.</div></div>
+  </div>
+</section>
+
+<!-- ───────── DISCOVERY ───────── -->
+<section class="section" id="discover">
+  <h2>Feed Discovery</h2>
+  <p>Three ways to find a manufacturer's PIP feed, in order of reliability:</p>
+
+  <h3>1. Standard .well-known path</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">javascript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-javascript">// Try the standard well-known path first
+async function discoverFeed(domain) {
+  const urls = [
+    `https://${domain}/.well-known/pip/index.json`,
+    `https://${domain}/pip/index.json`,
+    `https://${domain}/pip-feed.json`
+  ];
+  for (const url of urls) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        const json = await res.json();
+        if (json['pip:protocol_id'] === 'pip/1.0/db8dc559')
+          return { url, feed: json };
+      }
+    } catch (_) {}
+  }
+  return null;
+}
+</code></pre>
+  </div>
+
+  <h3>2. DNS TXT record lookup</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-bash"># Look up manufacturer's DNS TXT record
+dig TXT _pip.floksi.ua +short
+# "pip1 pid=5xcJLpHK3zUgNkT6 pubkey=O2onvM62... nonce=product:001"
+
+# Also check the domain-level pip TXT record for the feed URL
+dig TXT pip.floksi.ua +short
+# "v=pip1 feed=https://floksi.ua/.well-known/pip/index.json"
+</code></pre>
+  </div>
+
+  <h3>3. Supplier documentation / QR code</h3>
+  <p>Ask your supplier to provide a document or QR code containing: <code>PID</code>, <code>pip:pubkey</code>, <code>pip:product_nonce</code>, and <code>pip:feed_url</code>. Scan with any QR reader and run Level 1 verification offline.</p>
+
+  <div class="callout ok">
+    <span class="callout-icon">🧪</span>
+    <span><strong>Test vectors (Appendix D.2):</strong> the verification algorithm can be self-checked with these canonical values:<br>
+    pubkey hex: <code>3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29</code><br>
+    pubkey b64u: <code>O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik</code><br>
+    nonce <code>product:001</code> → PID <code>5xcJLpHK3zUgNkT6</code> &nbsp;·&nbsp;
+    nonce <code>handmade-zucchini-red-2026</code> → PID <code>2QMbLiwWmfnoLDHB</code><br>
+    Run these in <a href="./pip-studio.html">PIP Studio → Block 1 → Self-test vectors</a>.</span>
+  </div>
+  <div class="callout info">
+    <span class="callout-icon">ℹ</span>
+    <span>If a supplier cannot provide a PID + pubkey + nonce triplet, their products are <strong>not PIP-signed</strong>. You may still list them, but cannot display the PIP Verified badge.</span>
+  </div>
+</section>
+
+<!-- ───────── DEALER CATALOG ───────── -->
+<section class="section" id="catalog">
+  <h2>Dealer Catalog Format</h2>
+  <p>A dealer catalog is your own signed JSON that references manufacturer PIDs. It proves you verified each product, and records your pricing at the time of signing.</p>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">json</span><span class="code-file">dealer-catalog.json — complete example</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-json">{
+  "pip:feed_version":  "2.2",
+  "pip:owner_pubkey":  "base64url:&lt;YOUR_DEALER_PUBKEY&gt;",
+  "pip:protocol_id":   "pip/1.0/db8dc559",
+  "pip:roles":         ["dealer"],
+  "pip:anchor_domain": "myshop.ua",
+  "pip:generated_at":  "2026-06-14T10:00:00.000Z",
+
+  "listings": [
+    {
+      // ── §10 DealerListing type ────────────────────────────────────
+      "@type":          "pip:DealerListing",
+
+      // ── What we reference (§10: pip:linked_pid) ───────────────────
+      "pip:linked_pid":        "5xcJLpHK3zUgNkT6",
+      "pip:dealer_key":        "base64url:&lt;YOUR_DEALER_PUBKEY&gt;",
+      "pip:ref_feed_url":      "https://floksi.ua/.well-known/pip/index.json",
+      "pip:verification_hash": "sha256:&lt;canonicalJSON(signedPayload) hash we verified&gt;",
+      "pip:linked_at":         "2026-06-14T09:55:00.000Z",
+
+      // ── §10 local_overrides: dealer's own data ────────────────────
+      "local_overrides": {
+        "dealer:sku":          "MYSHOP-FLK-001",
+        "dealer:url":          "https://myshop.ua/products/cat-hoodie-xs",
+        "dealer:image_url":    "https://myshop.ua/img/cat-hoodie-xs.jpg"
+      },
+
+      // ── §10 offers block — YOUR actual price & availability (dealer-set, §6.3) ──
+      "offers": {
+        "dealer:price":        450,
+        "dealer:currency":     "UAH",
+        "dealer:availability": "InStock",
+        "offers.itemCondition":"new"
+      },
+
+      // ── §10 pip:invariant_copy (display-only, not re-signed) ──────
+      "pip:invariant_copy": {
+        "brand":  "Floksi",
+        "color":  "BLACK"
+      },
+
+      // ── §10 dealer signature ──────────────────────────────────────
+      "pip:listing_sig": "base64url:&lt;Ed25519 of canonicalJSON(dealer signedPayload)&gt;",
+      "pip:signed_at":   "2026-06-14T10:00:00.000Z"
+    }
+  ]
+}
+</code></pre>
+  </div>
+
+  <h3 id="catalog-sign">What the dealer signs (canonicalized payload)</h3>
+  <p>If you choose to sign your catalog entry, these are the fields that enter the canonical hash. Note: dealer fields use the <code>dealer:</code> namespace to avoid conflicts.</p>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">dealer-signed-payload.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-javascript">// Dealer signed payload — §10 field names, sorted by canonicalJSON
+const dealerSignedPayload = {
+  "dealer:availability":   "InStock",
+  "dealer:currency":       "UAH",
+  "dealer:image_url":      "https://myshop.ua/img/cat-hoodie-xs.jpg",
+  "dealer:price":          450,
+  "dealer:sku":            "MYSHOP-FLK-001",
+  "dealer:url":            "https://myshop.ua/products/cat-hoodie-xs",
+  "pip:dealer_key":        "base64url:&lt;YOUR_PUBKEY&gt;",  // §10: pip:dealer_key
+  "pip:linked_pid":        "5xcJLpHK3zUgNkT6",               // §10: pip:linked_pid
+  "pip:protocol_id":       "pip/1.0/db8dc559",
+  "pip:ref_feed_url":      "https://floksi.ua/.well-known/pip/index.json",
+  "pip:verification_hash": "sha256:&lt;hash computed during verification&gt;"
+};
+
+// Sign → pip:listing_sig (§10: pip:listing_sig, not pip:signature)
+const canonical = canonicalJSON(dealerSignedPayload);
+const msgBytes  = new TextEncoder().encode(canonical);
+const sigBytes  = nacl.sign.detached(msgBytes, yourDealerSecretKey);
+const listingSig = "base64url:" + bytesToBase64url(sigBytes);
+</code></pre>
+  </div>
+
+  <div class="callout ok">
+    <span class="callout-icon">💡</span>
+    <span><strong>Why sign your catalog?</strong> A signed dealer listing proves to customers and auditors that <em>your shop specifically</em> vouched for this product at this price on this date. Unsigned catalogs are also valid — signing is optional but recommended for authorized dealerships.</span>
+  </div>
+</section>
+
+<!-- ───────── BATCH IMPORT ───────── -->
+<section class="section" id="import">
+  <h2>Batch Import from Manufacturer Feed</h2>
+  <p>If a supplier has published a full <code>index.json</code> feed, you can import their entire catalog in one operation — verify all signatures, extract invariants, and populate your dealer catalog automatically.</p>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">python</span><span class="code-file">batch_import.py</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-python"># PIP v2.2 — Batch import manufacturer feed into dealer catalog
+# pip install requests cryptography
+import hashlib, json, requests
+from datetime import datetime, timezone
+from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+    Ed25519PrivateKey, Ed25519PublicKey
+)
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+from cryptography.exceptions import InvalidSignature
+
+PROTOCOL_ID  = "pip/1.0/db8dc559"
+GENESIS_HASH = "sha256:" + "0" * 64
+
+def b64u_decode(s: str) -> bytes:
+    import base64
+    s = s.removeprefix('base64url:')
+    return base64.urlsafe_b64decode(s + '=' * ((-len(s)) % 4))
+
+def canonical_json(obj) -> str:
+    if isinstance(obj, dict):
+        return '{' + ','.join(
+            json.dumps(k) + ':' + canonical_json(v)
+            for k, v in sorted(obj.items())
+        ) + '}'
+    if isinstance(obj, list):
+        return '[' + ','.join(canonical_json(v) for v in obj) + ']'
+    return json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
+
+
+def import_manufacturer_feed(feed_url: str, dealer_config: dict) -> dict:
+    """
+    Fetch, verify, and convert a manufacturer PIP feed
+    into a dealer catalog ready for your shop.
+    
+    dealer_config = {
+      'dealer_url_prefix': 'https://myshop.ua/products/',
+      'markup_percent': 20,          # price markup
+      'currency': 'UAH',
+      'availability_default': 'InStock'
+    }
+    """
+    # 1. Fetch feed
+    resp = requests.get(feed_url, timeout=10,
+                        headers={'Accept': 'application/json'})
+    resp.raise_for_status()
+    feed = resp.json()
+
+    if feed.get('pip:protocol_id') != PROTOCOL_ID:
+        raise ValueError(f"Unknown protocol_id: {feed.get('pip:protocol_id')}")
+
+    results = {
+        'feed_url':   feed_url,
+        'imported':   0,
+        'failed':     0,
+        'retired':    0,   # deprecated or archived per §32.3
+        'listings':   [],
+        'errors':     []
+    }
+
+    prev_hash = GENESIS_HASH
+
+    for i, product in enumerate(feed.get('products', [])):
+        pid = product.get('pip:pid', '?')
+
+        # Check revocation first
+        status = product.get('pip:status', 'active')
+        if status in ('deprecated', 'archived'):  # §32.3 lifecycle
+            results['retired'] += 1
+            results['errors'].append(f'{pid}: {status.upper()} (§32.3) — skipped')
+            continue
+
+        # Reconstruct the signed payload: record MINUS the unsigned set (§23.3).
+        # Same rule as signer & reference — keeps invariant, localized, commerce, sku_variants;
+        # drops only transport/presentation keys, reproducing the signed bytes exactly.
+        SIGNING_EXCLUDED = {"pip:signature", "pip:signed_at", "pip:feed_hash", "pip:feed_url",
+                            "pip:transfer_from", "pip:roles", "offers"}
+        sp = {k: v for k, v in product.items() if k not in SIGNING_EXCLUDED}
+
+        # Verify Ed25519 signature
+        canonical = canonical_json(sp)
+        try:
+            pub_bytes = b64u_decode(product['pip:pubkey'])
+            sig_bytes = b64u_decode(product['pip:signature'])
+            Ed25519PublicKey.from_public_bytes(pub_bytes).verify(
+                sig_bytes, canonical.encode('utf-8')
+            )
+        except (InvalidSignature, Exception) as e:
+            results['failed'] += 1
+            results['errors'].append(f'{pid}: signature invalid — {e}')
+            continue
+
+        # Compute verification hash
+        verify_hash = 'sha256:' + hashlib.sha256(canonical.encode()).hexdigest()
+
+        # Extract data for dealer catalog
+        inv      = product.get('invariant', {})
+        commerce = product.get('commerce', {})
+        # Baseline price = manufacturer MSRP (suggested_price), SIGNED in the commerce object (§6.4)
+        source_price = commerce.get('suggested_price', 0)
+        markup  = dealer_config.get('markup_percent', 0)
+        price   = round(source_price * (1 + markup / 100), 2) if source_price else None
+        lang    = dealer_config.get('lang', 'uk')
+        name    = product.get('localized', {}).get(lang, {}).get('name', pid)
+
+        listing = {
+            # §10 DealerListing required fields
+            "@type":              "pip:DealerListing",
+            "pip:linked_pid":     pid,
+            "pip:dealer_key":     "base64url:DEALER_PUBKEY_HERE",  # set from your keypair
+            "pip:ref_feed_url":   feed_url,        # extension — not in §10, but useful
+            "pip:verification_hash": verify_hash,  # extension — cryptographic receipt
+            "pip:linked_at":      datetime.now(timezone.utc).isoformat(),
+            # §10 local_overrides block
+            "local_overrides": {
+                "dealer:sku":  f"IMP-{pid}",
+                "dealer:url":  dealer_config['dealer_url_prefix'] + pid.lower(),
+            },
+            # §10 offers block — dealer's own actual price & availability (§6.3)
+            "offers": {
+                "dealer:availability": dealer_config.get('availability_default', 'InStock'),
+            },
+            # §10 invariant_copy for display/offline
+            "pip:invariant_copy": inv,
+            "_name":              name,   # helper for your CMS, strip before publishing
+        }
+        if price:
+            listing["offers"]["dealer:price"]    = price
+            listing["offers"]["dealer:currency"] = dealer_config.get('currency', 'UAH')
+
+        results['listings'].append(listing)
+        results['imported'] += 1
+
+        prev_hash = verify_hash
+
+    print(f"Import complete: {results['imported']} imported, "
+          f"{results.get('retired',0)} retired (deprecated/archived §32.3), {results['failed']} failed")
+    return results
+
+
+# ── Usage ──────────────────────────────────────────────────────────
+if __name__ == '__main__':
+    catalog = import_manufacturer_feed(
+        feed_url = 'https://floksi.ua/.well-known/pip/index.json',
+        dealer_config = {
+            'dealer_url_prefix': 'https://myshop.ua/p/',
+            'markup_percent':    20,
+            'currency':          'UAH',
+            'lang':              'uk',
+            'availability_default': 'InStock'
+        }
+    )
+    print(json.dumps(catalog['listings'], ensure_ascii=False, indent=2))
+</code></pre>
+  </div>
+</section>
+
+<!-- ───────── E-COMMERCE ───────── -->
+<section class="section" id="ecommerce">
+  <h2>E-commerce Integration</h2>
+
+  <div class="ecom-grid">
+    <div class="ecom-card">
+      <div class="icon">🛍</div>
+      <h4>Shopify</h4>
+      <p>Product Metafields + Liquid snippet</p>
+      <div class="status ok">✓ Documented below</div>
+    </div>
+    <div class="ecom-card">
+      <div class="icon">🌐</div>
+      <h4>WooCommerce</h4>
+      <p>Custom post meta + PHP hook</p>
+      <div class="status ok">✓ Documented below</div>
+    </div>
+    <div class="ecom-card">
+      <div class="icon">🔧</div>
+      <h4>OpenCart</h4>
+      <p>Product custom fields</p>
+      <div class="status soon">⚡ Example below</div>
+    </div>
+    <div class="ecom-card">
+      <div class="icon">🚀</div>
+      <h4>Any REST API</h4>
+      <p>POST your listing JSON</p>
+      <div class="status ok">✓ Universal pattern</div>
+    </div>
+  </div>
+
+  <h3 id="code-shopify">Shopify — Product Metafields</h3>
+
+  <div class="tabbed">
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab(this,'shop-admin')">Admin API</button>
+      <button class="tab-btn" onclick="switchTab(this,'shop-liquid')">Liquid Badge</button>
+    </div>
+    <div class="tab-pane active" id="shop-admin">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">shopify-pip.mjs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-javascript">// Add PIP data to Shopify product via Admin API
+const SHOP   = 'your-shop.myshopify.com';
+const TOKEN  = 'shpat_XXXXXXXXXXXX';
+const PRODUCT_ID = '123456789';
+
+async function addPIPMetafields(productId, pipData) {
+  const metafields = [
+    { namespace:'pip', key:'ref_pid',
+      value: pipData.pid,            type:'single_line_text_field' },
+    { namespace:'pip', key:'ref_pubkey',
+      value: pipData.pubkey,         type:'single_line_text_field' },
+    { namespace:'pip', key:'ref_feed_url',
+      value: pipData.feedUrl,        type:'url' },
+    { namespace:'pip', key:'verification_hash',
+      value: pipData.verificationHash, type:'single_line_text_field' },
+    { namespace:'pip', key:'verified_at',
+      value: pipData.verifiedAt,     type:'date_time' },
+    { namespace:'pip', key:'brand',
+      value: pipData.invariant.brand || '', type:'single_line_text_field' },
+  ];
+
+  const res = await fetch(
+    `https://${SHOP}/admin/api/2024-01/products/${productId}/metafields.json`,
+    {
+      method: 'POST',
+      headers: {
+        'X-Shopify-Access-Token': TOKEN,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ metafield: metafields[0] }) // POST one at a time
+    }
+  );
+  return res.json();
+}
+
+// After verifying a product:
+const verification = await verifyPIDInFeed(
+  'https://floksi.ua/.well-known/pip/index.json', '5xcJLpHK3zUgNkT6'
+);
+if (verification.valid) {
+  await addPIPMetafields(PRODUCT_ID, {
+    pid:              '5xcJLpHK3zUgNkT6',
+    pubkey:           'O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik',
+    feedUrl:          'https://floksi.ua/.well-known/pip/index.json',
+    verificationHash: verification.verificationHash,
+    verifiedAt:       verification.verifiedAt,
+    invariant:        verification.invariant
+  });
+}
+</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" id="shop-liquid">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">liquid</span><span class="code-file">sections/product.liquid (snippet)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-markup">{% assign pip_pid     = product.metafields.pip.ref_pid %}
+{% assign pip_pubkey  = product.metafields.pip.ref_pubkey %}
+{% assign pip_feed    = product.metafields.pip.ref_feed_url %}
+{% assign pip_brand   = product.metafields.pip.brand %}
+
+{% if pip_pid != blank %}
+&lt;div class="pip-badge" data-pid="{{ pip_pid }}"&gt;
+  &lt;span class="pip-pi"&gt;π&lt;/span&gt;
+  &lt;div class="pip-badge-text"&gt;
+    &lt;strong&gt;PIP Verified&lt;/strong&gt;
+    &lt;span&gt;{{ pip_brand }} · {{ pip_pid }}&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;a href="https://openpip.org/verify/{{ pip_pid }}?pubkey={{ pip_pubkey | url_encode }}"
+     target="_blank" rel="noopener" class="pip-verify-link"&gt;
+     Verify ↗
+  &lt;/a&gt;
+&lt;/div&gt;
+{% endif %}
+
+&lt;style&gt;
+.pip-badge{display:flex;align-items:center;gap:10px;
+  padding:10px 16px;background:#f0fdf4;border:1px solid #bbf7d0;
+  border-radius:10px;font-family:system-ui,sans-serif;font-size:13px;
+  margin:16px 0;color:#1a2033}
+.pip-pi{font-size:20px;font-weight:700;color:#7c3aed;
+  font-family:monospace;background:#f5f3ff;padding:2px 7px;border-radius:4px}
+.pip-badge-text{flex:1;line-height:1.4}
+.pip-badge-text strong{display:block;font-size:13px;color:#16a34a}
+.pip-badge-text span{font-size:11px;color:#6b7280;font-family:monospace}
+.pip-verify-link{font-size:12px;color:#2563eb;white-space:nowrap}
+&lt;/style&gt;
+</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <h3>WooCommerce — PHP Hook + Meta</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">php</span><span class="code-file">pip-woocommerce.php</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-php">&lt;?php
+// functions.php — PIP integration for WooCommerce
+
+// 1. Save PIP data to product meta (after verification)
+function pip_save_product_meta(int $product_id, array $pip_data): void {
+    update_post_meta($product_id, '_pip_ref_pid',           $pip_data['pid']);
+    update_post_meta($product_id, '_pip_ref_pubkey',        $pip_data['pubkey']);
+    update_post_meta($product_id, '_pip_ref_feed_url',      $pip_data['feed_url']);
+    update_post_meta($product_id, '_pip_verification_hash', $pip_data['verification_hash']);
+    update_post_meta($product_id, '_pip_verified_at',       $pip_data['verified_at']);
+    update_post_meta($product_id, '_pip_brand',             $pip_data['invariant']['brand'] ?? '');
+}
+
+// 2. Display PIP badge on product page
+add_action('woocommerce_single_product_summary', 'pip_display_badge', 25);
+function pip_display_badge(): void {
+    global $product;
+    $pid    = get_post_meta($product->get_id(), '_pip_ref_pid',    true);
+    $pubkey = get_post_meta($product->get_id(), '_pip_ref_pubkey', true);
+    $brand  = get_post_meta($product->get_id(), '_pip_brand',      true);
+    if (!$pid) return;
+
+    $verify_url = 'https://openpip.org/verify/' . esc_attr($pid)
+                . '?pubkey=' . urlencode($pubkey);
+    ?>
+    &lt;div class="pip-badge"&gt;
+      &lt;span class="pip-pi"&gt;π&lt;/span&gt;
+      &lt;div&gt;
+        &lt;strong&gt;PIP Verified&lt;/strong&gt;
+        &lt;span class="pip-pid"&gt;&lt;?= esc_html($brand) ?&gt; · &lt;?= esc_html($pid) ?&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;a href="&lt;?= esc_url($verify_url) ?&gt;" target="_blank"&gt;Verify ↗&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;?php
+}
+
+// 3. Admin: show PIP tab in product settings
+add_filter('woocommerce_product_data_tabs', function($tabs) {
+    $tabs['pip'] = ['label' => '🔐 PIP Identity', 'target' => 'pip_product_data'];
+    return $tabs;
+});
+
+add_action('woocommerce_product_data_panels', function() {
+    global $post;
+    echo '&lt;div id="pip_product_data" class="panel woocommerce_options_panel"&gt;';
+    woocommerce_wp_text_input(['id'=>'_pip_ref_pid',    'label'=>'PID (16 chars)',  'desc_tip'=>true]);
+    woocommerce_wp_text_input(['id'=>'_pip_ref_pubkey', 'label'=>'Pubkey (base64url)']);
+    woocommerce_wp_text_input(['id'=>'_pip_ref_feed_url','label'=>'Feed URL']);
+    echo '&lt;/div&gt;';
+});
+
+add_action('woocommerce_process_product_meta', function($id) {
+    foreach (['_pip_ref_pid','_pip_ref_pubkey','_pip_ref_feed_url'] as $key)
+        if (isset($_POST[$key]))
+            update_post_meta($id, $key, sanitize_text_field($_POST[$key]));
+});
+</code></pre>
+  </div>
+</section>
+
+<!-- ───────── BADGE ───────── -->
+<section class="section" id="badge">
+  <h2>Verification Badge Widget</h2>
+  <p>A zero-dependency, inline HTML snippet. Drop it anywhere on your product page.</p>
+
+  <h3>Live previews</h3>
+  <div class="badge-demo">
+    <div>
+      <div class="pip-badge-light">
+        <span class="pi">π</span>
+        <div>
+          <strong style="display:block;font-size:13px;color:#16a34a">PIP Verified</strong>
+          <span style="font-size:11px;color:#6b7280">Floksi · <span class="badge-pid">5xcJLpHK3zUgNkT6</span></span>
+        </div>
+        <span class="check">✓</span>
+      </div>
+    </div>
+    <div>
+      <div class="pip-badge-dark">
+        <span class="pi">π</span>
+        <div>
+          <strong style="display:block;font-size:13px;color:#3fb950">PIP Verified</strong>
+          <span style="font-size:11px;color:#6e7681">Floksi · <span class="badge-pid">5xcJLpHK3zUgNkT6</span></span>
+        </div>
+        <span class="check">✓</span>
+      </div>
+    </div>
+    <div><span class="pip-badge-mini"><span class="pi">π</span> PIP Verified · <span class="badge-pid">5xcJLpHK3zUgNkT6</span></span></div>
+  </div>
+
+  <h3 id="code-widget">Badge — copy-paste HTML</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">html</span><span class="code-file">pip-badge.html</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-markup">&lt;!-- PIP Verification Badge — paste into any product page --&gt;
+&lt;div id="pip-badge"
+  data-pid="5xcJLpHK3zUgNkT6"
+  data-pubkey="O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"
+  data-nonce="product:001"
+  data-feed="https://floksi.ua/.well-known/pip/index.json"
+  data-brand="Floksi"&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(async () => {
+  const el     = document.getElementById('pip-badge');
+  const pid    = el.dataset.pid;
+  const pubkey = el.dataset.pubkey;
+  const nonce  = el.dataset.nonce;
+  const brand  = el.dataset.brand || '';
+
+  // Render placeholder immediately
+  el.innerHTML = `&lt;div style="display:inline-flex;align-items:center;gap:8px;
+    padding:8px 14px;background:#f3f5f9;border:1px solid #e2e7ef;
+    border-radius:8px;font-family:system-ui,sans-serif;font-size:13px"&gt;
+    &lt;span style="color:#7c3aed;font-family:monospace;font-weight:700;font-size:15px"&gt;π&lt;/span&gt;
+    &lt;span style="color:#8a94a6"&gt;Verifying...&lt;/span&gt;
+  &lt;/div&gt;`;
+
+  // Verify PID (Level 1 — offline, instant)
+  const PIP_CONSTANT = "3.14159265358979323846264338327950288";
+  const BASE58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+
+  async function derivePID(hexPub, nonce) {
+    const msg   = new TextEncoder().encode(PIP_CONSTANT + hexPub + nonce);
+    const hash  = new Uint8Array(await crypto.subtle.digest('SHA-256', msg));
+    let n = 0n;
+    for (const b of hash) n = n * 256n + BigInt(b);
+    let r = '';
+    while (n > 0n) { r = BASE58[Number(n % 58n)] + r; n /= 58n; }
+    return r.slice(0, 16);
+  }
+
+  const b64u = pubkey.replace(/-/g,'+').replace(/_/g,'/');
+  const raw  = Uint8Array.from(atob(b64u+'=='), c => c.charCodeAt(0));
+  const hex  = Array.from(raw).map(b => b.toString(16).padStart(2,'0')).join('');
+  const computed = await derivePID(hex, nonce);
+  const verifyUrl = `https://openpip.org/verify/${pid}?pubkey=${encodeURIComponent(pubkey)}&nonce=${encodeURIComponent(nonce)}`;
+
+  if (computed === pid) {
+    el.innerHTML = `
+      &lt;a href="${verifyUrl}" target="_blank" rel="noopener"
+        style="display:inline-flex;align-items:center;gap:9px;
+          padding:9px 16px;background:#f0fdf4;border:1px solid #bbf7d0;
+          border-radius:8px;font-family:system-ui,sans-serif;font-size:13px;
+          text-decoration:none;color:#1a2033"&gt;
+        &lt;span style="color:#7c3aed;font-family:monospace;font-weight:700;font-size:16px"&gt;π&lt;/span&gt;
+        &lt;div style="line-height:1.4"&gt;
+          &lt;strong style="display:block;font-size:13px;color:#16a34a"&gt;✓ PIP Verified&lt;/strong&gt;
+          &lt;span style="font-size:11px;color:#6b7280;font-family:monospace"&gt;${brand} · ${pid}&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;span style="font-size:11px;color:#2563eb;margin-left:4px"&gt;↗&lt;/span&gt;
+      &lt;/a&gt;`;
+  } else {
+    el.innerHTML = `&lt;div style="padding:8px 14px;background:#fef2f2;border:1px solid #fca5a5;
+      border-radius:8px;font-size:13px;color:#dc2626"&gt;
+      ✗ PIP verification failed — PID mismatch
+    &lt;/div&gt;`;
+  }
+})();
+&lt;/script&gt;
+</code></pre>
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ</span>
+    <span>The badge runs Level 1 verification (math only) — instant, no network. The <strong>Verify ↗</strong> link opens <code>openpip.org/verify/&lt;PID&gt;</code> for full Level 2 verification with Ed25519 signature check.</span>
+  </div>
+</section>
+
+<!-- ───────── QR ───────── -->
+<section class="section" id="qr">
+  <h2>QR Code Verification</h2>
+  <p>For in-store or on-box verification, manufacturers embed a QR code that encodes the PID verification URL. As a dealer you can print this or redirect customers to it.</p>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">qr-url-format.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-javascript">// Standard PIP QR payload format
+const qrPayload = `https://openpip.org/verify/${pid}`
+  + `?pubkey=${encodeURIComponent(pubkeyB64u)}`
+  + `&nonce=${encodeURIComponent(nonce)}`;
+
+// When customer scans:
+// https://openpip.org/verify/5xcJLpHK3zUgNkT6
+//   ?pubkey=O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik
+//   &nonce=product%3A001
+
+// Or compact format for limited QR capacity:
+const qrCompact = `pip:${pid}:${pubkeyB64u.slice(0,8)}...`;
+
+// Generate QR with qrcode.js (cdn)
+// &lt;script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"&gt;
+new QRCode(document.getElementById('qr-div'), {
+  text:         qrPayload,
+  width:        200, height: 200,
+  colorDark:    '#1a2033',
+  colorLight:   '#ffffff',
+  correctLevel: QRCode.CorrectLevel.M
+});
+</code></pre>
+  </div>
+</section>
+
+<!-- ───────── CODE — CATALOG BUILDER ───────── -->
+<section class="section" id="code">
+  <h2>Code Examples</h2>
+
+  <h3 id="code-catalog-js">JavaScript — Full Dealer Catalog Builder</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">dealer-catalog-builder.mjs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-javascript">/**
+ * PIP v2.2 — Dealer Catalog Builder
+ * Fetches, verifies, and signs a dealer catalog entry.
+ * npm install tweetnacl tweetnacl-util
+ */
+import nacl     from 'tweetnacl';
+import naclUtil from 'tweetnacl-util';
+import { createHash } from 'node:crypto';
+
+const PIP_CONSTANT = "3.14159265358979323846264338327950288";
+const PROTOCOL_ID  = "pip/1.0/db8dc559";
+const BASE58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+
+// ── Utils ─────────────────────────────────────────────────────────
+const bytesToHex  = b => Buffer.from(b).toString('hex');
+const bytesToB64u = b => Buffer.from(b).toString('base64url');
+const b64uToBytes = s => Buffer.from(
+  s.replace('base64url:','').replace(/-/g,'+').replace(/_/g,'/'), 'base64'
+);
+
+function canonicalJSON(obj) {
+  if (obj === null || typeof obj !== 'object') return JSON.stringify(obj);
+  if (Array.isArray(obj)) return '[' + obj.map(canonicalJSON).join(',') + ']';
+  return '{' + Object.keys(obj).sort()
+    .map(k => JSON.stringify(k) + ':' + canonicalJSON(obj[k])).join(',') + '}';
+}
+function sha256hex(s) { return createHash('sha256').update(s,'utf8').digest('hex'); }
+
+async function derivePID(pubkeyHex, nonce) {
+  const payload = PIP_CONSTANT + pubkeyHex + nonce;
+  const hash    = createHash('sha256').update(payload,'utf8').digest();
+  let n = BigInt('0x' + hash.toString('hex'));
+  let r = '';
+  while (n > 0n) { r = BASE58[Number(n % 58n)] + r; n /= 58n; }
+  return r.slice(0, 16);
+}
+
+// ── Verify a single product in a feed ─────────────────────────────
+async function verifyAndExtract(feedUrl, targetPID) {
+  const res = await fetch(feedUrl);
+  if (!res.ok) throw new Error(`Feed ${feedUrl}: HTTP ${res.status}`);
+  const feed = await res.json();
+
+  const p = (feed['pip:feeds'] || feed.products || []).find(x => x['pip:pid'] === targetPID);
+  if (!p) throw new Error(`PID ${targetPID} not found in feed`);
+  // §32.3: deprecated and archived are valid retired states
+  if (p['pip:status'] === 'deprecated' || p['pip:status'] === 'archived')
+    throw new Error(`PID ${targetPID} is ${p['pip:status']} (§32.3 lifecycle)`);
+
+  // Reconstruct the signed payload: record MINUS the unsigned set (§23.3) — same rule as
+  // signer & reference. Keeps invariant, localized, commerce, sku_variants; drops transport.
+  const SIGNING_EXCLUDED = new Set(["pip:signature","pip:signed_at","pip:feed_hash","pip:feed_url","pip:transfer_from","pip:roles","offers"]);
+  const sp = {};
+  for (const k of Object.keys(p)) if (!SIGNING_EXCLUDED.has(k)) sp[k] = p[k];
+
+  const canonical = canonicalJSON(sp);
+  const pub = b64uToBytes(p['pip:pubkey']);
+  const sig = b64uToBytes(p['pip:signature']);
+  const ok  = nacl.sign.detached.verify(
+    naclUtil.decodeUTF8(canonical), sig, pub
+  );
+  if (!ok) throw new Error(`Ed25519 signature invalid for PID ${targetPID}`);
+
+  const pid = await derivePID(bytesToHex(pub), p['pip:product_nonce']);
+  if (pid !== targetPID) throw new Error(`PID mismatch: computed ${pid}`);
+
+  return {
+    product:          p,
+    invariant:        p.invariant || {},
+    localized:        p.localized || {},
+    suggestedPrice:   (p.commerce || {}).suggested_price ?? null,  // manufacturer MSRP baseline, SIGNED in commerce (§6.4)
+    priceCurrency:    (p.commerce || {}).price_currency ?? null,
+    verificationHash: 'sha256:' + sha256hex(canonical),
+    verifiedAt:       new Date().toISOString()
+  };
+}
+
+// ── Build and sign a dealer listing ───────────────────────────────
+async function buildDealerListing({ verified, pid, feedUrl, dealerSeed, dealerData }) {
+  const kp       = nacl.sign.keyPair.fromSeed(b64uToBytes(dealerSeed));
+  const dealerPub = bytesToB64u(kp.publicKey);
+
+  // §10: Fields that enter the canonical signed payload
+  const dealerSignedPayload = {
+    "pip:dealer_key":        "base64url:" + dealerPub,  // §10
+    "pip:linked_pid":        pid,                        // §10
+    "pip:protocol_id":       PROTOCOL_ID,
+    "pip:ref_feed_url":      feedUrl,     // extension: source feed for traceability
+    "pip:verification_hash": verified.verificationHash,
+    // §10 local_overrides block (dealer identity data)
+    "local_overrides:dealer:sku":       dealerData.sku,
+    "local_overrides:dealer:url":       dealerData.url,
+    "local_overrides:dealer:image_url": dealerData.imageUrl || '',
+    // §10 offers block — dealer's own actual price & availability (§6.3)
+    "offers:dealer:availability":       dealerData.availability || 'InStock',
+    "offers:dealer:currency":           dealerData.currency,
+    "offers:dealer:price":              dealerData.price,
+  };
+
+  const canonical  = canonicalJSON(dealerSignedPayload);
+  const sigBytes   = nacl.sign.detached(naclUtil.decodeUTF8(canonical), kp.secretKey);
+
+  // §10: Full DealerListing record (signed payload + unsigned metadata)
+  return {
+    "@type":           "pip:DealerListing",  // §10
+    "pip:linked_pid":  pid,
+    "pip:dealer_key":  "base64url:" + dealerPub,
+    "pip:ref_feed_url": feedUrl,
+    "pip:verification_hash": verified.verificationHash,
+    "pip:linked_at":   new Date().toISOString(),
+    "local_overrides": {
+      "dealer:sku":       dealerData.sku,
+      "dealer:url":       dealerData.url,
+      "dealer:image_url": dealerData.imageUrl || ''
+    },
+    "offers": {
+      "dealer:availability": dealerData.availability || 'InStock',
+      "dealer:currency":     dealerData.currency,
+      "dealer:price":        dealerData.price,
+    },
+    "pip:invariant_copy": verified.invariant,   // display-only, not re-signed
+    "pip:listing_sig":    "base64url:" + bytesToB64u(sigBytes),  // §10
+    "pip:signed_at":      new Date().toISOString()
+  };
+}
+
+// ── Build full dealer catalog ──────────────────────────────────────
+async function buildDealerCatalog({ dealerSeed, dealerPubkey, dealerDomain, products }) {
+  const listings = [];
+  for (const item of products) {
+    try {
+      const verified = await verifyAndExtract(item.feedUrl, item.pid);
+      const listing  = await buildDealerListing({
+        verified,
+        pid:        item.pid,
+        feedUrl:    item.feedUrl,
+        dealerSeed,
+        dealerData: item.dealerData
+      });
+      listings.push(listing);
+      console.log(`✓ ${item.pid} — ${item.dealerData.sku}`);
+    } catch (e) {
+      console.error(`✗ ${item.pid}: ${e.message}`);
+    }
+  }
+  return {
+    "pip:feed_version":  "2.2",
+    "pip:owner_pubkey":  "base64url:" + dealerPubkey,
+    "pip:protocol_id":   PROTOCOL_ID,
+    "pip:roles":         ["dealer"],
+    "pip:anchor_domain": dealerDomain,
+    "pip:generated_at":  new Date().toISOString(),
+    "listings":          listings
+  };
+}
+
+// ── Example ───────────────────────────────────────────────────────
+import { writeFileSync } from 'node:fs';
+
+const catalog = await buildDealerCatalog({
+  dealerSeed:    'YOUR_DEALER_SEED_BASE64URL',
+  dealerPubkey:  'YOUR_DEALER_PUBKEY_BASE64URL',
+  dealerDomain:  'myshop.ua',
+  products: [
+    {
+      pid:     '5xcJLpHK3zUgNkT6',
+      feedUrl: 'https://floksi.ua/.well-known/pip/index.json',
+      dealerData: {
+        sku:          'MYSHOP-FLK-HOOD-XS',
+        price:        450,
+        currency:     'UAH',
+        availability: 'InStock',
+        url:          'https://myshop.ua/products/cat-hoodie-xs',
+        imageUrl:     'https://myshop.ua/img/cat-hoodie-xs.jpg'
+      }
+    }
+  ]
+});
+
+writeFileSync('dealer-catalog.json', JSON.stringify(catalog, null, 2));
+console.log(`Catalog: ${catalog.listings.length} listings`);
+</code></pre>
+  </div>
+
+  <!-- ─── MONITORING ─── -->
+  <h3 id="code-monitor">Node.js — Monitoring &amp; Revocation Watch</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">pip-monitor.mjs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code class="language-javascript">/**
+ * PIP Feed Monitor
+ * Polls manufacturer feeds for status changes.
+ * Run daily via cron: 0 6 * * * node pip-monitor.mjs
+ */
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+
+const FEEDS_TO_WATCH = [
+  { url: 'https://floksi.ua/.well-known/pip/index.json',   brand: 'Floksi' },
+  { url: 'https://mybrand.ua/.well-known/pip/index.json',  brand: 'MyBrand' },
+];
+
+const STATE_FILE = './pip-monitor-state.json';
+
+async function checkFeed(feedConfig) {
+  const { url, brand } = feedConfig;
+  const events = [];
+
+  // Load previous state
+  const state   = existsSync(STATE_FILE)
+    ? JSON.parse(readFileSync(STATE_FILE, 'utf-8')) : {};
+  const prevMap = state[url] || {};
+
+  // Fetch current feed
+  let feed;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    feed = await res.json();
+  } catch (e) {
+    return [{ type: 'FEED_UNREACHABLE', url, brand, error: e.message }];
+  }
+
+  const currentMap = {};
+
+  for (const p of feed['pip:feeds'] || feed.products || []) {
+    const pid    = p['pip:pid'];
+    const status = p['pip:status'] || 'active';
+    const vid    = p['pip:vid']    || 1;
+    currentMap[pid] = { status, vid, seq: p['pip:seq'] };
+
+    if (!prevMap[pid]) {
+      events.push({ type: 'NEW_PRODUCT', pid, brand, status });
+    } else if (prevMap[pid].status !== status) {
+      events.push({ type: 'STATUS_CHANGED', pid, brand,
+        from: prevMap[pid].status, to: status,
+        action: (status === 'deprecated' || status === 'archived') ? 'REMOVE_FROM_CATALOG' : 'UPDATE_LISTING'
+      });
+    } else if (prevMap[pid].vid !== vid) {
+      events.push({ type: 'VERSION_BUMPED', pid, brand, vid });
+    }
+  }
+
+  // Detect removed products (no longer in feed)
+  for (const pid of Object.keys(prevMap)) {
+    if (!currentMap[pid])
+      events.push({ type: 'REMOVED_FROM_FEED', pid, brand,
+        action: 'REVIEW_MANUALLY' });
+  }
+
+  // Save new state
+  state[url] = currentMap;
+  writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
+
+  return events;
+}
+
+// ── Run ────────────────────────────────────────────────────────────
+const allEvents = [];
+for (const feedConfig of FEEDS_TO_WATCH) {
+  const events = await checkFeed(feedConfig);
+  allEvents.push(...events);
+}
+
+// Filter critical events
+const critical = allEvents.filter(e =>
+  ['STATUS_CHANGED','FEED_UNREACHABLE','REMOVED_FROM_FEED'].includes(e.type)
+);
+
+if (critical.length > 0) {
+  console.error('🚨 PIP MONITOR — ACTION REQUIRED:');
+  critical.forEach(e => {
+    if (e.type === 'STATUS_CHANGED' && (e.to === 'deprecated' || e.to === 'archived')) {
+      console.error(`  ${e.to.toUpperCase()}: ${e.pid} (${e.brand}) — §32.3: remove from catalog!`);
+    } else {
+      console.warn(`  ${e.type}: ${e.pid || e.url}`);
+    }
+  });
+  // Send to your alerting system (Slack, email, PagerDuty…)
+  // await sendAlert(critical);
+} else {
+  console.log(`✓ All ${FEEDS_TO_WATCH.length} feeds OK. Events: ${allEvents.length}`);
+  allEvents.forEach(e => console.log(`  ${e.type}: ${e.pid}`));
+}
+</code></pre>
+  </div>
+</section>
+
+<!-- ───────── MONITORING ───────── -->
+<section class="section" id="monitor">
+  <h2>Monitoring &amp; Revocations</h2>
+  <h3>Recommended schedule</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Action</th><th>Frequency</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>Poll manufacturer feeds for status changes</td><td>Daily (06:00)</td><td><span class="tag tag-ok">HIGH</span></td></tr>
+        <tr><td>Re-verify signatures after invariant update (pip:vid bump)</td><td>On STATUS_CHANGED event</td><td><span class="tag tag-ok">HIGH</span></td></tr>
+        <tr><td>Re-fetch manufacturer feed (suggested_price + fields) for updates</td><td>Every 4–12 hours</td><td><span class="tag tag-opt">MEDIUM</span></td></tr>
+        <tr><td>Full feed re-import and hash chain re-check</td><td>Weekly</td><td><span class="tag tag-opt">MEDIUM</span></td></tr>
+        <tr><td>DNS TXT re-validation of anchor_domain</td><td>Monthly</td><td><span class="tag" style="background:var(--bg3);color:var(--tx3);border-color:var(--bd)">LOW</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout err">
+    <span class="callout-icon">🚨</span>
+    <span><strong>Product retirement = immediate action (§32.3).</strong> If <code>pip:status</code> transitions to <code>"deprecated"</code> or <code>"archived"</code> for any product in your catalog, remove it from active listings within 24 hours. Valid lifecycle: <code>draft → active → deprecated → archived</code>. The term <code>"revoked"</code> is not in the spec.</span>
+  </div>
+</section>
+
+<!-- ───────── TRUST LEVELS ───────── -->
+<section class="section" id="trust-levels">
+  <h2>Trust Levels</h2>
+  <p>When displaying product information to customers, show the appropriate trust level based on what you've verified:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Trust Level</th><th>What was verified</th><th>Badge to display</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>⭐⭐⭐ Full</strong></td>
+          <td>PID math + Ed25519 signature + hash chain + anchor_domain DNS</td>
+          <td><span class="tag tag-ok">PIP Verified ✓</span></td>
+        </tr>
+        <tr>
+          <td><strong>⭐⭐ Standard</strong></td>
+          <td>PID math + Ed25519 signature</td>
+          <td><span class="tag tag-ok">PIP Verified ✓</span></td>
+        </tr>
+        <tr>
+          <td><strong>⭐ Basic</strong></td>
+          <td>PID math only (offline, Level 1)</td>
+          <td><span class="tag tag-opt">PIP ID</span></td>
+        </tr>
+        <tr>
+          <td><strong>— Unverified</strong></td>
+          <td>PID present but not verified</td>
+          <td>Do not display badge</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ───────── FAQ ───────── -->
+<section class="section" id="faq">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Do I need my own key pair as a dealer? <span class="arr">›</span></div>
+    <div class="faq-a">Only if you want to <strong>sign</strong> your dealer catalog. For verification and display purposes (which is enough for most dealers), you don't need keys at all. Keys are only needed if you want to prove to others that <em>your specific shop</em> verified and vouches for a product.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Can I display the PIP badge if the manufacturer hasn't published a feed yet? <span class="arr">›</span></div>
+    <div class="faq-a">Only if you have received the <strong>PID + pubkey + nonce triplet</strong> from the supplier. You can run Level 1 (math) verification offline without a feed. However, you cannot verify the Ed25519 signature or invariant fields without the feed. Display a reduced badge (⭐ Basic) in this case.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">What if the manufacturer changes their suggested price? <span class="arr">›</span></div>
+    <div class="faq-a">The manufacturer's <code>suggested_price</code> (MSRP) is <strong>signed</strong> in the separate <code>commerce</code> object (§6.4) — signed for integrity, yet updatable without a new version (VID), unlike <code>invariant</code>. To change it they publish a new signed feed with a higher <code>pip:seq</code>; your monitor re-fetches and you decide whether to adjust your offers. Your <strong>actual</strong> price &amp; availability are always yours — set in the dealer <code>offers</code> block (§6.3), independent of the feed.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">What is <code>pip:verification_hash</code> in my catalog? <span class="arr">›</span></div>
+    <div class="faq-a">It's the SHA-256 of the <code>canonicalJSON(signedPayload)</code> of the exact product version you verified. It serves as a <strong>cryptographic receipt</strong>: if anyone questions when and what state of the product you verified, you can prove it by providing this hash. It also allows your catalog to be audited in the future.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Can I import thousands of products at once? <span class="arr">›</span></div>
+    <div class="faq-a">Yes. Use the batch import Python script. For large feeds (1000+ products), process asynchronously and verify in parallel with a concurrency limit. The verification is CPU-bound (Ed25519), not I/O-bound — 1000 products typically verify in under 10 seconds on any modern server.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Does CORS block me from fetching manufacturer feeds? <span class="arr">›</span></div>
+    <div class="faq-a">It can, in browser environments. Manufacturers should serve their feeds with <code>Access-Control-Allow-Origin: *</code>. If they don't, use a server-side proxy (your backend fetches the feed and exposes it to your frontend). For server-side scripts (Node.js, Python, Go), CORS is not an issue.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">What happens when I stop being an authorized dealer? <span class="arr">›</span></div>
+    <div class="faq-a">Your dealer catalog remains verifiable forever (cryptographic records are immutable). However, you should update your catalog's <code>pip:anchor_domain</code> entry and stop displaying the badge for products you no longer carry. The manufacturer can also note in their feed that a product is "authorized dealers only" as a field, though this is advisory — not cryptographically enforced.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Is the verification badge legally binding? <span class="arr">›</span></div>
+    <div class="faq-a">The badge is cryptographic proof, not a legal document. It proves that a specific key holder signed specific product data on a specific date. Whether this constitutes legal proof of authenticity in your jurisdiction depends on local law. Consult your legal team. The PIP protocol itself makes no legal claims.</div>
+  </div>
+</section>
+
+</main>
+</div><!-- end page-grid -->
+
+<footer class="footer">
+  <p>Product Identity Protocol v2.2 — Dealer Guide
+  <br><a href="./openpip-docs.html">← Developer Docs</a> &nbsp;·&nbsp;
+  <a href="./pip-studio.html">🛠 Studio</a> &nbsp;·&nbsp;
+  <a href="#verify">Verify</a> &nbsp;·&nbsp;
+  <a href="#catalog">Catalog</a> &nbsp;·&nbsp;
+  <a href="#badge">Badge</a> &nbsp;·&nbsp;
+  <a href="#faq">FAQ</a>
+  <br><span style="font-size:11px">π = 3.14159265358979323846264338327950288...</span>
+  </p>
+</footer>
+
+</div><!-- wrap -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script>
+function toggleTheme(){
+  const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('theme-btn').textContent=t==='dark'?'☀️':'🌙';
+  try{localStorage.setItem('pip-dealer-theme',t);}catch(_){}
+}
+(()=>{
+  try{
+    const t=localStorage.getItem('pip-dealer-theme')||localStorage.getItem('pip-docs-theme');
+    if(t){document.documentElement.setAttribute('data-theme',t);
+      const b=document.getElementById('theme-btn');if(b)b.textContent=t==='dark'?'☀️':'🌙';}
+  }catch(_){}
+})();
+
+function copyCode(btn){
+  const pre=btn.closest('.code-wrap').querySelector('pre');
+  const text=pre?pre.innerText:'';
+  navigator.clipboard.writeText(text).then(()=>{
+    const o=btn.textContent;btn.textContent='✓ Copied';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok');},2000);
+  }).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=text;
+    ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);
+    ta.select();document.execCommand('copy');document.body.removeChild(ta);
+  });
+}
+
+function toggleFaq(el){el.closest('.faq-item').classList.toggle('open');}
+
+function switchTab(btn,id){
+  const parent=btn.closest('.tabbed');
+  parent.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  parent.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  parent.querySelector('#'+id)?.classList.add('active');
+}
+
+// Sidebar highlight
+const sections=document.querySelectorAll('.section[id]');
+const sideLinks=document.querySelectorAll('.sidebar-link');
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      sideLinks.forEach(l=>l.classList.remove('active'));
+      const a=document.querySelector(`.sidebar-link[href="#${e.target.id}"]`);
+      if(a)a.classList.add('active');
+    }
+  });
+},{rootMargin:'-20% 0px -70% 0px'});
+sections.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

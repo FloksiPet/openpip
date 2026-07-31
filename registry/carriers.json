@@ -1,0 +1,213 @@
+{
+  "_meta": {
+    "description": "PIP Protocol — Official Carrier Registry. Machine-readable version of carrier_registry (Appendix B). Used for LPN generation and shipment tracking integration.",
+    "spec_version": "2.2",
+    "registry_version": "1.0.0",
+    "last_updated": "2026-06-12",
+    "canonical_source": "https://github.com/pip-protocol/pip-protocol/blob/main/registry/carriers.json",
+    "contribute": "To add a carrier — open a Pull Request. See CONTRIBUTING.md for required fields."
+  },
+
+  "lpn_format": "{CARRIER_CODE}-{WAYBILL_NUMBER}",
+  "qr_format": "{PID}:{LPN}",
+
+  "carriers": [
+
+    {
+      "code": "NP",
+      "name": {
+        "uk": "Нова Пошта",
+        "en": "Nova Poshta",
+        "ru": "Новая Почта"
+      },
+      "country": "UA",
+      "active": true,
+      "waybill_pattern": "^59\\d{12}$",
+      "waybill_length": 14,
+      "waybill_example": "59000123456789",
+      "lpn_example": "NP-59000123456789",
+      "tracking_url": "https://novaposhta.ua/tracking/?en={waybill}",
+      "api_available": true,
+      "website": "https://novaposhta.ua",
+      "notes": "Primary carrier for Ukraine. API integration available via developer.novaposhta.ua"
+    },
+
+    {
+      "code": "UP",
+      "name": {
+        "uk": "Укрпошта",
+        "en": "Ukrposhta"
+      },
+      "country": "UA",
+      "active": true,
+      "waybill_pattern": "^0509\\d{9}$",
+      "waybill_length": 13,
+      "waybill_example": "0509123456789",
+      "lpn_example": "UP-0509123456789",
+      "tracking_url": "https://track.ukrposhta.ua/tracking_UA.html?barcode={waybill}",
+      "api_available": true,
+      "website": "https://ukrposhta.ua"
+    },
+
+    {
+      "code": "MIST",
+      "name": {
+        "uk": "Міст Експрес",
+        "en": "Mist Express"
+      },
+      "country": "UA",
+      "active": true,
+      "waybill_pattern": "^\\d{12,14}$",
+      "waybill_example": "123456789012",
+      "lpn_example": "MIST-123456789012",
+      "tracking_url": "https://mistexpress.ua/tracking/{waybill}",
+      "api_available": false,
+      "website": "https://mistexpress.ua"
+    },
+
+    {
+      "code": "DHL",
+      "name": {
+        "uk": "DHL",
+        "en": "DHL"
+      },
+      "country": "GLOBAL",
+      "active": true,
+      "waybill_pattern": "^\\d{10}$",
+      "waybill_length": 10,
+      "waybill_example": "1234567890",
+      "lpn_example": "DHL-1234567890",
+      "tracking_url": "https://www.dhl.com/en/express/tracking.html?AWB={waybill}",
+      "api_available": true,
+      "website": "https://dhl.com"
+    },
+
+    {
+      "code": "UPS",
+      "name": {
+        "uk": "UPS",
+        "en": "UPS"
+      },
+      "country": "GLOBAL",
+      "active": true,
+      "waybill_pattern": "^1Z[A-Z0-9]{16}$",
+      "waybill_example": "1Z999AA10123456784",
+      "lpn_example": "UPS-1Z999AA10123456784",
+      "tracking_url": "https://www.ups.com/track?tracknum={waybill}",
+      "api_available": true,
+      "website": "https://ups.com"
+    },
+
+    {
+      "code": "FEDEX",
+      "name": {
+        "uk": "FedEx",
+        "en": "FedEx"
+      },
+      "country": "GLOBAL",
+      "active": true,
+      "waybill_pattern": "^\\d{12}$|^\\d{15}$|^\\d{20}$",
+      "waybill_example": "123456789012",
+      "lpn_example": "FEDEX-123456789012",
+      "tracking_url": "https://www.fedex.com/en-us/tracking.html?trknbr={waybill}",
+      "api_available": true,
+      "website": "https://fedex.com"
+    },
+
+    {
+      "code": "INPOST",
+      "name": {
+        "uk": "InPost",
+        "en": "InPost",
+        "pl": "InPost"
+      },
+      "country": "PL",
+      "active": true,
+      "waybill_pattern": "^\\d{24}$",
+      "waybill_length": 24,
+      "waybill_example": "123456789012345678901234",
+      "lpn_example": "INPOST-123456789012345678901234",
+      "tracking_url": "https://inpost.pl/odbierz-przesylke?number={waybill}",
+      "api_available": true,
+      "website": "https://inpost.pl",
+      "notes": "Dominant parcel locker network in Poland. Relevant for Ukrainian sellers shipping to EU."
+    },
+
+    {
+      "code": "DPDE",
+      "name": {
+        "uk": "DPD (Германія)",
+        "en": "DPD Germany",
+        "de": "DPD Deutschland"
+      },
+      "country": "DE",
+      "active": true,
+      "waybill_pattern": "^\\d{14}$",
+      "waybill_example": "01234567890123",
+      "lpn_example": "DPDE-01234567890123",
+      "tracking_url": "https://tracking.dpd.de/parcelstatus?query={waybill}",
+      "api_available": true,
+      "website": "https://dpd.com"
+    },
+
+    {
+      "code": "GLS",
+      "name": {
+        "uk": "GLS",
+        "en": "General Logistics Systems"
+      },
+      "country": "GLOBAL",
+      "active": true,
+      "waybill_pattern": "^\\d{11}$",
+      "waybill_example": "12345678901",
+      "lpn_example": "GLS-12345678901",
+      "tracking_url": "https://gls-group.eu/track/{waybill}",
+      "api_available": true,
+      "website": "https://gls-group.eu"
+    },
+
+    {
+      "code": "JUSTIN",
+      "name": {
+        "uk": "Justin",
+        "en": "Justin"
+      },
+      "country": "UA",
+      "active": true,
+      "waybill_pattern": "^\\d{14}$",
+      "waybill_example": "20000123456789",
+      "lpn_example": "JUSTIN-20000123456789",
+      "tracking_url": "https://justin.ua/track/{waybill}",
+      "api_available": false,
+      "website": "https://justin.ua"
+    },
+
+    {
+      "code": "MANUAL",
+      "name": {
+        "uk": "Ручна доставка / самовивіз",
+        "en": "Manual / Self-pickup"
+      },
+      "country": "ANY",
+      "active": true,
+      "waybill_pattern": "^[A-Z0-9-]{3,50}$",
+      "waybill_example": "PICKUP-2026-001",
+      "lpn_example": "MANUAL-PICKUP-2026-001",
+      "tracking_url": null,
+      "api_available": false,
+      "notes": "For in-person handoffs, market sales, or self-pickup. Waybill is a seller-defined reference number."
+    }
+
+  ],
+
+  "adding_carrier": {
+    "instructions": "Submit a Pull Request to pip-protocol/pip-protocol adding a carrier object to this array.",
+    "required_fields": ["code", "name.en", "country", "active", "waybill_pattern", "waybill_example", "lpn_example"],
+    "optional_fields": ["tracking_url", "api_available", "website", "notes", "waybill_length"],
+    "code_requirements": [
+      "2-6 uppercase ASCII characters",
+      "Must be globally unique in this registry",
+      "Must match the carrier's common abbreviation"
+    ]
+  }
+}

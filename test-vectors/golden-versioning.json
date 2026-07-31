@@ -1,0 +1,87 @@
+{
+  "_note": "Two published versions of the SAME PID (same pubkey+nonce). v2 updates commerce (MSRP 200→250) — a signed-but-updatable field (§6.4): pip:seq 1→2, SAME pip:vid=1, and v2.pip:prev_hash == v1.pip:feed_hash (per-PID hash chain, §23.5).",
+  "pip:pid": "42MttoC1CmGJ51qe",
+  "pip:pubkey": "base64url:Snv_cB0H5sA_DGoUESuxJKXCBsnka3jbQhvBc16zAwk",
+  "versions": [
+    {
+      "invariant": {
+        "weight_g": 150,
+        "color": "RED",
+        "material": "CERAMIC"
+      },
+      "localized": {
+        "uk": {
+          "name": "Золотий вектор А",
+          "inLanguage": "uk",
+          "source": "manufacturer"
+        }
+      },
+      "commerce": {
+        "suggested_price": 200,
+        "price_currency": "UAH"
+      },
+      "pip:pid": "42MttoC1CmGJ51qe",
+      "pip:prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "pip:product_nonce": "golden:001",
+      "pip:protocol_id": "pip/1.0/db8dc559",
+      "pip:pubkey": "base64url:Snv_cB0H5sA_DGoUESuxJKXCBsnka3jbQhvBc16zAwk",
+      "pip:seq": 1,
+      "pip:status": "active",
+      "pip:vid": 1,
+      "pip:roles": [
+        "creator",
+        "manufacturer"
+      ],
+      "pip:signature": "base64url:DA9hMm1jEUmkLeDUkY8_ogD-xoh7uXvSMTsl3CevTPArtRHV-GHZwf3OHudjOc-2AE01BsBEcVsHJNiiUNuTAw",
+      "pip:signed_at": "2026-01-01T00:00:00Z",
+      "pip:feed_url": "https://example.test/.well-known/pip/index.json",
+      "pip:feed_hash": "sha256:9463da0320b0e0125678b1381636c7ac9f54b354455d5bea70d206cf80dcb764",
+      "offers": {
+        "@type": "Offer",
+        "price": 250,
+        "priceCurrency": "UAH",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "invariant": {
+        "weight_g": 150,
+        "color": "RED",
+        "material": "CERAMIC"
+      },
+      "localized": {
+        "uk": {
+          "name": "Золотий вектор А",
+          "inLanguage": "uk",
+          "source": "manufacturer"
+        }
+      },
+      "commerce": {
+        "suggested_price": 250,
+        "price_currency": "UAH"
+      },
+      "pip:pid": "42MttoC1CmGJ51qe",
+      "pip:prev_hash": "sha256:9463da0320b0e0125678b1381636c7ac9f54b354455d5bea70d206cf80dcb764",
+      "pip:product_nonce": "golden:001",
+      "pip:protocol_id": "pip/1.0/db8dc559",
+      "pip:pubkey": "base64url:Snv_cB0H5sA_DGoUESuxJKXCBsnka3jbQhvBc16zAwk",
+      "pip:seq": 2,
+      "pip:status": "active",
+      "pip:vid": 1,
+      "pip:roles": [
+        "creator",
+        "manufacturer"
+      ],
+      "pip:signature": "base64url:w4kHmwl88jw7UGTIKh_5mrSUUqUQ9BfMaRxF3VbKPANT65NlVjJIW7mxEiYzjUoDl2D7SYNpTPb4AQD0a0TtAQ",
+      "pip:signed_at": "2026-03-15T00:00:00Z",
+      "pip:feed_url": "https://example.test/.well-known/pip/index.json",
+      "pip:feed_hash": "sha256:6db7f1ec62c0eae951bf45a6a7412180d49fcdd3ca95f9cc9e9d7739483fd78f",
+      "offers": {
+        "@type": "Offer",
+        "price": 250,
+        "priceCurrency": "UAH",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+  ]
+}
