@@ -161,5 +161,54 @@ ownership → dealer verify); see `pilot/floksipet/README.md` for findings.
 4. **Master is law.** Prototypes/derived files align to it, not vice versa.
 5. **Process** (per `CLAUDE.md`): Analyze → Plan → "Approve Step X" → Code+Test → Verify.
 
+## 9. Topic index — every place a mechanism is described
+
+**Why this exists.** A single mechanism is described in many places at once: the DNS TXT record
+appears in **10** spots in the master plus 4 more in code and guides; QR in **8**; LPN in **15**;
+Web Trust in **27**. They drifted apart exactly as you would expect, and every drift was then
+re-litigated from scratch. This table ends that: before writing about a mechanism, read **every**
+place listed for it.
+
+**Two rules, and they are the point of this section:**
+
+1. **One NORMATIVE source per mechanism** (bold below). Everything else references it and
+   MUST NOT restate the format. When they disagree, the normative source wins and the others
+   are bugs.
+2. **Never invent.** Do not introduce a field, format, endpoint or entity that is not already in
+   one of the listed places. If something is genuinely missing, say "not specified" and open a
+   PRC — do not fill the gap with a plausible-looking invention. Several such inventions have
+   already had to be removed (`/api/validate`, "Standard PIP QR payload format").
+
+| Mechanism | **Normative** | Also mentioned in | Code / UI | Vectors | ⚠ Known conflicts |
+|---|---|---|---|---|---|
+| **PID derivation** | **§4.2** | §2.1, §3, §4.3–4.7, §21.2, §24.1, A.2, D.2 | `pip_core.derive_pid`, `scripts/generate-pid.py`, `site/pip-studio.html` | D.2, A.2 | — |
+| **Canonical JSON** | **§23.3** (RFC 8785) | §6.6, §12, §23.1, §23.4–23.5, I-020, A.5, D.3 | `pip_core.canonical_json` | D.3 | — |
+| **Signature / signing_payload** | **§23.3** | §5.2, §15.1, §23.2, §23.4, I-019, I-047, I-052 | `pip_core.signing_payload`, `scripts/sign-feed.py` | D.4 | — |
+| **feed_hash / hash chain** | **§23.5** | §6.6, §13.1, §23.2–23.4, I-021, D.4, D.5 | `pip_core.compute_feed_hash` | D.4, D.5 | — |
+| **DNS TXT record** | **§18** *(to become the single source — see PRC-0003)* | §2.2, §16.2, §17.2, §17.3, §18.1, §34.1, ADR-R03, I-030, A.4, D.8 | `scripts/generate-pid.py`, `site/pip-studio.html`, `pilot/floksipet/GUIDE.md` | A.4, D.8 | **3 incompatible formats.** A.4/D.8 use `pid`+`nonce`+raw pubkey; the generator adds a `base64url:` prefix; the live `_pip.floksipet.com` uses `pubkey`+`domain` and has neither `pid` nor `nonce`. §22 accepts the prefix, D.4b does not. → PRC-0003 |
+| **`pip:anchor_domain`** | **nowhere** | §13.1 only (marked "reference, not MUST") | `pilot/floksipet/build.py` (bundle header) | — | **Not normative, and not signed.** It sits in the unsigned bundle header, so the key↔domain binding is forgeable while the feeds stay valid. → PRC-0003 |
+| **Product QR** | **does not exist** | §4.3 mentions QR as a carrier medium, no format | `site/openpip-dealer.html` (working convention, marked non-normative) | — | **The buyer-facing QR is unspecified.** §19.5 is the *shipping label*, not the product. → PRC-0003 |
+| **Shipping QR / LPN** | **§19.2, §19.5** | §3, §9.4, §19.1–19.4, ADR-018, I-003, I-006, I-015, App. B, D.7 | `registry/carriers.json` | D.7 | **LPN means two things**: "physical unit" (§3, §19.1) vs "shipment" (GLOSSARY, `{CARRIER}-{WAYBILL}`). App. B `inventory_items.lpn NOT NULL` contradicts §19.3 ("no LPN before dispatch"). Multiple items per parcel break `UNIQUE`. → Step 4 |
+| **Carrier registry** | **`registry/carriers.json`** | §19.3, §20, App. B, `/api/v1/carrier/{prefix}` | `registry/carriers.json` (11 carriers) | — | §20 SQL and the JSON disagree on nearly every field name and type (`prefix`/`code`, `carrier_name`/`name` object, `api_endpoint` URL / `api_available` bool). §20 says the file "will become" open — it already is. → Step 4 |
+| **Feed file structure** | **§33** | §21.1, §34.1, I-049, I-051 | `pilot/*/build.py`, `scripts/validate-feed.py`, `site/pip-studio.html` | `test-vectors/golden-bundle.json` | **`index.json` means two things.** §34 defines it as a `discovery_index` (list of PID strings) and I-050 tells crawlers to read that path; the studio and the pilot publish a §33 Variant C `bundle` there. `schemas/discovery-index.schema.json` describes a third thing entirely (an index operator's crawl record). → Step 4 |
+| **Mixed-owner feeds** | **forbidden by I-051** | §33, §34.2 | `scripts/validate-feed.py` (enforces it) | — | I-051 requires one signing key per bundle, which blocks marketplace/aggregator feeds. → PRC-0003 proposes a separate `aggregate` type |
+| **Web Trust** | **§16.3** | 27 places — §1, §2.1, §4.5, §6.2, §8.2, §16.\*, §17.1, §24.1, §24.5, ADR-R02, ADR-021, ADR-023, I-018, I-033, I-035, §29.2, App. B | not implemented | — | Weights are `1.0-alpha` (OPEN-1). ≥60% of the score requires owning a domain, which works against small producers — see ROADMAP RM-4 |
+| **Access Level** | **§17.2** | §16.5, §17.1, §17.3, §24.2–24.3, ADR-021, I-030, §29.2, §30.2, App. B | not implemented | — | §17.3 says verification is free but "may be paid" — the FAQ must not promise otherwise |
+| **Ownership roles** | **§8.2** | §8.3–8.5, §9, ADR-016, I-005, I-031, App. B | — | — | `manufacturer_id` is an unverifiable self-declaration until Challenge (§29) has an index |
+| **Dealer listing** | **§10** | §6.3, §9.2–9.4, §14, ADR-017, I-025, I-026, I-034 | `schemas/dealer-listing.schema.json`, `site/openpip-dealer.html` | — | — |
+| **MSRP / `commerce`** | **§6.4** | §5.2, §6.3, §9.2, §23.3, I-052 | `pilot/*/build.py` | — | — |
+| **Lifecycle states** | **§32.1–32.3** | §31.3, §32.4, I-047, I-048, App. B, E.2 | `scripts/validate-feed.py` | E.2 | Do not confuse `pip:status` (lowercase, signed) with `product_versions.state` (uppercase, DB-only) — §32.4 |
+| **Ownership transfer** | **§31.3** | NFT preface, §8.2, §29.1, §31.\*, I-046, App. B | `schemas/transfer-offer.schema.json` | E.1 | — |
+| **KeyRotation** | **§30.1–30.2** | §23.2, I-024, App. B | `schemas/key-rotation.schema.json` | — | §30.2 emergency path needs an index that does not exist → no recovery without a domain |
+| **Deny list** | **§24.5** | §24.1, I-037 | `deny-lists/global.json`, `scripts/verify-deny-list.py` | — | Repo and `DENY_LIST_PUBKEY` do not exist; documented as Phase 2, fail-open |
+| **HTTP API** | **§22** | §11, §13, §21.6, §22.z, §22.w, §29.2, §31.8, I-029, I-044 | `openapi/pip-api-v2.2.yaml` | — | **Spec and OpenAPI disagree on 12 of 22 endpoints** (8 specified but absent, 4 present but unspecified, incl. `/p/{pid}/verify`). Not deployed. → Step 3 |
+| **Variants / ProductGroup** | **§25.1** | §3 (`parent_pid`), §6.1, §7.2, I-038–I-043 | — | — | — |
+
+**Reading a row.** "Normative" is what you implement. "Also mentioned" is what you must check for
+contradictions before you change anything. "Known conflicts" are already-diagnosed defects — do
+not re-diagnose them, and do not silently "fix" them by inventing a resolution; they have an owner
+(a Step or a PRC).
+
 ---
 *Keep this file in sync with the repo. If you add/move a file, update the tree and the §3 table.*
+*If you add or change a mechanism, update its row in §9 — including its conflicts.*
