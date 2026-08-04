@@ -271,6 +271,29 @@ components:
 # PATHS
 # ═══════════════════════════════════════════════════════════════════════════════
 
+# ─── Coverage against the specification ──────────────────────────────────────
+# This contract is generated FROM Section 22 of the master specification, which
+# governs when the two disagree (AGENTS.md rule 4). An audit on 2026-08-04 found
+# them out of step on 12 of 22 endpoints; the renames are now applied. Remaining
+# gap, recorded rather than quietly left out:
+#
+# Specified in Section 22 but NOT yet contracted here:
+#   GET /p/{pid}/trust               Web Trust signal, cached (Section 16)
+#   GET /p/{pid}/diff?from_vid={n}   what changed since version N (Section 12)
+#   GET /p/{pid}/lpn/{lpn}           product + parcel status — BLOCKED: Section 19
+#                                    conflates "physical unit" with "shipment", so
+#                                    the contract cannot be written honestly yet
+#   GET /feed/{brand_owner_id}       Atom feed of an owner's changes (Section 13)
+#   GET /api/v1/carrier/{prefix}     carrier lookup (Section 20) — the registry file
+#                                    registry/carriers.json and the Section 20 SQL
+#                                    disagree on nearly every field name
+#
+# Present here but NOT in Section 22:
+#   POST /register                   index-operator extension, marked non-normative
+#
+# None of this is deployed: openpip.org is Phase 2 and the domain is unregistered.
+# Treat this file as the contract for whoever builds the first index.
+
 paths:
 
   # ── GET /p/{pid} ─────────────────────────────────────────────────────────────
@@ -321,7 +344,7 @@ paths:
 
   # ── GET /p/{pid}/verify ───────────────────────────────────────────────────────
 
-  /p/{pid}/verify:
+  /verify/{pid}:
     get:
       operationId: verifyPid
       summary: Verify PID ownership
@@ -408,19 +431,26 @@ paths:
 
   # ── GET /p/{pid}/export ───────────────────────────────────────────────────────
 
-  /p/{pid}/export:
+  /export/{owner_id}:
     get:
-      operationId: exportPid
-      summary: Export all feed versions (GDPR data export)
+      operationId: exportOwnerArchive
+      summary: Export an owner's full archive for migration (I-029)
       description: |
-        Returns all historical signed feed versions for a PID.
-        Implements the data export right (I-029).
+        Returns every signed feed the owner has published, in a form suitable for
+        migrating to another index. I-029 makes this MUST for any PIP-compatible
+        implementation, and it MUST stay available even for an archived or
+        suspended account — without it, "open protocol" is vendor lock-in with an
+        open label (ADR-019).
         Requires: API key OR proof of ownership (pubkey + signature challenge).
       tags: [Authenticated]
       security:
         - ApiKey: []
       parameters:
-        - $ref: "#/components/parameters/PidPath"
+        - name: owner_id
+          in: path
+          required: true
+          schema: { type: string, maxLength: 64 }
+          description: "brand_owner_id or registered_by identifier (Section 8.2)"
         - name: format
           in: query
           schema:
@@ -518,16 +548,27 @@ paths:
 
   # ── GET /snapshot ─────────────────────────────────────────────────────────────
 
-  /snapshot:
+  /snapshots/{period}:
     get:
       operationId: getSnapshot
       summary: Download full index snapshot
       description: |
         Returns a compressed NDJSON snapshot of all indexed PIP feeds (Section 22.w).
+        Path form is {YYYY}-{MM}, e.g. /snapshots/2026-08 — the spec publishes one
+        static dump per month. The `since` and `status` filters below are an
+        index-operator EXTENSION, not part of Section 22.w.
         Designed for federated index operators to bootstrap their index.
-        Large file — use streaming. Average: ~500 bytes/PID uncompressed, ~50 bytes gzip.
+        Size note: ~500 bytes per PID is the SNAPSHOT line (a summary: pid, name,
+        owner, status). A full signed feed is roughly 3 KB — six times larger — because
+        it carries localized text, images and ~400 bytes of irreducible crypto fields.
+        Do not size a snapshot from feed measurements, or the reverse.
       tags: [Public]
       parameters:
+        - name: period
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[0-9]{4}-(0[1-9]|1[0-2])$" }
+          description: "Month of the snapshot, {YYYY}-{MM}, e.g. 2026-08 (Section 22.w)"
         - name: since
           in: query
           schema: { type: string, format: date-time }
@@ -559,6 +600,9 @@ paths:
       operationId: registerPid
       summary: Register a new PID
       description: |
+        NOT IN THE SPECIFICATION. Section 22 defines POST /register/ping for
+        notification only; a synchronous registration endpoint is an index-operator
+        extension. Implementations MUST NOT treat it as required for conformance.
         Creates a new PID entry in the index from a signed genesis feed.
         Server validates: signature, PID derivation, protocol_id, prev_hash == GENESIS_PREV_HASH.
         Rate limits: 100 PIDs/day (access_level=1), 10 000/day (level=2), unlimited (level=3).

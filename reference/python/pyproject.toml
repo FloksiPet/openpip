@@ -6,11 +6,12 @@ build-backend = "hatchling.build"
 name = "pip-protocol"
 version = "2.2.0"
 description = "PIP Protocol v2.2 — Python reference implementation. Product Identity Protocol core functions: derive_pid, verify, canonical_json."
-readme = "README_EN.md"
+readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
 
 authors = [
+  { name = "Yevhen M. Stryzhko" },
   { name = "PIP Protocol Contributors", email = "dev@openpip.org" },
 ]
 
@@ -65,33 +66,32 @@ Documentation = "https://pip-protocol.github.io/pip-protocol/openpip-docs.html"
 Changelog     = "https://github.com/pip-protocol/pip-protocol/blob/main/CHANGELOG.md"
 "Bug Tracker" = "https://github.com/pip-protocol/pip-protocol/issues"
 
-[project.scripts]
-pip-generate  = "pip_protocol.scripts.generate_pid:main"
-pip-sign      = "pip_protocol.scripts.sign_feed:main"
-pip-validate  = "pip_protocol.scripts.validate_feed:main"
-pip-publish   = "pip_protocol.scripts.publish_feed:main"
+# No console scripts: the CLI tools live in the repository at scripts/*.py and are run
+# directly (python3 scripts/generate-pid.py). They are not importable modules — the
+# filenames contain dashes — so declaring entry points here only ever produced broken
+# commands. The distribution ships the library; the repository ships the tools.
+
 
 [tool.hatch.build.targets.wheel]
-packages = ["reference/python"]
+# pip_core is a single module, not a package.
+only-include = ["pip_core.py"]
+sources = ["."]
 
 [tool.hatch.build.targets.sdist]
 include = [
-  "reference/python/",
-  "test-vectors/",
-  "spec/v2.2/",
-  "README_EN.md",
-  "LICENSE",
-  "CHANGELOG.md",
+  "pip_core.py",
+  "test_pip.py",
+  "README.md",
 ]
 
 # ─── Testing ──────────────────────────────────────────────────────────────────
 
 [tool.pytest.ini_options]
-testpaths    = ["reference/python"]
+testpaths    = ["."]
 python_files = ["test_pip.py"]
 
 [tool.coverage.run]
-source = ["reference/python/pip_core.py"]
+source = ["pip_core.py"]
 
 [tool.coverage.report]
 show_missing = true
@@ -102,7 +102,7 @@ fail_under   = 95
 [tool.mypy]
 python_version = "3.11"
 strict         = true
-files          = ["reference/python/pip_core.py"]
+files          = ["pip_core.py"]
 
 # ─── Linting ─────────────────────────────────────────────────────────────────
 
