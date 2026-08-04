@@ -261,6 +261,12 @@ jobs:
       - name: Links and canonical URLs
         run: python3 tests/test_links.py
 
+      # The articles module ships its own reference implementation and computes
+      # its test vectors rather than comparing against a hand-written table, so
+      # running it verifies the recipe end to end.
+      - name: Module `articles` — ARTIKUL reference self-check
+        run: python3 modules/articles/reference/artikul.py
+
   # ─── Weekly: resolve every external link over the network ─────────────────
   check-links-online:
     name: External Links (network)

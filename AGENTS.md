@@ -111,6 +111,7 @@ archive/PIP_Patch_v2.2.md             obsolete (merged into master) — not a so
 README_UA.md / README_EN.md           human entry doors (value, no jargon)
 PHILOSOPHY / GOVERNANCE / ROADMAP / COMPATIBILITY / GLOSSARY / FAQ / CONTRIBUTING / SECURITY / LICENSE / CHANGELOG / IMPLEMENTATIONS
 modules/README.md                     OPTIONAL extensions: what a module is, why, and the register
+modules/articles/                     ARTIKUL v3.0 — deterministic self-decoding article code; may serve as pip:product_nonce
 prc/                                  protocol change proposals (RFC-style)
 .github/                              CI + issue/PR templates
 ```
@@ -206,7 +207,7 @@ place listed for it.
 | **Deny list** | **§24.5** | §24.1, I-037 | `deny-lists/global.json`, `scripts/verify-deny-list.py` | — | Repo and `DENY_LIST_PUBKEY` do not exist; documented as Phase 2, fail-open |
 | **HTTP API** | **§22** | §11, §13, §21.6, §22.z, §22.w, §29.2, §31.8, I-029, I-044 | `openapi/pip-api-v2.2.yaml` | — | **Spec and OpenAPI disagree on 12 of 22 endpoints** (8 specified but absent, 4 present but unspecified, incl. `/p/{pid}/verify`). Not deployed. → Step 3 |
 | **Variants / ProductGroup** | **§25.1** | §3 (`parent_pid`), §6.1, §7.2, I-038–I-043 | — | — | — |
-| **Modules (optional extensions)** | **`modules/README.md`** | `prc/PRC-0005` (confidential), `prc/PRC-0006` (logistics), §25 (articles) | none written yet | — | Scaffold only: the decisions exist as PRCs, the module texts do not. A module NEVER changes the core and is always optional; a feed does not declare which modules it uses — that is visible from the fields present. Before designing anything "as a module", read `modules/README.md` first |
+| **Modules (optional extensions)** | **`modules/README.md`** | `prc/PRC-0005` (confidential), `prc/PRC-0006` (logistics) | `modules/articles/` (written) | `modules/articles/reference/artikul.py` self-check | Scaffold only: the decisions exist as PRCs, the module texts do not. A module NEVER changes the core and is always optional; a feed does not declare which modules it uses — that is visible from the fields present. Before designing anything "as a module", read `modules/README.md` first |
 
 **Reading a row.** "Normative" is what you implement. "Also mentioned" is what you must check for
 contradictions before you change anything. "Known conflicts" are already-diagnosed defects — do
