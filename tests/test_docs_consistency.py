@@ -180,6 +180,41 @@ def test_unlaunched_service_is_flagged() -> None:
         ok("every doc mentioning openpip.org marks it as Phase 2 / not launched")
 
 
+# ── 6. The FAQ answers the same questions in both languages ──────────────────
+def test_faq_language_parity() -> None:
+    """
+    The FAQ is bilingual, and the two halves drift: a topic gets added to one
+    language and quietly missing from the other. Three topics were absent from
+    both entirely until the 2026-08-04 audit — recurring maintenance, who holds
+    the key in a company, and what a public feed discloses — so they are pinned
+    here by name.
+    """
+    text = read("FAQ.md")
+    if not text or "🇬🇧" not in text:
+        ok("FAQ absent or not bilingual — skipped")
+        return
+    ua, en = text.split("🇬🇧", 1)
+
+    q = re.compile(r"^\*\*([^*]+\?)\*\*", re.M)
+    n_ua, n_en = len(q.findall(ua)), len(q.findall(en))
+    if n_ua != n_en:
+        fail(f"FAQ.md: {n_ua} questions in Ukrainian vs {n_en} in English — the halves have drifted")
+
+    required = {
+        "recurring maintenance": ("регулярно", "regularly"),
+        "key custody in a company": ("тримати приватний ключ", "hold the private key"),
+        "what a public feed discloses": ("буде публічним", "be public"),
+    }
+    for topic, (uk_marker, en_marker) in required.items():
+        if uk_marker not in ua:
+            fail(f"FAQ.md: topic '{topic}' missing from the Ukrainian half")
+        if en_marker not in en:
+            fail(f"FAQ.md: topic '{topic}' missing from the English half")
+
+    if not failures:
+        ok(f"FAQ covers the same {n_ua} questions in both languages")
+
+
 def main() -> int:
     print("─" * 60)
     print("  Documentation ↔ artefact consistency")
@@ -190,6 +225,7 @@ def main() -> int:
     test_pid_length_claims()
     test_pid_immutability_claim()
     test_unlaunched_service_is_flagged()
+    test_faq_language_parity()
 
     print("─" * 60)
     if failures:
