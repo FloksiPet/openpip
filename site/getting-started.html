@@ -158,7 +158,7 @@ footer a{color:var(--tx2)}
 
 <span class="c"># доказ володіння доменом:</span>
 <span class="b">dig TXT</span> _pip.yourdomain.com
-<span class="c"># → "pip1 pid=... pubkey=... nonce=..."</span></pre>
+<span class="c"># → "pip1 k=ed25519 pubkey=..."  (один запис на ключ, не на товар)</span></pre>
     </div>
     <div class="step"><div class="step-h"><div class="step-n">3</div><h3 data-i18n="machine.s3h">Верифікувати локально (без сервера)</h3></div>
       <p data-i18n="machine.s3p">Будь-яка система перевіряє справжність сама: 1) PID виводиться з pubkey+nonce; 2) Ed25519-підпис валідний; 3) feed_hash збігається; 4) ланцюг версій цілий. Специфікація + машиночитні артефакти:</p>

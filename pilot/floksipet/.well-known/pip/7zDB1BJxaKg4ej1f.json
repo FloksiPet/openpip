@@ -38,14 +38,14 @@
     "price_currency": "UAH"
   },
   "pip:pid": "7zDB1BJxaKg4ej1f",
-  "pip:prev_hash": "sha256:c859735ada182b686cf5d08342aa050f0fbfa2352290c78073817f1bf95c2ce6",
+  "pip:prev_hash": "sha256:7c90875e4413c1f73f2c95ee5015acc39af7cf5c129c5637bafa8258a9365065",
   "pip:product_nonce": "630790.2HCSY77",
   "pip:protocol_id": "pip/1.0/db8dc559",
   "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
-  "pip:seq": 2,
+  "pip:seq": 3,
   "pip:status": "active",
   "pip:vid": 1,
-  "pip:anchor_domain": "floksipet.com",
+  "brand_owner_id": "floksipet.com",
   "pip:roles": [
     "creator",
     "manufacturer"
@@ -65,7 +65,7 @@
     "google_product_category": "5029",
     "product_type": "Товари для тварин/Одяг для котів/Футболка"
   },
-  "pip:signature": "base64url:VyxD7GyIazCD15yPmZ5gP9CWp3pjPVxjOOlO_wfBUYCarwuwvuigJ64EXkflxteSjzQRApdOJy0Uq4MqAoXyBQ",
-  "pip:signed_at": "2026-08-04T04:22:17Z",
-  "pip:feed_hash": "sha256:7c90875e4413c1f73f2c95ee5015acc39af7cf5c129c5637bafa8258a9365065"
+  "pip:signature": "base64url:5UKYctJYTRNK0zD54m3weh182MucR2RsJJAvp4qTe3sPtLtryiHy573LPNGJ7dngij-8B4Gczb5Wh2uCjwEnDw",
+  "pip:signed_at": "2026-08-04T22:45:34Z",
+  "pip:feed_hash": "sha256:2d50c15ac8cb0869d576f5f1bc0988f2ceeb2b7ff7e7b72c20958b5d3e5d1416"
 }

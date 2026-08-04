@@ -2170,7 +2170,9 @@ const P={
   _buildReadme(products,pubB64u,feedUrl){
     const url=feedUrl||'https://yourdomain.ua/.well-known/pip/index.json';
     const list=products.map((p,i)=>`  ${i+1}. PID: ${p.pid}  |  nonce: "${p.nonce}"  |  ${p.name}`).join('\n');
-    const dns=products.map(p=>`_pip.yourdomain.ua  TXT  "pip1 pid=${p.pid} pubkey=${pubB64u} nonce=${p.nonce}"`).join('\n');
+    // §18.1: ONE record per key, not per product — it covers every PID this key signs.
+    const dnsKey=pubB64u.replace(/^base64url:/,'');
+    const dns=`_pip.yourdomain.ua  TXT  "pip1 k=ed25519 pubkey=${dnsKey}"`;
     const verify=products.map(p=>`https://openpip.org/verify/${p.pid}?pubkey=${pubB64u}&nonce=${encodeURIComponent(p.nonce)}`).join('\n');
     return`PIP Package — Product Identity Protocol v2.2
 Generated: ${new Date().toISOString()}

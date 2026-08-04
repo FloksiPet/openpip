@@ -84,7 +84,7 @@
         "txt_value": {
           "type": "string",
           "description": "Value present at the DNS TXT record at time of rotation.",
-          "examples": ["pip1 pid=2QMbLiwWmfnoLDHB pubkey=base64url:NEWKEY... nonce=product:001"]
+          "examples": ["pip1 k=ed25519 pubkey=O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"]
         },
         "verified_at": {
           "type": "string",

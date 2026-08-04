@@ -90,7 +90,14 @@ def verify_sig(pub_bytes: bytes, sig: bytes, canonical: str) -> bool:
 ```python
 from datetime import datetime, timezone
 
-def build_feed(products, seed_b64u, feed_url=None, roles=None, anchor_domain=None):
+def is_domain(boi):                       # §8.2 normative test
+    return ":" not in boi and "." in boi   # ':' → registry code/URL/IPv6; no '.' → handle
+
+def build_feed(products, seed_b64u, brand_owner_id, feed_url=None, roles=None, anchor_domain=None):
+    # brand_owner_id is a §9.1 MUST (§8.2 defines it). When it IS a domain it is also the
+    # anchor for the DNS check (§18.3), so pip:anchor_domain MUST NOT be sent as well
+    # (I-054). Pass anchor_domain only when brand_owner_id is not a domain, e.g.
+    # "EDRPOU:12345678". Both fields are signed — neither is in SIGNING_EXCLUDED.
     roles = roles or ['creator']
     priv  = Ed25519PrivateKey.from_private_bytes(b64u_decode(seed_b64u))
     pub   = priv.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
@@ -99,6 +106,9 @@ def build_feed(products, seed_b64u, feed_url=None, roles=None, anchor_domain=Non
     for prod in products:
         pid = derive_pid(pub_hex, prod['nonce'])
         sp = {
+            "brand_owner_id":    brand_owner_id,                       # §9.1 MUST — signed
+            **({"pip:anchor_domain": anchor_domain}
+               if anchor_domain and not is_domain(brand_owner_id) else {}),   # I-054
             "invariant":         prod.get('invariant', {}),
             **({"localized": prod['localized']} if prod.get('localized') else {}),
             **({"commerce":  prod['commerce']}  if prod.get('commerce')  else {}),  # signed MSRP §6.4
@@ -119,8 +129,7 @@ def build_feed(products, seed_b64u, feed_url=None, roles=None, anchor_domain=Non
              "pip:owner_pubkey": "base64url:" + pub_b64u, "pip:protocol_id": PROTOCOL_ID,
              "pip:roles": roles, "pip:generated_at": datetime.now(timezone.utc).isoformat(),
              "pip:feeds": records}                                    # §33 Variant C: "pip:feeds", NOT "products"
-    if anchor_domain: index["pip:anchor_domain"] = anchor_domain
-    return index
+    return index      # header is advisory only (I-058) — every fact is inside each signed feed
 ```
 
 `feed_hash` (for the hash chain / `pip:feed_hash`) is `"sha256:" + sha256(canonical_json(signed_payload))` —

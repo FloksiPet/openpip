@@ -79,13 +79,22 @@ const verify = (pubBytes, sigBytes, canonical) =>
 ## 5. Build a feed (signed payload = invariant + localized + commerce + pip: core)
 
 ```javascript
-export function buildFeed({ products, seedB64u, feedUrl, roles = ['creator'], anchorDomain }) {
+// §8.2 normative test: ':' → registry code/URL/IPv6; no '.' → handle.
+const isDomain = boi => !boi.includes(':') && boi.includes('.');
+
+// brand_owner_id is a §9.1 MUST. When it IS a domain it is also the anchor for the DNS
+// check (§18.3), so anchorDomain MUST NOT be sent as well (I-054) — pass it only when
+// brandOwnerId is not a domain, e.g. "EDRPOU:12345678". Both fields are signed.
+export function buildFeed({ products, seedB64u, brandOwnerId, feedUrl, roles = ['creator'], anchorDomain }) {
   const kp = keyPairFromSeed(seedB64u);
   let prevHash = GENESIS_HASH, seq = 1; const records = [];
 
   for (const prod of products) {
     const pid = derivePID(kp.pubkeyHex, prod.nonce);
     const signedPayload = {
+      "brand_owner_id":    brandOwnerId,                            // §9.1 MUST — signed
+      ...(anchorDomain && !isDomain(brandOwnerId)
+            ? { "pip:anchor_domain": anchorDomain } : {}),          // I-054
       "invariant":         prod.invariant || {},
       ...(prod.localized ? { "localized": prod.localized } : {}),
       ...(prod.commerce  ? { "commerce":  prod.commerce  } : {}),   // signed MSRP §6.4
@@ -107,8 +116,7 @@ export function buildFeed({ products, seedB64u, feedUrl, roles = ['creator'], an
     "pip:owner_pubkey": "base64url:" + kp.pubkey, "pip:protocol_id": PROTOCOL_ID,
     "pip:roles": roles, "pip:generated_at": new Date().toISOString(),
     "pip:feeds": records };                                         // §33 Variant C: "pip:feeds", NOT "products"
-  if (anchorDomain) indexJson["pip:anchor_domain"] = anchorDomain;
-  return indexJson;
+  return indexJson;   // header is advisory only (I-058) — every fact is inside each signed feed
 }
 ```
 

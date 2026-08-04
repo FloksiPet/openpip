@@ -92,13 +92,15 @@ Cryptography proves *“key K signed this”*. Binding *“K = FloksiPet”* is 
 under your domain. Add **one** DNS TXT record for the whole brand (your key owns every product under it):
 
 ```
-_pip.floksipet.com.  TXT  "pip1 brand=FloksiPet pid=* pubkey=A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA"
+_pip.floksipet.com.  TXT  "pip1 k=ed25519 pubkey=A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA"
 ```
-*(Per-product form, if you prefer one record per PID — test vector D.8:
-`"pip1 pid=EU9jNWKvVXz8xqGR pubkey=<pubkey> nonce=FLP0119203-S"`.)*
+*(One record per KEY — there is no per-product form. Product authorship is already proved by
+the feed signature; DNS only answers “does this key belong to this domain” (§18.1).)*
 
 Alternatively (or in addition) publish the key at `https://floksipet.com/.well-known/pip-pubkey.json`.
-The feed already carries `pip:anchor_domain: "floksipet.com"`, declaring which domain to check.
+The feed carries `brand_owner_id: "floksipet.com"` — since that value IS a domain, it is itself
+the anchor telling a verifier which domain to check (§8.2, §18.3). No separate
+`pip:anchor_domain` is emitted: the same fact in two signed places is forbidden by I-054.
 Once DNS (or `.well-known`) matches the key in the feed → **Access Level 2 (domain-verified)**.
 
 ## Step 5 — Hand it to a dealer; the dealer verifies

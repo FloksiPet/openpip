@@ -30,14 +30,14 @@
     }
   },
   "pip:pid": "DB1d4UpdMyJyLXBZ",
-  "pip:prev_hash": "sha256:87d097351aaedd01741f9f6d8a620714bcbbddc50cd6e90a8646e16598307cea",
+  "pip:prev_hash": "sha256:d6d64de8dc271bd5619f3422e127ffc44f8713be4cacc1b25d54a8d34a57a844",
   "pip:product_nonce": "630790.1JN411V",
   "pip:protocol_id": "pip/1.0/db8dc559",
   "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
-  "pip:seq": 2,
+  "pip:seq": 3,
   "pip:status": "active",
   "pip:vid": 1,
-  "pip:anchor_domain": "floksipet.com",
+  "brand_owner_id": "floksipet.com",
   "pip:roles": [
     "creator",
     "manufacturer"
@@ -55,7 +55,7 @@
     "google_product_category": "5029",
     "product_type": "Товари для тварин/Одяг для котів/Халат"
   },
-  "pip:signature": "base64url:9UPOFZsjEw83qbZJbZ1iUoT13jHgIG-Cm8qT8HBq-ollMmA1GY_lrTjnu3TKaTiFpFqFhNr1vYF2QFvzY-7zDQ",
-  "pip:signed_at": "2026-08-04T04:22:17Z",
-  "pip:feed_hash": "sha256:d6d64de8dc271bd5619f3422e127ffc44f8713be4cacc1b25d54a8d34a57a844"
+  "pip:signature": "base64url:MEwhbUgu02Yy1LpIBTTBKjLVwhQQrTDvhFmUHeqm30VcU4bN64kk4RB1j9Me5OAjjIQJvdwZ_uP-dx07OcCGCQ",
+  "pip:signed_at": "2026-08-04T22:45:34Z",
+  "pip:feed_hash": "sha256:834ed90f6e76bf86e3dd86676831b70c959ff6f268a87eb05f079ca3c969c2fa"
 }

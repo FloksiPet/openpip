@@ -36,14 +36,14 @@
     "price_currency": "UAH"
   },
   "pip:pid": "626iFHzALeQNn3YF",
-  "pip:prev_hash": "sha256:294349c701f5e23d1291526e6b33e0ea46b119a87fadbecab607a06ca6112391",
+  "pip:prev_hash": "sha256:7afc7bc0d8ebd1cd9adedababc26ddf2757210d85492e2d342ac23210e457d65",
   "pip:product_nonce": "630790.R2QTXBZ",
   "pip:protocol_id": "pip/1.0/db8dc559",
   "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
-  "pip:seq": 2,
+  "pip:seq": 3,
   "pip:status": "active",
   "pip:vid": 1,
-  "pip:anchor_domain": "floksipet.com",
+  "brand_owner_id": "floksipet.com",
   "pip:roles": [
     "creator",
     "manufacturer"
@@ -63,7 +63,7 @@
     "google_product_category": "5029",
     "product_type": "Товари для тварин/Одяг для котів/Панама"
   },
-  "pip:signature": "base64url:xPtB4440Zkm-DsbBLVcIE1vSyTXG3cevoiYmPtzUvYrNh7ei5W41J6nt-zJ6cEvqys4vVJVbT4YgZaCwo0dMDg",
-  "pip:signed_at": "2026-08-04T04:22:17Z",
-  "pip:feed_hash": "sha256:7afc7bc0d8ebd1cd9adedababc26ddf2757210d85492e2d342ac23210e457d65"
+  "pip:signature": "base64url:dc4T0rgFvHK-mYAa35_yUVfLpHGUSNXri4l3YpgMHRgUDiifoJDyuAi6Wo65EGzMuQa-eZjzULeLU4pVfgvRAw",
+  "pip:signed_at": "2026-08-04T22:45:34Z",
+  "pip:feed_hash": "sha256:144b82cbe470376e93830942bf77bdddd1a2b2b2910aea1043906001eafda860"
 }

@@ -34,14 +34,14 @@
     "price_currency": "UAH"
   },
   "pip:pid": "6XHzPFnSE2ZAL3Zk",
-  "pip:prev_hash": "sha256:a3f2e996bfbbc1f4baa4cee2f7ad5dbe77b866744a19b23588c5644b6cc7c1d1",
+  "pip:prev_hash": "sha256:a745433a7d98581685012e64bed4d0de301133d26505a6b014fbd3ac9132d7b6",
   "pip:product_nonce": "630790.M7N782X",
   "pip:protocol_id": "pip/1.0/db8dc559",
   "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
-  "pip:seq": 2,
+  "pip:seq": 3,
   "pip:status": "active",
   "pip:vid": 1,
-  "pip:anchor_domain": "floksipet.com",
+  "brand_owner_id": "floksipet.com",
   "pip:roles": [
     "creator",
     "manufacturer"
@@ -61,7 +61,7 @@
     "google_product_category": "5029",
     "product_type": "Товари для тварин/Одяг для котів/Піжама"
   },
-  "pip:signature": "base64url:ghv_ovUP-AjXfFdmfNCfx_ZbgjOwCVvbXxxtkmxF8NEBINLdAmhPFE80cMF8nrpcJJyX3dSLnq7kmC3peUipCw",
-  "pip:signed_at": "2026-08-04T04:22:17Z",
-  "pip:feed_hash": "sha256:a745433a7d98581685012e64bed4d0de301133d26505a6b014fbd3ac9132d7b6"
+  "pip:signature": "base64url:aqjPHEmjyVMkuB67YD4gafc9raCa125j5sZcEXinVhnoY-WIWSvA_Hg_0v-hHBSWbj8JQPfLaxGmOEctxuAyBA",
+  "pip:signed_at": "2026-08-04T22:45:34Z",
+  "pip:feed_hash": "sha256:a81ecbd15c9bec9999c66b098810792c5aad27e3f67916c0425b3eb4ba73678f"
 }

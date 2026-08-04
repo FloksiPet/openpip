@@ -87,7 +87,14 @@ def verify_record(rec: dict) -> list[str]:
 
 def main():
     ap = argparse.ArgumentParser(description="Verify FloksiPet PIP bundle")
-    ap.add_argument("--feed", default=os.path.join(HERE, ".well-known", "pip", "index.json"))
+    # The catalogue lives in bundle.json (§33 Variant C). index.json is a §34
+    # discovery_index — a list of PID strings with no feeds in it — so pointing here
+    # at index.json silently verified nothing at all. Older layouts did put the
+    # bundle at index.json, so fall back to it rather than fail on a historic tree.
+    default_feed = os.path.join(HERE, ".well-known", "pip", "bundle.json")
+    if not os.path.exists(default_feed):
+        default_feed = os.path.join(HERE, ".well-known", "pip", "index.json")
+    ap.add_argument("--feed", default=default_feed)
     args = ap.parse_args()
 
     if not os.path.exists(args.feed):
@@ -100,6 +107,14 @@ def main():
         sys.exit(1)
 
     feeds = bundle.get("pip:feeds") or bundle.get("products") or []
+    if not feeds:
+        # Verifying nothing is not a pass. Reporting "ALL 0 products verified" as
+        # success is how a broken path hides for months.
+        print(f"❌ No feeds in {os.path.relpath(args.feed)} "
+              f"(pip:feed_type={bundle.get('pip:feed_type')!r}). "
+              f"A §34 discovery_index holds PID strings, not signed feeds — "
+              f"point --feed at the bundle.")
+        sys.exit(2)
     print(f"🔍 Verifying {len(feeds)} products in {os.path.relpath(args.feed)}\n")
 
     failures = 0

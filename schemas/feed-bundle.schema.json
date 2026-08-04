@@ -13,7 +13,10 @@
   "properties": {
     "pip:feed_type": {
       "description": "`bundle` — every feed inside is signed by pip:owner_pubkey (I-051). `aggregate` — feeds may come from different owners, each verified independently; I-051 does not apply (proposed by PRC-0003).",
-      "enum": ["bundle", "aggregate"]
+      "enum": [
+        "bundle",
+        "aggregate"
+      ]
     },
     "pip:feed_version": {
       "type": "string",
@@ -30,15 +33,31 @@
       "description": "Ed25519 public key of the bundle owner. For `bundle`, every feed's pip:pubkey MUST equal this (I-051)."
     },
     "pip:anchor_domain": {
-      "description": "Informational at bundle level ONLY. It is NOT covered by any signature here, so a verifier MUST NOT derive ownership from it — take the value from inside each signed feed instead (PRC-0003, I-055). Kept for human readability and backwards compatibility.",
+      "description": "Informational at bundle level ONLY. The header is never authoritative (I-058): its values MAY be used solely as a constraint to test signed data against, never as a source of fact. The anchor domain is brand_owner_id when that IS a domain (§8.2, §18.3); pip:anchor_domain appears inside a signed feed only when brand_owner_id is not a domain (I-054).",
       "oneOf": [
-        { "type": "string", "format": "hostname" },
-        { "type": "array", "items": { "type": "string", "format": "hostname" }, "minItems": 1 }
+        {
+          "type": "string",
+          "format": "hostname"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "hostname"
+          },
+          "minItems": 1
+        }
       ]
     },
     "pip:roles": {
       "type": "array",
-      "items": { "enum": ["creator", "manufacturer", "dealer"] },
+      "items": {
+        "enum": [
+          "creator",
+          "manufacturer",
+          "dealer"
+        ]
+      },
       "description": "Unsigned transport metadata (§23.3 SIGNING_EXCLUDED)."
     },
     "pip:generated_at": {
@@ -49,33 +68,45 @@
       "type": "array",
       "minItems": 1,
       "description": "Each element is a complete, independently signed feed (I-049). Adding products appends genesis records; it does NOT chain one product into the next — the hash chain links versions of the SAME pid over time (§23.5).",
-      "items": { "$ref": "https://openpip.org/schemas/signed-feed.schema.json" }
+      "items": {
+        "$ref": "https://openpip.org/schemas/signed-feed.schema.json"
+      }
     }
   },
   "additionalProperties": true,
-
   "allOf": [
     {
-      "if": { "properties": { "pip:feed_type": { "const": "bundle" } }, "required": ["pip:feed_type"] },
+      "if": {
+        "properties": {
+          "pip:feed_type": {
+            "const": "bundle"
+          }
+        },
+        "required": [
+          "pip:feed_type"
+        ]
+      },
       "then": {
         "description": "I-051 — a single-owner bundle. Every feed must carry the owner's key. A mismatch means the feed MUST be ignored by an index. JSON Schema cannot express 'equals a sibling value', so this is enforced by scripts/validate-feed.py, not here.",
-        "required": ["pip:owner_pubkey"]
+        "required": [
+          "pip:owner_pubkey"
+        ]
       }
     }
   ],
-
   "examples": [
     {
       "pip:feed_version": "2.2",
       "pip:feed_type": "bundle",
       "pip:owner_pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
       "pip:protocol_id": "pip/1.0/db8dc559",
-      "pip:roles": ["creator", "manufacturer"],
-      "pip:anchor_domain": "floksipet.com",
+      "pip:roles": [
+        "creator",
+        "manufacturer"
+      ],
       "pip:generated_at": "2026-08-04T00:00:00Z",
       "pip:feeds": [
         {
-          "pip:anchor_domain": "floksipet.com",
           "pip:pid": "5xcJLpHK3zUgNkT6",
           "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
           "pip:product_nonce": "product:001",
@@ -88,7 +119,10 @@
           "pip:signed_at": "2026-08-04T00:00:00Z",
           "pip:feed_hash": "sha256:…",
           "pip:feed_url": "https://floksipet.com/.well-known/pip/index.json",
-          "invariant": { "weight_g": 180 }
+          "invariant": {
+            "weight_g": 180
+          },
+          "brand_owner_id": "floksipet.com"
         }
       ]
     }

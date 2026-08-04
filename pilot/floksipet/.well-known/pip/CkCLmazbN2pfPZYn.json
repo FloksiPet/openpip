@@ -38,14 +38,14 @@
     "price_currency": "UAH"
   },
   "pip:pid": "CkCLmazbN2pfPZYn",
-  "pip:prev_hash": "sha256:7b85f60f23c988f5cb81e581364911d970d14033fcc9231a51cdfa35c0e90b06",
+  "pip:prev_hash": "sha256:c9fa7b817def4488e699333f00eba66eca8b487d75dece1a45701ccf65650a33",
   "pip:product_nonce": "630790.2PA8IKQ",
   "pip:protocol_id": "pip/1.0/db8dc559",
   "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
-  "pip:seq": 2,
+  "pip:seq": 3,
   "pip:status": "active",
   "pip:vid": 1,
-  "pip:anchor_domain": "floksipet.com",
+  "brand_owner_id": "floksipet.com",
   "pip:roles": [
     "creator",
     "manufacturer"
@@ -65,7 +65,7 @@
     "google_product_category": "5029",
     "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
   },
-  "pip:signature": "base64url:io2e7jguTAtgfP83ffK_DH7sQbB52Fjan7RA3CFVNJPtWyxoHuREZLYPUCZDGA-BZ36xTQC_ImJ-npX41UaMBg",
-  "pip:signed_at": "2026-08-04T04:22:17Z",
-  "pip:feed_hash": "sha256:c9fa7b817def4488e699333f00eba66eca8b487d75dece1a45701ccf65650a33"
+  "pip:signature": "base64url:a7M7u9JikgzP_40v9fsnGHNibkaSGg-IdU5Utr83avUC_4NSPPvFzg3bo4fhh8rQ4QxFTtpVXam7VEmEArX9BQ",
+  "pip:signed_at": "2026-08-04T22:45:34Z",
+  "pip:feed_hash": "sha256:d155799ac477c80cfebd4687026caecf1669a0224bba526845b7c36eb1726424"
 }

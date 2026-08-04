@@ -52,7 +52,7 @@ feed_hash = "sha256:" + SHA256( canonical_json(signed_payload) )
 canonical_json = RFC 8785 (keys sorted, no whitespace, Unicode not escaped).
 
 **Trust / ownership:** cryptography proves "key K signed this". "K = the real brand" is proven by the
-**key↔domain binding** (`pip:anchor_domain`, DNS TXT) + reputation. A PID is *evidence*, not a new
+**key↔domain binding** (`brand_owner_id` when it is a domain, DNS TXT — §18.3) + reputation. A PID is *evidence*, not a new
 legal right; disputes → trademark/court.
 
 ## 3. Where to go by task (task → file)
@@ -97,7 +97,13 @@ openapi/pip-api-v2.2.yaml             HTTP API
 contexts/pip/v2.json                  JSON-LD context (Schema.org)
 test-vectors/pip-test-vectors.json    reference PIDs/feed_hash/signatures
 scripts/*.py                          CLI: generate-pid, sign-feed, validate-feed, publish-feed, index-snapshot, verify-deny-list
-pilot/floksipet/                      producer pilot: build.{py,php} + verify.{py,php} (XML feed OR CSV → signed bundle), GUIDE.md/DEALER.md, sample-catalog.csv, .well-known/pip/index.json (real key; private.key gitignored)
+pilot/floksipet/                      producer pilot (real key; private.key gitignored)
+  build.{py,php} verify.{py,php}      XML/CSV catalogue → signed feeds; verify.py checks the published set
+  split-bundle.py                     bundle → one {pid}.json per product + signed pointer index
+  resign-brand-owner-id.py            one-off: emit brand_owner_id, drop pip:anchor_domain (I-054)
+  .well-known/pip/index.json          §34 discovery_index (pid + feed_hash + seq), signed
+  .well-known/pip/bundle.json         §33 Variant C — whole catalogue, for bulk sync
+  .well-known/pip/{pid}.json          §33 Variant A — one signed feed per product (661)
 site/
   pip-studio.html                     manufacturer: keys + signed feed + ZIP/CSV (entry tool)
   openpip-dealer.html                 dealer: verify feed, MSRP baseline, markup, subscribe to updates
@@ -189,16 +195,16 @@ place listed for it.
 | **Canonical JSON** | **§23.3** (RFC 8785) | §6.6, §12, §23.1, §23.4–23.5, I-020, A.5, D.3 | `pip_core.canonical_json` | D.3 | — |
 | **Signature / signing_payload** | **§23.3** | §5.2, §15.1, §23.2, §23.4, I-019, I-047, I-052 | `pip_core.signing_payload`, `scripts/sign-feed.py` | D.4 | — |
 | **feed_hash / hash chain** | **§23.5** | §6.6, §13.1, §23.2–23.4, I-021, D.4, D.5 | `pip_core.compute_feed_hash` | D.4, D.5 | — |
-| **DNS TXT record** | **§18** *(to become the single source — see PRC-0003)* | §2.2, §16.2, §17.2, §17.3, §18.1, §34.1, ADR-R03, I-030, A.4, D.8 | `scripts/generate-pid.py`, `site/pip-studio.html`, `pilot/floksipet/GUIDE.md` | A.4, D.8 | **3 incompatible formats.** A.4/D.8 use `pid`+`nonce`+raw pubkey; the generator adds a `base64url:` prefix; the live `_pip.floksipet.com` uses `pubkey`+`domain` and has neither `pid` nor `nonce`. §22 accepts the prefix, D.4b does not. → PRC-0003 |
-| **`pip:anchor_domain`** | **nowhere** | §13.1 only (marked "reference, not MUST") | `pilot/floksipet/build.py` (bundle header) | — | **Not normative, and not signed.** It sits in the unsigned bundle header, so the key↔domain binding is forgeable while the feeds stay valid. → PRC-0003 |
-| **Product QR** | **does not exist** | §4.3 mentions QR as a carrier medium, no format | `site/openpip-dealer.html` (working convention, marked non-normative) | — | **The buyer-facing QR is unspecified.** §19.5 is the *shipping label*, not the product. → PRC-0003 |
+| **DNS TXT record** | **§18.1** | §2.2, §16.2, §17.2, §17.3, §18.1, §34.1, ADR-R03, I-030, A.4, D.8 | `scripts/generate-pid.py`, `site/pip-studio.html`, `pilot/floksipet/GUIDE.md` | A.4, D.8 | **RESOLVED (PRC-0003).** One form: `pip1 k=ed25519 pubkey=<raw base64url>` — one record per KEY, never per product. §16.2/§17.3/§34.1/ADR-R03/A.4/D.8 now reference §18.1 instead of restating it. The `base64url:` prefix is forbidden in DNS and accepted in `?pubkey=` (§22 ↔ I-036/D.4b reconciled). Live record already matches. Test vectors `D.8` still assert the OLD form and have no runner — see the harness waiver. |
+| **Anchor domain (key↔domain)** | **§18.3** | §6.2, §8.2, §16.2, §17.3, I-054–I-056, §30.2 | `pilot/floksipet/build.py`, `scripts/validate-feed.py` (S15–S17) | E-none yet | **RESOLVED (PRC-0003).** The anchor IS `brand_owner_id` when that value is a domain (§8.2 `is_domain` test); `pip:anchor_domain` exists ONLY for the non-domain case and MUST NOT be sent alongside (I-054). Direction is always feed → domain → DNS (I-056); never infer the owner from where the file was found. Container headers are advisory (I-058). |
+| **Product QR** | **does not exist** | §4.3 mentions QR as a carrier medium, no format | `site/openpip-dealer.html` (working convention, marked non-normative) | — | **The buyer-facing QR is unspecified.** §19.5 is the *shipping label*, not the product. **No PRC covers this** — PRC-0003 is key↔domain binding and mentions QR zero times. Needs an owner before anyone invents a format. |
 | **Shipping QR / LPN** | **§19.2, §19.5** | §3, §9.4, §19.1–19.4, ADR-018, I-003, I-006, I-015, App. B, D.7 | `registry/carriers.json` | D.7 | **LPN means two things**: "physical unit" (§3, §19.1) vs "shipment" (GLOSSARY, `{CARRIER}-{WAYBILL}`). App. B `inventory_items.lpn NOT NULL` contradicts §19.3 ("no LPN before dispatch"). Multiple items per parcel break `UNIQUE`. → Step 4 |
 | **Carrier registry** | **`registry/carriers.json`** | §19.3, §20, App. B, `/api/v1/carrier/{prefix}` | `registry/carriers.json` (11 carriers) | — | §20 SQL and the JSON disagree on nearly every field name and type (`prefix`/`code`, `carrier_name`/`name` object, `api_endpoint` URL / `api_available` bool). §20 says the file "will become" open — it already is. → Step 4 |
-| **Feed file structure** | **§33** | §21.1, §34.1, I-049, I-051 | `pilot/*/build.py`, `scripts/validate-feed.py`, `site/pip-studio.html` | `test-vectors/golden-bundle.json` | **`index.json` means two things.** §34 defines it as a `discovery_index` (list of PID strings) and I-050 tells crawlers to read that path; the studio and the pilot publish a §33 Variant C `bundle` there. `schemas/discovery-index.schema.json` describes a third thing entirely (an index operator's crawl record). → Step 4 |
-| **Mixed-owner feeds** | **forbidden by I-051** | §33, §34.2 | `scripts/validate-feed.py` (enforces it) | — | I-051 requires one signing key per bundle, which blocks marketplace/aggregator feeds. → PRC-0003 proposes a separate `aggregate` type |
+| **Feed file structure** | **§33** | §21.1, §34.1, I-049, I-051 | `pilot/*/build.py`, `scripts/validate-feed.py`, `site/pip-studio.html` | `test-vectors/golden-bundle.json` | **Partly resolved.** The pilot now publishes correctly: `index.json` = §34 `discovery_index`, `bundle.json` = §33 Variant C, one `{pid}.json` per product (§33 Variant A) — see `split-bundle.py`. **Still open:** `site/pip-studio.html` writes a `bundle` to `index.json` (the §34 collision), and `schemas/discovery-index.schema.json` describes a third thing entirely (an index operator's crawl record, not a publisher's index) — the name collides with §34. |
+| **Mixed-owner feeds** | **forbidden by I-051** | §33, §34.2 | `scripts/validate-feed.py` (enforces it) | — | **RESOLVED (PRC-0003).** §33 Variant D `aggregate` simply omits `pip:owner_pubkey`; I-051 applies only where an owner IS declared, so it needed no weakening (I-057). |
 | **Web Trust** | **§16.3** | 27 places — §1, §2.1, §4.5, §6.2, §8.2, §16.\*, §17.1, §24.1, §24.5, ADR-R02, ADR-021, ADR-023, I-018, I-033, I-035, §29.2, App. B | not implemented | — | Weights are `1.0-alpha` (OPEN-1). ≥60% of the score requires owning a domain, which works against small producers — see ROADMAP RM-4 |
 | **Access Level** | **§17.2** | §16.5, §17.1, §17.3, §24.2–24.3, ADR-021, I-030, §29.2, §30.2, App. B | not implemented | — | §17.3 says verification is free but "may be paid" — the FAQ must not promise otherwise |
-| **Ownership roles** | **§8.2** | §8.3–8.5, §9, ADR-016, I-005, I-031, App. B | — | — | `manufacturer_id` is an unverifiable self-declaration until Challenge (§29) has an index |
+| **Ownership roles** | **§8.2** | §8.3–8.5, §9, ADR-016, I-005, I-031, App. B | — | — | `brand_owner_id` is now required by the schema and checked by `validate-feed.py` (S15–S17) and is signed in every pilot feed. `manufacturer_id` / `registered_by` are declared in the schema but optional per §9.1 and still absent from published feeds; `manufacturer_id` also stays an unverifiable self-declaration until Challenge (§29) has an index. |
 | **Dealer listing** | **§10** | §6.3, §9.2–9.4, §14, ADR-017, I-025, I-026, I-034 | `schemas/dealer-listing.schema.json`, `site/openpip-dealer.html` | — | — |
 | **MSRP / `commerce`** | **§6.4** | §5.2, §6.3, §9.2, §23.3, I-052 | `pilot/*/build.py` | — | — |
 | **Lifecycle states** | **§32.1–32.3** | §31.3, §32.4, I-047, I-048, App. B, E.2 | `scripts/validate-feed.py` | E.2 | Do not confuse `pip:status` (lowercase, signed) with `product_versions.state` (uppercase, DB-only) — §32.4 |

@@ -34,14 +34,14 @@
     "price_currency": "UAH"
   },
   "pip:pid": "6Q4TBTSp1UvMDm5H",
-  "pip:prev_hash": "sha256:0bdc1790e0fddac01a31feecdb9486f19db6d42c3b41bdbaa86cfad2d9086b09",
+  "pip:prev_hash": "sha256:6505bc2aa6dfb551b5f5525812961639ca18f8aa99477f5a5d372e2a0df482f6",
   "pip:product_nonce": "630790.1ZTLC1Y",
   "pip:protocol_id": "pip/1.0/db8dc559",
   "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
-  "pip:seq": 2,
+  "pip:seq": 3,
   "pip:status": "active",
   "pip:vid": 1,
-  "pip:anchor_domain": "floksipet.com",
+  "brand_owner_id": "floksipet.com",
   "pip:roles": [
     "creator",
     "manufacturer"
@@ -61,7 +61,7 @@
     "google_product_category": "5029",
     "product_type": "Товари для тварин/Одяг для котів/Худі"
   },
-  "pip:signature": "base64url:c8uTpuQAagdgomKrEpzhfK0vk1Bvd0R1JcCQquYwZNORlAVyYnG9u2MqMEkZeUpM6M28FBh78gl8NbL4leEIAw",
-  "pip:signed_at": "2026-08-04T04:22:17Z",
-  "pip:feed_hash": "sha256:6505bc2aa6dfb551b5f5525812961639ca18f8aa99477f5a5d372e2a0df482f6"
+  "pip:signature": "base64url:8nxiAq8Kak5lI-33n-109fvkKDff7OKzAitdjvQ5E8o_I1erSqW8Iw0mkIsBI_5WsPWa79FF0FSwGdV8HA7_Aw",
+  "pip:signed_at": "2026-08-04T22:45:34Z",
+  "pip:feed_hash": "sha256:b3a97410907a30ea5adf9049496b6d9d4d3e4c42141954d6fa021079e0c14eaa"
 }

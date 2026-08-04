@@ -45,7 +45,8 @@
   → ПЕРЕВІРЕНО: MD5 живого файлу на сайті == MD5 локального (curl + md5sum, збіглись).
   → `python3 verify.py` (у тій же папці) = `✅ ALL 661 products verified`.
 - **DNS TXT-запис додано** (Access Level 2, домен↔ключ):
-  `_pip.floksipet.com TXT "pip1 pubkey=base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA domain=floksipet.com"`
+  `_pip.floksipet.com TXT "pip1 k=ed25519 pubkey=A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA"`
+  (канонічна форма §18.1: один запис на ключ; без префікса `base64url:` і без `domain=`)
   Поширення DNS в процесі (нормально: різні резолвери бачать TXT у різний час, то з'являється
   то зникає — це очікувано, не баг, само вирівняється).
 - **Автоматичного /register/challenge процесу від openpip.org НЕ існує** (ROADMAP.md незакрита

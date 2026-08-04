@@ -19,7 +19,8 @@
     "pip:signed_at",
     "pip:feed_hash",
     "pip:feed_url",
-    "invariant"
+    "invariant",
+    "brand_owner_id"
   ],
 
   "additionalProperties": true,
@@ -135,6 +136,26 @@
       "type": "string",
       "description": "Previous owner pubkey. Present only on the first feed after a completed Voluntary Ownership Transfer (Section 31). Archived record.",
       "pattern": "^(base64url:[A-Za-z0-9_-]{43}={0,1}|[0-9a-f]{64})$"
+    },
+
+    "brand_owner_id": {
+      "type": "string",
+      "description": "Who holds the brand / IP rights (spec 8.2). Stable, human-readable identifier: a domain ('maria-studio.ua'), a registry code ('EDRPOU:12345678', 'GS1:...') or an index handle ('maria_studio'). NOT a key — control is proven separately by pip:pubkey + verify(). Signed: it is not in SIGNING_EXCLUDED. Required by spec 9.1. When the value is a domain it is also what locates the DNS TXT record for brand verification (spec 18.1).",
+      "maxLength": 64,
+      "minLength": 1,
+      "examples": ["maria-studio.ua", "floksipet.com", "EDRPOU:12345678"]
+    },
+
+    "manufacturer_id": {
+      "type": "string",
+      "description": "Who physically manufactures the product (spec 8.2). Optional: a self-declaration until confirmed via Challenge (spec 29). MAY differ from brand_owner_id (spec 8.4).",
+      "maxLength": 64
+    },
+
+    "registered_by": {
+      "type": "string",
+      "description": "Who first registered this PID (spec 8.2). Assigned by the system, immutable after first registration (I-005). Grants no signing right if brand_owner_id differs (I-031).",
+      "maxLength": 64
     },
 
     "invariant": {

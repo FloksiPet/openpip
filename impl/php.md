@@ -86,7 +86,16 @@ function generateKeypair(): array {
 // pid (seq=1) MUST мати pip:prev_hash = GENESIS") and §23.4 step 5 (stored_feed_hash[pid][seq-1]
 // — keyed by pid, not by bundle position). Matches reference/python/pip_core.py validate_genesis()
 // and pilot/floksipet/build.py (sign_product: "every bundle member is independently a genesis feed").
-function buildFeed(array $products, string $seedB64u, array $roles = ['creator'],
+// §8.2 normative test: ':' → registry code/URL/IPv6; no '.' → handle.
+function isDomain(string $boi): bool {
+    return strpos($boi, ':') === false && strpos($boi, '.') !== false;
+}
+
+// $brandOwnerId is a §9.1 MUST. When it IS a domain it is also the anchor for the DNS check
+// (§18.3), so $anchorDomain MUST NOT be sent as well (I-054) — pass it only when
+// $brandOwnerId is not a domain, e.g. "EDRPOU:12345678". Both fields are signed.
+function buildFeed(array $products, string $seedB64u, string $brandOwnerId,
+                   array $roles = ['creator'],
                    string $feedUrl = '', string $anchorDomain = ''): array {
     $kp      = sodium_crypto_sign_seed_keypair(b64uDecode($seedB64u));
     $priv    = sodium_crypto_sign_secretkey($kp);
@@ -109,6 +118,10 @@ function buildFeed(array $products, string $seedB64u, array $roles = ['creator']
             'pip:status'        => 'active',
             'pip:vid'           => 1,
         ];
+        $sp['brand_owner_id'] = $brandOwnerId;                                 // §9.1 MUST — signed
+        // I-054: when brand_owner_id IS a domain it is already the anchor (§18.3),
+        // so pip:anchor_domain MUST NOT be sent as well.
+        if ($anchorDomain && !isDomain($brandOwnerId)) $sp['pip:anchor_domain'] = $anchorDomain;
         if (!empty($prod['localized'])) $sp['localized'] = $prod['localized']; // signed text/media
         if (!empty($prod['commerce']))  $sp['commerce']  = $prod['commerce'];  // signed MSRP (§6.4)
         $canonical = canonicalJson($sp);
@@ -133,8 +146,7 @@ function buildFeed(array $products, string $seedB64u, array $roles = ['creator']
         'pip:generated_at' => gmdate('Y-m-d\TH:i:s\Z'),
         'pip:feeds'        => $records,   // §33 Variant C: "pip:feeds", NOT "products"
     ];
-    if ($anchorDomain) $index['pip:anchor_domain'] = $anchorDomain;
-    return $index;
+    return $index;   // header is advisory only (I-058) — every fact is inside each signed feed
 }
 
 // ── Verify a feed ─────────────────────────────────────────────────

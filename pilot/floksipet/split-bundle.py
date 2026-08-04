@@ -69,7 +69,12 @@ except ImportError:
     sys.exit("needs: pip install cryptography")
 
 WELLKNOWN = HERE / ".well-known" / "pip"
-SOURCE = WELLKNOWN / "index.json"
+# The catalogue is bundle.json (§33 Variant C). Historically it sat at index.json, and
+# this script is what moved it — so reading index.json meant the script could not be run
+# twice: after the first pass that path holds a §34 discovery_index with no feeds in it.
+SOURCE = WELLKNOWN / "bundle.json"
+if not SOURCE.exists():
+    SOURCE = WELLKNOWN / "index.json"
 KEYFILE = HERE / "pip" / "keys" / "private.key"
 BASE_URL = "https://floksipet.com/.well-known/pip/"
 
@@ -81,6 +86,21 @@ def b64u_decode(s: str) -> bytes:
 
 def b64u(b: bytes) -> str:
     return base64.urlsafe_b64encode(b).decode().rstrip("=")
+
+
+def anchor_domain_of(bundle: dict) -> str:
+    """Anchor domain per §18.3, taken from the SIGNED part of the first feed.
+
+    brand_owner_id when that value is a domain (§8.2 is_domain), else
+    pip:anchor_domain (I-054). Never the unsigned header (I-055, I-058).
+    """
+    for feed in bundle.get("pip:feeds", []):
+        boi = str(feed.get("brand_owner_id", ""))
+        if ":" not in boi and "." in boi:
+            return boi
+        if feed.get("pip:anchor_domain"):
+            return str(feed["pip:anchor_domain"])
+    return ""
 
 
 def main() -> int:
@@ -122,7 +142,7 @@ def main() -> int:
     # is the extension PRC-0004 proposes.
     index = {
         "pip:feed_type": "discovery_index",
-        "pip:domain": bundle.get("pip:anchor_domain", ""),
+        "pip:domain": anchor_domain_of(bundle),   # §18.3 — from the SIGNED part
         "pip:pubkey": owner,
         "pip:protocol_id": bundle["pip:protocol_id"],
         "pip:feed_base_url": BASE_URL,
@@ -180,16 +200,22 @@ def main() -> int:
         print("\ndry run — nothing written. Re-run with --write.")
         return 0
 
-    shutil.copy2(SOURCE, WELLKNOWN / "bundle.json")
+    # Explicit destinations. Earlier this wrote the index back to SOURCE, which was
+    # safe only while SOURCE was index.json; once the catalogue moved to bundle.json
+    # that same line would have overwritten the catalogue with its own index.
+    bundle_out = WELLKNOWN / "bundle.json"
+    index_out = WELLKNOWN / "index.json"
+    if SOURCE.resolve() != bundle_out.resolve():
+        shutil.copy2(SOURCE, bundle_out)
     for pid, f in per_product.items():
         (WELLKNOWN / f"{pid}.json").write_text(
             json.dumps(f, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
-    SOURCE.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    index_out.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"\nwritten to {WELLKNOWN.relative_to(REPO)}/")
-    print(f"  index.json    {SOURCE.stat().st_size:,} b   (pointer index)")
-    print(f"  bundle.json   {(WELLKNOWN/'bundle.json').stat().st_size:,} b")
+    print(f"  index.json    {index_out.stat().st_size:,} b   (pointer index)")
+    print(f"  bundle.json   {bundle_out.stat().st_size:,} b")
     print(f"  {n} product files")
     return 0
 

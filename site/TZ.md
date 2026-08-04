@@ -309,7 +309,7 @@ pip register \
 
 Крок 4: Додай DNS TXT (для Web Trust +0.35)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-_pip.yourdomain.com  TXT  "pip1 pid=5xcJLpHK3zUgNkT6 pubkey=O2onvM62... nonce=my-first-product-2026"
+_pip.yourdomain.com  TXT  "pip1 k=ed25519 pubkey=O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"
 
 Крок 5: Повідом індекс
 ━━━━━━━━━━━━━━━━━━━━━

@@ -148,7 +148,15 @@ type Product struct {
 	Offers    map[string]interface{} // dealer offer — UNSIGNED (§6.3/§10)
 }
 
-func BuildFeed(kp KeyPair, products []Product, roles []string, feedURL, anchorDomain string) (map[string]interface{}, error) {
+// isDomain is the §8.2 normative test: ':' → registry code/URL/IPv6; no '.' → handle.
+func isDomain(boi string) bool {
+	return !strings.Contains(boi, ":") && strings.Contains(boi, ".")
+}
+
+// brandOwnerID is a §9.1 MUST. When it IS a domain it is also the anchor for the DNS check
+// (§18.3), so anchorDomain MUST NOT be sent as well (I-054) — pass it only when brandOwnerID
+// is not a domain, e.g. "EDRPOU:12345678". Both fields are signed.
+func BuildFeed(kp KeyPair, products []Product, roles []string, brandOwnerID, feedURL, anchorDomain string) (map[string]interface{}, error) {
 	records := []interface{}{}
 
 	// Each product is its OWN genesis (pip:seq=1, pip:prev_hash=GenesisHash). The hash chain
@@ -160,10 +168,14 @@ func BuildFeed(kp KeyPair, products []Product, roles []string, feedURL, anchorDo
 			return nil, err
 		}
 		sp := map[string]interface{}{
+			"brand_owner_id": brandOwnerID, // §9.1 MUST — signed
 			"invariant": prod.Invariant, "pip:pid": pid, "pip:prev_hash": GenesisHash,
 			"pip:product_nonce": prod.Nonce, "pip:protocol_id": ProtocolID,
 			"pip:pubkey": "base64url:" + kp.PubKey, "pip:seq": 1,
 			"pip:status": "active", "pip:vid": 1,
+		}
+		if anchorDomain != "" && !isDomain(brandOwnerID) {
+			sp["pip:anchor_domain"] = anchorDomain // I-054
 		}
 		if prod.Localized != nil {
 			sp["localized"] = prod.Localized
@@ -199,9 +211,7 @@ func BuildFeed(kp KeyPair, products []Product, roles []string, feedURL, anchorDo
 		"pip:roles": roles, "pip:generated_at": time.Now().UTC().Format(time.RFC3339),
 		"pip:feeds": records, // §33 Variant C: "pip:feeds", NOT "products"
 	}
-	if anchorDomain != "" {
-		index["pip:anchor_domain"] = anchorDomain
-	}
+	// header is advisory only (I-058) — every fact is inside each signed feed
 	return index, nil
 }
 

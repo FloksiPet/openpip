@@ -37,14 +37,14 @@
     "price_currency": "UAH"
   },
   "pip:pid": "EEmsG387HGnJ12b9",
-  "pip:prev_hash": "sha256:04499c621a13f0a99f2847a02b804861a25a5ef8ffe9ec8c12e60b9faa662362",
+  "pip:prev_hash": "sha256:575b0de7013239bc1286a4f4f255a9a2e8a459cca22c679dbe2e9737e2949029",
   "pip:product_nonce": "630790.29AIE1V",
   "pip:protocol_id": "pip/1.0/db8dc559",
   "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
-  "pip:seq": 2,
+  "pip:seq": 3,
   "pip:status": "active",
   "pip:vid": 1,
-  "pip:anchor_domain": "floksipet.com",
+  "brand_owner_id": "floksipet.com",
   "pip:roles": [
     "creator",
     "manufacturer"
@@ -64,7 +64,7 @@
     "google_product_category": "5029",
     "product_type": "Товари для тварин/Одяг для котів/Шапочка для душа"
   },
-  "pip:signature": "base64url:fpUg5vZe9pBw9kFADy1LqTSeXJZz_9-kxC2b4z9mQ2K-oBPf9VcB6Eg02eyQ5GGoSIZJZTw0ft0yy7K0GT0kAA",
-  "pip:signed_at": "2026-08-04T04:22:17Z",
-  "pip:feed_hash": "sha256:575b0de7013239bc1286a4f4f255a9a2e8a459cca22c679dbe2e9737e2949029"
+  "pip:signature": "base64url:hTTaGH80yTqsJXITOYUEt4kFLUq5IPAryPq7tMI71177cx1Zt7ItB_7XXN5mYNfrvkNDcSD1dVl2cdVv239nDA",
+  "pip:signed_at": "2026-08-04T22:45:34Z",
+  "pip:feed_hash": "sha256:fc9cef927e5cffa181622c13d3be73b45d48754fd04df57ff36bdcff15145a2a"
 }

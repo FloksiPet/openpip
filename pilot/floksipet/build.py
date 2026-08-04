@@ -57,6 +57,12 @@ except ImportError:
 # ─── Config ─────────────────────────────────────────────────────────────────────
 FEED_URL_DEFAULT   = "https://floksipet.com/facebook_feed.xml"
 ANCHOR_DOMAIN      = "floksipet.com"
+# §9.1 lists brand_owner_id as MUST; §8.2 defines it and allows a domain as the value.
+# Because this value IS a domain, is_domain() is true and by §8.2/I-054 it IS the anchor
+# domain — so no pip:anchor_domain goes into the signed payload. ANCHOR_DOMAIN above
+# survives only for the two surfaces that are NOT the signed feed: the §13.1 webhook
+# payload and the (still unsigned) bundle header, which I-055 tells verifiers to ignore.
+BRAND_OWNER_ID     = "floksipet.com"
 PUBLISH_FEED_URL   = "https://floksipet.com/.well-known/pip/index.json"
 ROLES              = ["creator", "manufacturer"]
 COUNTRY_OF_ORIGIN  = "UA"
@@ -299,15 +305,17 @@ def sign_product(prod, priv, pub_b64url, pub_hex, now, prev_by_pid=None):
         seq, prev_hash, vid = 1, GENESIS_PREV_HASH, 1        # brand-new PID → genesis
 
     signed_payload = {
+        # The key->domain binding must be INSIDE the signature: kept only in the
+        # bundle header it is forgeable — repoint it and every signature still
+        # verifies, so a verifier that trusts the header misattributes the whole
+        # catalogue. But the binding does NOT need a field of its own here.
+        # brand_owner_id IS a domain for this publisher, so by §8.2/I-054 it IS the
+        # anchor, and emitting pip:anchor_domain alongside it is forbidden — the same
+        # fact in two signed places is exactly the drift the rule prevents.
+        "brand_owner_id":    BRAND_OWNER_ID,   # §9.1 MUST, §8.2 definition — signed
         "invariant":         prod["invariant"],
         "localized":         prod["localized"],
         **({"commerce": prod["commerce"]} if prod["commerce"] else {}),  # signed MSRP §6.4
-        # PRC-0003: the key->domain binding must be INSIDE the signature. Kept only in
-        # the bundle header it is forgeable — an attacker can repoint it at their own
-        # domain and every signature still verifies, so a verifier that trusts the
-        # header attributes the whole catalogue to them. signing_payload() does not
-        # exclude this key, so placing it here signs it with no crypto change.
-        "pip:anchor_domain": ANCHOR_DOMAIN,
         "pip:pid":           pid,
         "pip:prev_hash":     prev_hash,
         "pip:product_nonce": prod["nonce"],

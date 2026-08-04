@@ -38,14 +38,14 @@
     "price_currency": "UAH"
   },
   "pip:pid": "GvjaTktcer2362PG",
-  "pip:prev_hash": "sha256:283067c86b3e91d13e551bbed5f8023098c955ec1e21b56e94d830490acd322f",
+  "pip:prev_hash": "sha256:a18b917ec7d9ec075c13e999b1013cb2bce739ec2323bb18a72e9f0568177f14",
   "pip:product_nonce": "630790.N8P5JCJ",
   "pip:protocol_id": "pip/1.0/db8dc559",
   "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
-  "pip:seq": 2,
+  "pip:seq": 3,
   "pip:status": "active",
   "pip:vid": 1,
-  "pip:anchor_domain": "floksipet.com",
+  "brand_owner_id": "floksipet.com",
   "pip:roles": [
     "creator",
     "manufacturer"
@@ -65,7 +65,7 @@
     "google_product_category": "5029",
     "product_type": "Товари для тварин/Одяг для котів/Майка"
   },
-  "pip:signature": "base64url:nSIzSlWXiAzJ_uMTTQyzrZyRavedZASOgwAsUH8-Pb403AebBE0rw64IRx8xfgvlbtXHWp0tQhsQIfcrY6JBDQ",
-  "pip:signed_at": "2026-08-04T04:22:17Z",
-  "pip:feed_hash": "sha256:a18b917ec7d9ec075c13e999b1013cb2bce739ec2323bb18a72e9f0568177f14"
+  "pip:signature": "base64url:uYRoEo6L_Ua-2zJRlRGaHeYL1SAXqpzSW6pP_dudI7XAoGs3GQ05RBaZJCP-C5F4DE3XmPT1io5yiuvU2ZgTDQ",
+  "pip:signed_at": "2026-08-04T22:45:34Z",
+  "pip:feed_hash": "sha256:976f7ee5343a11c483fb5c32841c90c09542386c149d55e0b935ffb2044542ea"
 }

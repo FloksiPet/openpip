@@ -80,6 +80,16 @@ def generate_keypair() -> tuple[str, str]:
     return priv_hex, pub_b64url
 
 
+def pubkey_raw(pubkey: str) -> str:
+    """Strip the 'base64url:' prefix for use in a DNS TXT record.
+
+    §18.1: the record carries the RAW base64url key. The prefix is the feed/API
+    form (I-036) and is forbidden in DNS, where `k=ed25519` already fixes the
+    encoding and 10 extra bytes in a TXT record are not free.
+    """
+    return pubkey.split("base64url:", 1)[-1]
+
+
 def save_keypair(priv_hex: str, pub_b64url: str, directory: str):
     """Save keypair to files in directory."""
     os.makedirs(directory, exist_ok=True)
@@ -182,8 +192,9 @@ def print_result(pid: str, pubkey: str, nonce: str, priv_hex: str | None = None)
     print(f"  Feed URL pattern:")
     print(f"  https://yourdomain.com/.well-known/pip/{pid}.json")
     print(f"\n  DNS TXT record for domain verification (Access Level 2):")
+    print(f"  One record per KEY, not per product — it covers every PID you sign (§18.1).")
     print(f"  _pip.yourdomain.com TXT")
-    print(f'  "pip1 pid={pid} pubkey={pubkey} nonce={nonce}"')
+    print(f'  "pip1 k=ed25519 pubkey={pubkey_raw(pubkey)}"')
     print()
 
 

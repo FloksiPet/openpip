@@ -128,6 +128,42 @@ DATETIME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 URI_RE      = re.compile(r"^https://")
 
 
+HOSTNAME_RE = re.compile(r"^(?=.{1,253}$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?"
+                         r"(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$")
+IP_LITERAL_RE = re.compile(r"^[0-9.]+$")
+
+
+def is_domain(brand_owner_id: str) -> bool:
+    """§8.2 normative test. Order matters.
+
+    1. contains ':'  -> no  (registry code, URL scheme, IPv6 literal)
+    2. no '.'        -> no  (index handle)
+    3. otherwise     -> yes
+    """
+    if ":" in brand_owner_id:
+        return False
+    if "." not in brand_owner_id:
+        return False
+    return True
+
+
+def domain_form_errors(value: str) -> list[str]:
+    """§8.2 constraints on the domain form. Empty list == conforming."""
+    errs = []
+    if value != value.lower():
+        errs.append("MUST be lowercase")
+    if value.endswith("."):
+        errs.append("MUST NOT carry a trailing dot")
+    if IP_LITERAL_RE.match(value):
+        errs.append("MUST NOT be an IP literal")
+    if not value.isascii():
+        errs.append("IDN MUST use the A-label (punycode 'xn--…'), never a U-label — "
+                    "RFC 8785 does not normalise Unicode, so NFC/NFD would sign differently")
+    elif not HOSTNAME_RE.match(value.rstrip(".")):
+        errs.append("MUST be an RFC 1123 hostname")
+    return errs
+
+
 def check_schema(feed: dict, r: CheckResult):
     """[S] Schema checks — required fields and format."""
 
@@ -143,6 +179,30 @@ def check_schema(feed: dict, r: CheckResult):
         r.add("S01", "Required fields", False, f"Missing: {', '.join(missing)}")
         return  # Can't continue without required fields
     r.add("S01", "Required fields present", True)
+
+    # brand_owner_id is a §9.1 MUST, but it is checked separately from S01 on
+    # purpose: S01 aborts, and aborting would hide every cryptographic check
+    # below it. A feed missing only this field is still mathematically sound —
+    # it just does not say who owns the brand, so nothing can locate the DNS
+    # record for brand verification (§18.1) and §22.z/§13 have nothing to key on.
+    r.add("S15", "brand_owner_id present (§9.1)",
+          bool(str(feed.get("brand_owner_id", "")).strip()),
+          "Missing. §9.1 lists it as MUST and §8.2 defines it; when it is a "
+          "domain it is also what §18.1 uses to find the DNS TXT record.")
+
+    # §6.2 / I-054: the anchor domain is brand_owner_id when that IS a domain,
+    # and pip:anchor_domain only when it is not. Emitting both would put the same
+    # fact in two signed places — the exact drift this rule exists to prevent.
+    boi = str(feed.get("brand_owner_id", "")).strip()
+    if boi:
+        r.add("S16", "anchor domain not duplicated (§6.2, I-054)",
+              not (is_domain(boi) and "pip:anchor_domain" in feed),
+              f"brand_owner_id {boi!r} is already a domain, so it IS the anchor — "
+              f"pip:anchor_domain MUST NOT also be present. (A verifier ignores it "
+              f"either way; this is a producer-conformance failure.)")
+        if is_domain(boi):
+            bad = domain_form_errors(boi)
+            r.add("S17", "brand_owner_id domain form (§8.2)", not bad, "; ".join(bad))
 
     # pip:pid format
     r.add("S02", "pip:pid format",
@@ -404,13 +464,20 @@ def validate_one(feed: dict, prev_feed: dict | None) -> CheckResult:
 
 def validate_bundle(doc: dict, source: str, quiet: bool, as_json: bool) -> int:
     """
-    Validate a §33 Variant C bundle: one file, many independently signed feeds
-    under `pip:feeds`. Each feed carries its own signature (I-049), so each is
-    checked on its own; the bundle adds one rule of its own (I-051): every feed
-    must be signed by the same key the bundle declares as its owner.
+    Validate a §33 container: one file, many independently signed feeds under
+    `pip:feeds`. Each feed carries its own signature (I-049), so each is checked
+    on its own.
+
+    I-051 adds one container rule — every feed must be signed by the key the
+    container declares as its owner — but only when an owner IS declared. A
+    Variant D `aggregate` omits `pip:owner_pubkey` precisely because it holds
+    feeds from several owners, so there is no claim for I-051 to contradict.
+    The header itself is never authoritative (I-058): `owner` below is used only
+    as a constraint to test signed data against, never as a source of fact.
     """
     feeds = doc["pip:feeds"]
     owner = doc.get("pip:owner_pubkey") or doc.get("pip:pubkey")
+    ftype = doc.get("pip:feed_type", "bundle")
 
     results: list[tuple[str, CheckResult]] = []
     key_mismatch: list[str] = []
@@ -426,7 +493,8 @@ def validate_bundle(doc: dict, source: str, quiet: bool, as_json: bool) -> int:
     if as_json:
         print(json.dumps({
             "source": source,
-            "feed_type": doc.get("pip:feed_type", "bundle"),
+            "feed_type": ftype,
+            "i051_applies": bool(owner),
             "owner_pubkey": owner,
             "total": len(results),
             "passed": len(passed),
@@ -441,9 +509,14 @@ def validate_bundle(doc: dict, source: str, quiet: bool, as_json: bool) -> int:
     print("═" * 60)
     print("  PIP Feed Validator v2.2")
     print(f"  Source: {source}")
-    print(f"  Bundle (§33 Variant C) — {len(feeds)} feed(s)")
+    variant = {"aggregate": "Aggregate (§33 Variant D)",
+               "bundle": "Bundle (§33 Variant C)"}.get(ftype, f"Container ({ftype})")
+    print(f"  {variant} — {len(feeds)} feed(s)")
     if owner:
         print(f"  Owner pubkey: {owner}")
+    else:
+        print("  No pip:owner_pubkey declared → I-051 does not apply (I-057);")
+        print("  each feed states its own owner and is verified independently.")
     print("═" * 60 + "\n")
 
     if failed:

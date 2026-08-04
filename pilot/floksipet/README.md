@@ -53,7 +53,7 @@ feeds as FloksiPet; if it leaks, rotate it (KeyRotation).
 ## This pilot's public identity
 
 - **pubkey:** `base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA`
-- **anchor_domain:** `floksipet.com` · **feed_url:** `https://floksipet.com/.well-known/pip/index.json`
+- **brand_owner_id:** `floksipet.com` (§9.1; being a domain it IS the anchor — §18.3, I-054) · **feed_url:** `https://floksipet.com/.well-known/pip/index.json`
 - **nonce scheme:** `pip:product_nonce = g:id` (the SKU, e.g. `FLP0119203-S`)
 - **roles:** `["creator","manufacturer"]`
 - **scale:** 661 products signed & verified — the count in `.well-known/pip/index.json`, the published artefact (a few are published without `commerce`, see below)

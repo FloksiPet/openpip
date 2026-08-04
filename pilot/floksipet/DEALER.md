@@ -22,7 +22,8 @@ Only resell products that pass. A failure means the data was altered after signi
 ## Step 3 — Confirm who the key belongs to
 
 The signature proves *“this key signed it.”* To know the key is **FloksiPet**, check the key↔domain binding:
-the feed declares `pip:anchor_domain: "floksipet.com"`; verify the matching DNS TXT
+the feed declares `brand_owner_id: "floksipet.com"` — a domain, so it is itself the
+anchor (§18.3); verify the matching DNS TXT
 (`_pip.floksipet.com`) or `https://floksipet.com/.well-known/pip-pubkey.json` carries the same pubkey.
 That is **Access Level 2** (domain-verified) — see [`GUIDE.md`](GUIDE.md) Step 4.
 
