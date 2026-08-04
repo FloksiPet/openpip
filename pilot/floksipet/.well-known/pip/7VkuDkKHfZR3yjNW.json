@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "леопард сірий",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "футболка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Футболка «леопард сірий» з кулірки",
+      "description": "Футболка для котів сфінксів, виконано з кулірки, з принтом «леопард сірий»; розмір L. Натуральна бавовна дихає та відводить вологу. Повна свобода рухів. Не обмежує активність. Розмір L — для великих котів породи сфінкс, вага 4,5-5,5 кг; якщо кіт між розмірами, краще взяти більший. Рекомендований діапазон температур для прогулянок: 19°C. Прання при 30°C, без відбілювача, сушити в тіні — річ добре зберігає форму та колір і не потребує прасування. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/photo/clothes/bavovna/futbolka/b_f_leopard_siryy.webp"
+      ],
+      "keywords": [
+        "футболка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "леопард сірий"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Футболка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 390,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "7VkuDkKHfZR3yjNW",
+  "pip:prev_hash": "sha256:a468ec7250ae166d6564e72edc315bba8c6c034e48f5adc60b8742c5343520a5",
+  "pip:product_nonce": "630790.3MMO6VH",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/7VkuDkKHfZR3yjNW.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.3MMO6VH",
+    "price": 390,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Футболка"
+  },
+  "pip:signature": "base64url:mZig0nRQOGJdbcWg8pHY3csfU_MfUqbr5ecP1ZOAKjcKtwxyAdHy1n23ifDRj-ztuCiRAW2Ob9v8zJySett9CA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:ef1d804ec565a1a6e49810a064a79018bce9d4d7827255f24b969aaeb3f53964"
+}

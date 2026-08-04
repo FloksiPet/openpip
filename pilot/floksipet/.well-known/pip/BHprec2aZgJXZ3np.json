@@ -1,0 +1,70 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "pattern": "киці",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "безрукавка",
+    "fiber": "polyester",
+    "weight_g": 50.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Безрукавка «киці» з велсофту",
+      "description": "Безрукавка для котів сфінксів, виконано з велсофту, з принтом «киці»; розмір M. Повна свобода рухів. Не обмежує активність. М’який велюровий велсофт забезпечує максимальне тепло. Комфортний температурний режим носіння: 16–20°C. Розмір M підійде так: стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "images": [
+        "https://i.ibb.co/wyQ6hNv/6.webp"
+      ],
+      "keywords": [
+        "безрукавка",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "киці"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Безрукавка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 440,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "BHprec2aZgJXZ3np",
+  "pip:prev_hash": "sha256:f5a0a8f4a1c5f0e994a8c8647cc08cc31c494afe6ff13b6aa8f00c84b51671cf",
+  "pip:product_nonce": "630790.2D7J3CC",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/BHprec2aZgJXZ3np.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.2D7J3CC",
+    "price": 440,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 50.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Безрукавка"
+  },
+  "pip:signature": "base64url:hmcy6WUgZFwTQeWJHwkOlDwGw291dzXoaveB86_DcerKU5ftQs5A1y6k5O_c0HPkM-Bv3FDLZ7t1xEti3v_YBw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:c7082c2b9180e940cf394a346d4fef267687c1edb8e381b768f5b962e3ac2932"
+}

@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "бетмени",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "футболка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Футболка «бетмени» з кулірки",
+      "description": "Модель «Футболка» пошита з кулірки, з принтом «бетмени», розмір M — створена спеціально для котів сфінксів. Повна свобода рухів. Не обмежує активність. Натуральна бавовна дихає та відводить вологу. Прання при 30°C, без відбілювача, сушити в тіні — річ добре зберігає форму та колір і не потребує прасування. Стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг (розмір M); за сумніву між розмірами обирайте більший. Комфортний температурний режим носіння: 19°C. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "keywords": [
+        "футболка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "бетмени"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Футболка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 380,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "9sz8C2h829TRELFV",
+  "pip:prev_hash": "sha256:596991fac97f2522531e1ec539fca22c58a27a15329820da17b36f334fa6f64d",
+  "pip:product_nonce": "630790.10OCULB",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/9sz8C2h829TRELFV.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.10OCULB",
+    "price": 380,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Футболка"
+  },
+  "pip:signature": "base64url:pOS75I7zmu1hH9EWhlGWivig325sY074UAGiIIsANoa4vCi7F2EwOxAx_fkgvUhID9uLQmx1Hep0Wdc1TP-rDw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:c6f8f6ae0bf9219f2b60c6dfa6072994a57479f08214187d8c5c51bf25ceca70"
+}

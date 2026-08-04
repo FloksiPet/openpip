@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "піца",
+    "size": "2XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "футболка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Футболка «піца» з кулірки",
+      "description": "Футболка для котів сфінксів, виконано з кулірки, з принтом «піца»; розмір 2XL. Повна свобода рухів. Не обмежує активність. Натуральна бавовна дихає та відводить вологу. Прання при 30°C, без відбілювача, сушити в тіні — річ добре зберігає форму та колір і не потребує прасування. У цьому вбранні улюбленцю комфортно за температури 19°C. Розмір 2XL — для дуже великих котів породи сфінкс, вага понад 6 кг; якщо кіт між розмірами, краще взяти більший. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/photo/clothes/bavovna/futbolka/b_f_pizza.webp"
+      ],
+      "keywords": [
+        "футболка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "піца"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Футболка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 430,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "FbEoDRAqGz4SLBM2",
+  "pip:prev_hash": "sha256:87d10443b5c1f327f5fabdae9e24d87413424b71fa31ad6a1894d9ba6ebfa3d5",
+  "pip:product_nonce": "630790.1GIR88I",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/FbEoDRAqGz4SLBM2.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.1GIR88I",
+    "price": 430,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Футболка"
+  },
+  "pip:signature": "base64url:XVcV5Q_4zqeks-R8WcPtrABGUmSkMi5vAsuiQjbqxEq1T4Ln_1nabhQDv0vSI84zTVpERDcm067OFRL3R3Q0Cg",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:3871c543fa8708d6c72c6e855681bab78d9a4baf4a4b549d8b6eefe92c0de34b"
+}

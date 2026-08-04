@@ -1,0 +1,69 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "плащівка",
+    "color": "синій",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "modification": "утеплений",
+    "type": "жилет",
+    "fiber": "polyester",
+    "weight_g": 50.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Жилет утеплений синій з плащівки",
+      "description": "Жилет з плащівки кольору синій для котів сфінксів, розмір L. Щільна плащівка практична та добре тримає форму. Не обмежує рухи під час ігор. Додатковий шар утеплювача для комфорту при нижчих температурах. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Підходить на демісезон — без прив’язки до вузького температурного діапазону. Розмір L підійде так: для великих котів породи сфінкс, вага 4,5-5,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "keywords": [
+        "жилет",
+        "плащівка",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "синій",
+        "утеплений"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Жилет"
+    }
+  },
+  "commerce": {
+    "suggested_price": 840,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "HQX1FLfXiWAtGzke",
+  "pip:prev_hash": "sha256:d9494ec6f1ed84368e24d61a00f31d4ac382e6ab025093d9eccb6d841bf5bd2f",
+  "pip:product_nonce": "630790.115TQ6S",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/HQX1FLfXiWAtGzke.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.115TQ6S",
+    "price": 840,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 50.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Жилет"
+  },
+  "pip:signature": "base64url:ddr7UKt2vNFfTYFAd-PD4D4QK189FbbY6_l8mAnSQa8Srg8FrLB4LJRlcUvsBSgRCueWJMnVZypgHwAGQNELAA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:c6f2136df5cd1bdeee62633f9115580418f31aa410457c62b1f5d5962027f836"
+}

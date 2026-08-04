@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "космо",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "майка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Майка «космо» з кулірки",
+      "description": "Майка для котів сфінксів, виконано з кулірки, з принтом «космо»; розмір L. Натуральна бавовна дихає та відводить вологу. Одна спільна пройма для обох передніх лапок замість двох окремих — легше надягати одним рухом, а більш відкритий животик дає котику вилизуватися і додає вентиляції. Прання при 30°C, без відбілювача, сушити в тіні; тканина не втрачає форму і колір навіть після частого прання. У цьому вбранні улюбленцю комфортно за температури 19°C. Розмір L — для великих котів породи сфінкс, вага 4,5-5,5 кг; якщо кіт між розмірами, краще взяти більший. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "keywords": [
+        "майка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "космо"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Майка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 390,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "8PFUatuyZwmEzSjq",
+  "pip:prev_hash": "sha256:9730d742cbceb17b94f462188ec21f4654c10c7d844a889d62401f926fa447a4",
+  "pip:product_nonce": "630790.1BWA6YU",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/8PFUatuyZwmEzSjq.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.1BWA6YU",
+    "price": 390,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Майка"
+  },
+  "pip:signature": "base64url:6oXpBoBLglFQc72ejattQompdZSpoRA0KTRbER7MGRgVhRJyElJ0JZblNusZro7Q8UouZLec-RfyPxhKTrCfCA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:56f5fbbf1947c550d7e14c052c91ac527d029ae150cbfddaf889944b24017586"
+}

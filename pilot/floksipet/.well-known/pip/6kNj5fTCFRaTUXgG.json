@@ -1,0 +1,70 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "color": "тіффані",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "худі",
+    "fiber": "polyester",
+    "weight_g": 55.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Худі тіффані з велсофту",
+      "description": "Худі для котів сфінксів, виконано з велсофту, кольору тіффані; розмір L. М’який велюровий велсофт забезпечує максимальне тепло. Капюшон захищає голову та вушка. М’яке та еластичне. Розмір L — для великих котів породи сфінкс, вага 4,5-5,5 кг; якщо кіт між розмірами, краще взяти більший. Рекомендований діапазон температур для прогулянок: 16–20°C. Догляд простий: делікатне прання при 30°C, швидко сохне, прасування не потрібне, форма та колір зберігаються надовго, прасування не знадобиться. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "images": [
+        "https://floksipet.com/photo/clothes/velsoft/hoodi/w_h_tiffani.webp"
+      ],
+      "keywords": [
+        "худі",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "тіффані"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Худі"
+    }
+  },
+  "commerce": {
+    "suggested_price": 490,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "6kNj5fTCFRaTUXgG",
+  "pip:prev_hash": "sha256:dbcc9dbe18757c960567585b11b63851f007229a868b5cbab4b2aedca29b67f9",
+  "pip:product_nonce": "630790.325WV7Y",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/6kNj5fTCFRaTUXgG.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.325WV7Y",
+    "price": 490,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 55.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Худі"
+  },
+  "pip:signature": "base64url:RusLDcZm7d11oMR2q_EDVZxcXhpt-ke4X5mxwLr9KKw00SGCXf_K0MFX0zy4exCkIcbzf6ZL9htjjOI2ZPubBg",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:269fdf102d81cc76f27ba0a85623e21616e8bdbb64315c50132e07f54a48ee54"
+}

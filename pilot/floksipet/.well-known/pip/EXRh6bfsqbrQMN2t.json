@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "різдво",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "футболка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Футболка «різдво» з кулірки",
+      "description": "Модель «Футболка» пошита з кулірки, з принтом «різдво», розмір M — створена спеціально для котів сфінксів. Повна свобода рухів. Не обмежує активність. Натуральна бавовна дихає та відводить вологу. Розмір M підійде так: стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Комфортний температурний режим носіння: 19°C. Прання при 30°C, без відбілювача, сушити в тіні — річ добре зберігає форму та колір і не потребує прасування. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "keywords": [
+        "футболка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "різдво"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Футболка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 380,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "EXRh6bfsqbrQMN2t",
+  "pip:prev_hash": "sha256:6bf56092e7b97c57934c12636858528f934a41ab072e6ac165beebf0d8e806d7",
+  "pip:product_nonce": "630790.2KJM4I4",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/EXRh6bfsqbrQMN2t.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.2KJM4I4",
+    "price": 380,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Футболка"
+  },
+  "pip:signature": "base64url:VkAw_57DgVeTvsK-hs-VZtKvLGBAc1Eq4Y_RMYp_NujE65M7cUNhJIxk9u5HsZxGnrNXn6rj-dFO9xsO3toYDg",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:bf772c48d1efc01ff3a6715d6c1fa8d172523ca2c8f56b55ef661dc300ad2c3c"
+}

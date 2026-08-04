@@ -1,0 +1,67 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "pattern": "червоний+зелений",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "худі",
+    "fiber": "polyester",
+    "weight_g": 55.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Худі «червоний+зелений» з велсофту",
+      "description": "Худі для котів сфінксів, виконано з велсофту, з принтом «червоний+зелений»; розмір L. Капюшон захищає голову та вушка. М’яке та еластичне. М’який велюровий велсофт забезпечує максимальне тепло. Для великих котів породи сфінкс, вага 4,5-5,5 кг (розмір L); за сумніву між розмірами обирайте більший. У цьому вбранні улюбленцю комфортно за температури 16–20°C. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "keywords": [
+        "худі",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "червоний+зелений"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Худі"
+    }
+  },
+  "commerce": {
+    "suggested_price": 490,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "6Q4TBTSp1UvMDm5H",
+  "pip:prev_hash": "sha256:0bdc1790e0fddac01a31feecdb9486f19db6d42c3b41bdbaa86cfad2d9086b09",
+  "pip:product_nonce": "630790.1ZTLC1Y",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/6Q4TBTSp1UvMDm5H.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.1ZTLC1Y",
+    "price": 490,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 55.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Худі"
+  },
+  "pip:signature": "base64url:c8uTpuQAagdgomKrEpzhfK0vk1Bvd0R1JcCQquYwZNORlAVyYnG9u2MqMEkZeUpM6M28FBh78gl8NbL4leEIAw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:6505bc2aa6dfb551b5f5525812961639ca18f8aa99477f5a5d372e2a0df482f6"
+}

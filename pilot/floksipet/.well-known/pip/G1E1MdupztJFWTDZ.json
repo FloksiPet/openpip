@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "човники",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "комбінезон",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон «човники» з кулірки",
+      "description": "Комбінезон з кулірки з принтом «човники» для котів сфінксів, розмір L. Для прогулянок у прохолодну погоду. Захищає від протягів. Стильні прострочки. Натуральна бавовна дихає та відводить вологу. Розмір L підійде так: для великих котів породи сфінкс, вага 4,5-5,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Догляд простий: прання при 30°C, без відбілювача, сушити в тіні, форма та колір зберігаються надовго, прасування не знадобиться. Рекомендований діапазон температур для прогулянок: 17–24°C. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "images": [
+        "https://floksipet.com/photo/clothes/bavovna/overalls/b_k_chovnuku.webp"
+      ],
+      "keywords": [
+        "комбінезон",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "човники"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 590,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "G1E1MdupztJFWTDZ",
+  "pip:prev_hash": "sha256:9e15ab5b0bd064222c2cb3fe21a1e947dadab25a65a3df5a616b10a4a0a25ffb",
+  "pip:product_nonce": "630790.254PO8D",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/G1E1MdupztJFWTDZ.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.254PO8D",
+    "price": 590,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:SJwKlYcUDEdeTSxO0EkQfaAw-yYakqoX8pe11lGPj-Vx0LNJ3PZsxBo7iZgiHluE47KJgr3VcImlQ0jtEIrIAg",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:83681533c40f8bec06688fd4f30944d2b1413ac4203f024a035546eddcbd65b3"
+}

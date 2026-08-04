@@ -1,0 +1,70 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "поларкаракуль",
+    "color": "білий",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "худі",
+    "fiber": "polyester",
+    "weight_g": 55.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Худі білий з поларкаракулю",
+      "description": "Худі для котів сфінксів, виконано з поларкаракулю, кольору білий; розмір M. Поларкаракуль («баранчик») дуже теплий і кучерявий на дотик. Капюшон захищає голову та вушка. М’яке та еластичне. Носити можна цілий демісезон, погодні рамки тут не критичні. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Розмір M підійде так: стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/photo/clothes/polarcarakul/hoodi/pc_h_white.webp"
+      ],
+      "keywords": [
+        "худі",
+        "поларкаракуль",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "білий"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Худі"
+    }
+  },
+  "commerce": {
+    "suggested_price": 550,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "CCVopZ17bJPjVGHo",
+  "pip:prev_hash": "sha256:36001e6d4aceca8308dd22f43315d6646e6f78dc88dab58782a72197644376ec",
+  "pip:product_nonce": "630790.2E5RFOL",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/CCVopZ17bJPjVGHo.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.2E5RFOL",
+    "price": 550,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 55.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Худі"
+  },
+  "pip:signature": "base64url:s0-M9CNIj5bMxFRN9VQCkOxn_JYgF1nehCE-rO3NqPrC2wnzdkozJOuTVDid3P-yDUTGsz0ZrRGFtsGutyBwBg",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:4cb5ff7ff9266227e47f5bdf5760ed7a640a8b77573d55f3745bb51f6475c10b"
+}

@@ -1,0 +1,70 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "pattern": "чорний+бордо",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "худі",
+    "fiber": "polyester",
+    "weight_g": 55.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Худі «чорний+бордо» з велсофту",
+      "description": "Модель «Худі» пошита з велсофту, з принтом «чорний+бордо», розмір M — створена спеціально для котів сфінксів. М’який велюровий велсофт забезпечує максимальне тепло. Капюшон захищає голову та вушка. М’яке та еластичне. Розмір M підійде так: стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Рекомендований діапазон температур для прогулянок: 16–20°C. Догляд простий: делікатне прання при 30°C, швидко сохне, прасування не потрібне, форма та колір зберігаються надовго, прасування не знадобиться. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/photo/clothes/velsoft/hoodi/w_h_backbordo.webp"
+      ],
+      "keywords": [
+        "худі",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "чорний+бордо"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Худі"
+    }
+  },
+  "commerce": {
+    "suggested_price": 470,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "7SSQoe8i9e5kSwJN",
+  "pip:prev_hash": "sha256:b4142cc2d3ccea69ed046600513ab1a5f260b3897892f93ede88188146c6dedb",
+  "pip:product_nonce": "630790.12ARUG0",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/7SSQoe8i9e5kSwJN.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.12ARUG0",
+    "price": 470,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 55.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Худі"
+  },
+  "pip:signature": "base64url:fOpR-10KI3CqOs7nMzZpnyvY0pEo2vgQ0XtxFYl49-dqMJrJNK_9pcCxnkudeY7rGt7xCFQUllhqPlVpfdpkAA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:c256234ec2decf4843396cf70f126ba520e4d0f5b474e81f288012a0e4592fae"
+}

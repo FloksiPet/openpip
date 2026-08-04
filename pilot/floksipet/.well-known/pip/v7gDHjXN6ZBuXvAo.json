@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "color": "малина",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "майка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Майка малина з кулірки",
+      "description": "Майка для котів сфінксів, виконано з кулірки, кольору малина; розмір M. Натуральна бавовна дихає та відводить вологу. Одна спільна пройма для обох передніх лапок замість двох окремих — легше надягати одним рухом, а більш відкритий животик дає котику вилизуватися і додає вентиляції. Розмір M підійде так: стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Комфортний температурний режим носіння: 19°C. Догляд простий: прання при 30°C, без відбілювача, сушити в тіні, форма та колір зберігаються надовго, прасування не знадобиться. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/photo/clothes/bavovna/futbolka/b_m_maluna.webp"
+      ],
+      "keywords": [
+        "майка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "малина"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Майка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 380,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "v7gDHjXN6ZBuXvAo",
+  "pip:prev_hash": "sha256:9c24b2a0b786ffab7e3ba7471b0d3a892d86939ed1c3d402b50a41de9067aee6",
+  "pip:product_nonce": "630790.LWPRCU5",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/v7gDHjXN6ZBuXvAo.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.LWPRCU5",
+    "price": 380,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Майка"
+  },
+  "pip:signature": "base64url:NeRezP2FyqXvxNyeA7v60CuiluEMiAb3WULV4GWbc43BTNbG3ymamJsvSU_EtpYCzseDLrCKYcZ-jYBQOF7qBw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:5842b4ff7aa1e0dfabb4ff2be3a09de2c27e2b39f22eb9eabde40beac2ba47e7"
+}

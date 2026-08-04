@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "хохо",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "футболка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Футболка «хохо» з кулірки",
+      "description": "Модель «Футболка» пошита з кулірки, з принтом «хохо», розмір L — створена спеціально для котів сфінксів. Натуральна бавовна дихає та відводить вологу. Повна свобода рухів. Не обмежує активність. Прання при 30°C, без відбілювача, сушити в тіні — річ добре зберігає форму та колір і не потребує прасування. Розмір L — для великих котів породи сфінкс, вага 4,5-5,5 кг; якщо кіт між розмірами, краще взяти більший. Рекомендований діапазон температур для прогулянок: 19°C. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "images": [
+        "https://floksipet.com/photo/clothes/bavovna/futbolka/b_f_hoho.webp"
+      ],
+      "keywords": [
+        "футболка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "хохо"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Футболка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 390,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "GPRuaNGB4VV9TyKP",
+  "pip:prev_hash": "sha256:41d26395ee42180f2aace6c443b99ce00b09635375a46a75ab7cd1e750b7de8b",
+  "pip:product_nonce": "630790.47LZTG1",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/GPRuaNGB4VV9TyKP.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.47LZTG1",
+    "price": 390,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Футболка"
+  },
+  "pip:signature": "base64url:PBl5GVN9udgBZLoK9wr8Wppyg-6BVzz4doBYLOjoNAU9gk8BfW-X_uOLYXU3MhX4-x4GVuNkvy15uMmujzNABw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:2d63c585fb3d24b70fa492b09e71c0a9020baa85e8cd395ed0e201cc9accfb30"
+}

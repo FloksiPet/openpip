@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велюр",
+    "color": "коричневий",
+    "size": "XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "комбінезон",
+    "fiber": "polyester",
+    "stretch": "так",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон коричневий з велюру",
+      "description": "Комбінезон з велюру кольору коричневий для котів сфінксів, розмір XL. Для прогулянок у прохолодну погоду. Захищає від протягів. Стильні прострочки. Приємний та довговічний велюр добре тягнеться. Делікатне прання при 30°C, швидко сохне, прасування не потрібне — річ добре зберігає форму та колір і не потребує прасування. Розмір XL підійде так: для дуже великих котів сфінксів, вага 5,5-6,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Рекомендований діапазон температур для прогулянок: 15–25°C. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "keywords": [
+        "комбінезон",
+        "велюр",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "коричневий"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 590,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "7iNNrdHDV98BeLRs",
+  "pip:prev_hash": "sha256:3d97e4ebe2590b001da00a52a177501d0dd5b0fe7ae312f78125a7a179df82a5",
+  "pip:product_nonce": "630790.30XKAC3",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/7iNNrdHDV98BeLRs.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.30XKAC3",
+    "price": 590,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:0wiU2d-x1pssY_AB98KkTw0nfebhJ7w_azcnT6VdxFMrcIkBs0ES52vK1Sx_KEd_k_vJEW1js0Np1-6mICbiDw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:d8e11137a820a63d1179e8a72cd9a15b4205c7f18b399a47c35643cb9da84b39"
+}

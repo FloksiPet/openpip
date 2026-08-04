@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "човники",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "футболка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Футболка «човники» з кулірки",
+      "description": "Футболка з кулірки з принтом «човники» для котів сфінксів, розмір L. Натуральна бавовна дихає та відводить вологу. Повна свобода рухів. Не обмежує активність. Розмір L — для великих котів породи сфінкс, вага 4,5-5,5 кг; якщо кіт між розмірами, краще взяти більший. Догляд простий: прання при 30°C, без відбілювача, сушити в тіні, форма та колір зберігаються надовго, прасування не знадобиться. Комфортний температурний режим носіння: 19°C. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "images": [
+        "https://i.ibb.co/L0bvwKV/21-2.png"
+      ],
+      "keywords": [
+        "футболка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "човники"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Футболка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 390,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "Fr8yr3rcr9gQstk1",
+  "pip:prev_hash": "sha256:f855def04a702e9b20676217ff0a0a001e8fd200c9389257efca960d52cc6bad",
+  "pip:product_nonce": "630790.2VWHL15",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/Fr8yr3rcr9gQstk1.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.2VWHL15",
+    "price": 390,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Футболка"
+  },
+  "pip:signature": "base64url:3c4Jfz2qzqN4vkLVJ5SEPsPFND8T_s32M9sGPw_3Q4XYRUPGq_PWHbwVuhbml-J9xhfjHRy_Hc1VtGl7pyYQAQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:d73301c4e732f49eb4022dd7bed70d76c43f36f9e74d2b9b219d6c847edb739d"
+}

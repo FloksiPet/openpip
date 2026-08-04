@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "міккі на жовтому",
+    "size": "2XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "комбінезон",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон «міккі на жовтому» з кулірки",
+      "description": "Комбінезон з кулірки з принтом «міккі на жовтому» для котів сфінксів, розмір 2XL. Натуральна бавовна дихає та відводить вологу. Для прогулянок у прохолодну погоду. Захищає від протягів. Стильні прострочки. Розмір 2XL підійде так: для дуже великих котів породи сфінкс, вага понад 6 кг. Якщо кіт на межі двох розмірів — беріть більший. Прання при 30°C, без відбілювача, сушити в тіні — річ добре зберігає форму та колір і не потребує прасування. У цьому вбранні улюбленцю комфортно за температури 17–24°C. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/photo/clothes/bavovna/overalls/b_k_miky_na_zhovtomu.webp"
+      ],
+      "keywords": [
+        "комбінезон",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "міккі на жовтому"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 610,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "J7SJJ8bERgSoprFr",
+  "pip:prev_hash": "sha256:d361c960898b5e18fea34619658edb3bc226fa96c1c230b9eaf2b424ff7a41ae",
+  "pip:product_nonce": "630790.1231K7V",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/J7SJJ8bERgSoprFr.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.1231K7V",
+    "price": 610,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:4R2ABYqNDFPJRkKz8tUhCzmkVlTINKz_f3NYvjSpGEFyBqnD9TL9ab6u0Mkx49ar3j9jh-uaZUvTsCRERpuVAQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:7e1573980a403ac99bf379c5bc3eb4210b8d28293ff25152299720b001d39709"
+}

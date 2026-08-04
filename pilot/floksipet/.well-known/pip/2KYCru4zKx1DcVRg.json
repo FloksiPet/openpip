@@ -1,0 +1,72 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "полар",
+    "pattern": "сірий меланж+синій",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "modification": "снуд",
+    "type": "комбінезон",
+    "fiber": "polyester",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон снуд «сірий меланж+синій» з полару",
+      "description": "Модель «Комбінезон» пошита з полару, з принтом «сірий меланж+синій», розмір M — створена спеціально для котів сфінксів. Полар забезпечує відмінну теплоізоляцію. Замість звичайної резинки — подовжена горловина-снуд, схожа на шарф-трубу з рібани, яка додатково захищає шийку від протягу. У цьому вбранні улюбленцю комфортно за температури 15–20°C. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Розмір M — стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг; якщо кіт між розмірами, краще взяти більший. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/photo/clothes/polar/overalls/p_ks_gray_melange_blues.webp"
+      ],
+      "keywords": [
+        "комбінезон",
+        "полар",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "сірий меланж+синій",
+        "снуд"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 690,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "2KYCru4zKx1DcVRg",
+  "pip:prev_hash": "sha256:63f5bb1387c1e44e8b186d4818bb971d39c3ad249fcc928f7895c28388e8eaf1",
+  "pip:product_nonce": "630790.3LLUISK",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/2KYCru4zKx1DcVRg.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.3LLUISK",
+    "price": 690,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:0RUmV8TE2LFOnvhwa-LdQIePBY_dVvAPuO_aLJ4NpR7aWcN1yOSrV2AeIbG6-9F6jtiO_VDSujjNwA0MDBytCA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:7bb105f521f9cc69b109ac33a36f79cda56a048ae096ba43ae08738e8b27ec34"
+}

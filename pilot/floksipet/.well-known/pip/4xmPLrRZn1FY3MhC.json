@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "color": "полин",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "комбінезон",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон полин з кулірки",
+      "description": "Комбінезон для котів сфінксів, виконано з кулірки, кольору полин; розмір M. Для прогулянок у прохолодну погоду. Захищає від протягів. Стильні прострочки. Натуральна бавовна дихає та відводить вологу. У цьому вбранні улюбленцю комфортно за температури 17–24°C. Догляд простий: прання при 30°C, без відбілювача, сушити в тіні, форма та колір зберігаються надовго, прасування не знадобиться. Розмір M — стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг; якщо кіт між розмірами, краще взяти більший. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/photo/clothes/bavovna/overalls/b_k_polun.webp"
+      ],
+      "keywords": [
+        "комбінезон",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "полин"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 580,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "4xmPLrRZn1FY3MhC",
+  "pip:prev_hash": "sha256:768f5debad65721e75a775cf48a627286af181a9e5d853962f3c15104c831db2",
+  "pip:product_nonce": "630790.1UXGFB4",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/4xmPLrRZn1FY3MhC.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.1UXGFB4",
+    "price": 580,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:KCrd9uJDGGjwUp4SSVR_lpska8kbrfCGuk-ZpfhuQvoPAd-bs6_Bung1RxhEfk1-UaA0dQ3VgmpSj3dZuaFhCQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:4320e8677c3c1d06d9241a389b5cd7a8a11f04479046372b831599709d725c83"
+}

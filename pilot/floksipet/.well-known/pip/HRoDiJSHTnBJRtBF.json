@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "дракони золоті",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "футболка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Футболка «дракони золоті» з кулірки",
+      "description": "Футболка з кулірки з принтом «дракони золоті» для котів сфінксів, розмір M. Повна свобода рухів. Не обмежує активність. Натуральна бавовна дихає та відводить вологу. У цьому вбранні улюбленцю комфортно за температури 19°C. Стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг (розмір M); за сумніву між розмірами обирайте більший. Догляд простий: прання при 30°C, без відбілювача, сушити в тіні, форма та колір зберігаються надовго, прасування не знадобиться. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "keywords": [
+        "футболка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "дракони золоті"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Футболка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 380,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "HRoDiJSHTnBJRtBF",
+  "pip:prev_hash": "sha256:76ae871bffc2e0a08d12fbf22ea400b44116c9a9142f9deba1186b0efb30558f",
+  "pip:product_nonce": "630790.1VIJ2TL",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/HRoDiJSHTnBJRtBF.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.1VIJ2TL",
+    "price": 380,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Футболка"
+  },
+  "pip:signature": "base64url:0UZhmslLBNYLCSUiNJtS8_Pknd3TjyGnLElXjgS_tQzOkHsZB8Bt_uV9fAmRTlovtbTSLCmexyv5FzKwnAskBQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:9bb0b76d829c9ec16aacbe56f631fa71218fc96fc5344a19a5494cfb2bb1600d"
+}

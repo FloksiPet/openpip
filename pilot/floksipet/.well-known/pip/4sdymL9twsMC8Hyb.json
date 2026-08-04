@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "європолар",
+    "color": "коричневий",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "худі",
+    "fiber": "polyester",
+    "stretch": "так",
+    "weight_g": 55.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Худі коричневий з європолару",
+      "description": "Модель «Худі» пошита з європолару, кольору коричневий, розмір L — створена спеціально для котів сфінксів. Європолар м’який та пружний, тепліший за звичайний фліс. Капюшон захищає голову та вушка. М’яке та еластичне. Універсальна демісезонна річ, яку можна носити в широкому діапазоні погоди. Делікатне прання при 30°C, швидко сохне, прасування не потрібне — річ добре зберігає форму та колір і не потребує прасування. Розмір L — для великих котів породи сфінкс, вага 4,5-5,5 кг; якщо кіт між розмірами, краще взяти більший. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "images": [
+        "https://floksipet.com/photo/clothes/evropolar/hoodi/ep_h_kor.webp"
+      ],
+      "keywords": [
+        "худі",
+        "європолар",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "коричневий"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Худі"
+    }
+  },
+  "commerce": {
+    "suggested_price": 550,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "4sdymL9twsMC8Hyb",
+  "pip:prev_hash": "sha256:10e742c513993f302a38495866a3174c23cba7b0f30e2cdfb16abd48c0193916",
+  "pip:product_nonce": "630790.9OF614Y",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/4sdymL9twsMC8Hyb.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.9OF614Y",
+    "price": 550,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 55.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Худі"
+  },
+  "pip:signature": "base64url:AS6Pe-DxgmD_7o2YxwMsGPXy6qcpeaYDYHynQZwTm1JuJMKgK3CWOqdm4BSORjYPj6D0z82mMebI_zkMdtXxDA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:63a722e1ca7a3386cf83573b9b6eb7a8086e9a2caf647dfab6397fa99c6d9441"
+}

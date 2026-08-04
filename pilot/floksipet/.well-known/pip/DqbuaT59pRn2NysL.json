@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "гуси на синьому",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "майка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Майка «гуси на синьому» з кулірки",
+      "description": "Модель «Майка» пошита з кулірки, з принтом «гуси на синьому», розмір M — створена спеціально для котів сфінксів. Одна спільна пройма для обох передніх лапок замість двох окремих — легше надягати одним рухом, а більш відкритий животик дає котику вилизуватися і додає вентиляції. Натуральна бавовна дихає та відводить вологу. Догляд простий: прання при 30°C, без відбілювача, сушити в тіні, форма та колір зберігаються надовго, прасування не знадобиться. Стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг (розмір M); за сумніву між розмірами обирайте більший. Комфортний температурний режим носіння: 19°C. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "keywords": [
+        "майка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "гуси на синьому"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Майка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 380,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "DqbuaT59pRn2NysL",
+  "pip:prev_hash": "sha256:b8df4c9d05f0dd236fcb47484d2533afc19b21decb0779648be75121ea3768c3",
+  "pip:product_nonce": "630790.10P4LHC",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/DqbuaT59pRn2NysL.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.10P4LHC",
+    "price": 380,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Майка"
+  },
+  "pip:signature": "base64url:U4wvdM7kuJWdGt7tIhRkHTHdUCKusvsCXmTC1ZV-MRDM79ZC2T-Nlanb2vBOEsCAB7s4FvdGFIlslg0ovJxbAA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:c80eb1ea0859c88f7dd9f749e302696d7369647b9fcf9cf9636821ba62cd63b8"
+}

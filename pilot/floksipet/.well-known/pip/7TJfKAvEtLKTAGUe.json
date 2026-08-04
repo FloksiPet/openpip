@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "різдво",
+    "size": "S",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "футболка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Футболка «різдво» з кулірки",
+      "description": "Футболка для котів сфінксів, виконано з кулірки, з принтом «різдво»; розмір S. Повна свобода рухів. Не обмежує активність. Натуральна бавовна дихає та відводить вологу. Комфортний температурний режим носіння: 19°C. Прання при 30°C, без відбілювача, сушити в тіні; тканина не втрачає форму і колір навіть після частого прання. Розмір S підійде так: для дорослих котів малих і середніх розмірів, підходить від 3 місяців. Якщо кіт на межі двох розмірів — беріть більший. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "keywords": [
+        "футболка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "різдво"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Футболка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 370,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "7TJfKAvEtLKTAGUe",
+  "pip:prev_hash": "sha256:f228f940d9060acae179a3d42dd4fec5e0fd3203f45e80fd1d1d6d035fe68204",
+  "pip:product_nonce": "630790.2TZTF02",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/7TJfKAvEtLKTAGUe.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.2TZTF02",
+    "price": 370,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Футболка"
+  },
+  "pip:signature": "base64url:9OgPGr2U5yXoQ0rqVgQ8WiEXg9QwLhnBffJHvfooBSxlI9dRef1AWlB-JNeJojj3xjsGK1hYWMlLBPqtiOGZCQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:432ad374a9a5679a86ce1dd8b033094fb1a6c4629e4256e81323ef9660173526"
+}

@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велюр",
+    "pattern": "леопард",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "майка",
+    "fiber": "polyester",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Майка «леопард» з велюру",
+      "description": "Майка для котів сфінксів, виконано з велюру, з принтом «леопард»; розмір M. Одна спільна пройма для обох передніх лапок замість двох окремих — легше надягати одним рухом, а більш відкритий животик дає котику вилизуватися і додає вентиляції. Приємний та довговічний велюр добре тягнеться. Універсальна демісезонна річ, яку можна носити в широкому діапазоні погоди. Стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг (розмір M); за сумніву між розмірами обирайте більший. Догляд простий: делікатне прання при 30°C, швидко сохне, прасування не потрібне, форма та колір зберігаються надовго, прасування не знадобиться. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/photo/clothes/velur/sleeveless/v_m_leo.webp"
+      ],
+      "keywords": [
+        "майка",
+        "велюр",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "леопард"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Майка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 390,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "4Dnizyw4zBymTUpg",
+  "pip:prev_hash": "sha256:eb99db820c31fdabdea0f785fb36c80845331dc1b85def414f0156c0e4c0e8ee",
+  "pip:product_nonce": "630790.2EDD1CU",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/4Dnizyw4zBymTUpg.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.2EDD1CU",
+    "price": 390,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Майка"
+  },
+  "pip:signature": "base64url:-G0wxEt5l0g6QxNiDEQR67K5GINpNcNuP72sTgQiH_A5tOVDMqL63XqquM29ZJCz_4j6jbKP6KiFJtDolQGoAA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:5ebd46ccf3fc7f71ed5202bf74b415232b829bfbfeb6a28067ab7f5bc2e6bb68"
+}

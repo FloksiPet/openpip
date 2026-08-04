@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "рок",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "комбінезон",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон «рок» з кулірки",
+      "description": "Комбінезон з кулірки з принтом «рок» для котів сфінксів, розмір L. Натуральна бавовна дихає та відводить вологу. Для прогулянок у прохолодну погоду. Захищає від протягів. Стильні прострочки. У цьому вбранні улюбленцю комфортно за температури 17–24°C. Для великих котів породи сфінкс, вага 4,5-5,5 кг (розмір L); за сумніву між розмірами обирайте більший. Догляд простий: прання при 30°C, без відбілювача, сушити в тіні, форма та колір зберігаються надовго, прасування не знадобиться. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "images": [
+        "https://i.ibb.co/ZGPKyVP/65-1.png"
+      ],
+      "keywords": [
+        "комбінезон",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "рок"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 590,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "8ePnEq3LqzesdZGj",
+  "pip:prev_hash": "sha256:fe2ab94de4101ddade2fa3cb05bd4e877ab0525f06d7aa4799371d769342cc44",
+  "pip:product_nonce": "630790.1JBC1ZD",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/8ePnEq3LqzesdZGj.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.1JBC1ZD",
+    "price": 590,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:l0qLP8JDMlWr3RFTH3gZ4nysg8lS1_Q1PsDxwbebn3HOQS0imVD62DHxGbUQEcq6hzUQa3UuJNej6pH3MNqODQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:de612b79de7d3eaecda77f258c0ef4272a955e8c3e12ff4ef1c68e5a9051859b"
+}

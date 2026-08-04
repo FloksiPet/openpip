@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "кетс",
+    "size": "2XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "футболка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Футболка «кетс» з кулірки",
+      "description": "Футболка з кулірки з принтом «кетс» для котів сфінксів, розмір 2XL. Повна свобода рухів. Не обмежує активність. Натуральна бавовна дихає та відводить вологу. Розмір 2XL — для дуже великих котів породи сфінкс, вага понад 6 кг; якщо кіт між розмірами, краще взяти більший. Догляд простий: прання при 30°C, без відбілювача, сушити в тіні, форма та колір зберігаються надовго, прасування не знадобиться. Рекомендований діапазон температур для прогулянок: 19°C. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/public/photo/clothes/bavovna/futbolka/b_f_cats.webp"
+      ],
+      "keywords": [
+        "футболка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "кетс"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Футболка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 430,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "AEm2HhvGh334t6KY",
+  "pip:prev_hash": "sha256:bf867a710366b3f36aa9d4b8d6ce1e491919d2265adb868ddabbadd4c2613a4d",
+  "pip:product_nonce": "630790.2LQ8HQY",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/AEm2HhvGh334t6KY.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.2LQ8HQY",
+    "price": 430,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Футболка"
+  },
+  "pip:signature": "base64url:5M_J1xD5eM4s5qLSX0S8_uawEQDLbIfP34fIzOXPxkfCYFBp1PTI6rPzH0Dr9GYizNqrC2nwGUkPSUplZ2i7DA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:de8d517c328c7879a3e51a1989455627d235ad3d784a442ab80849f5baed9f52"
+}

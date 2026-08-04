@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "звірі геометрія",
+    "size": "XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "комбінезон",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон «звірі геометрія» з кулірки",
+      "description": "Комбінезон з кулірки з принтом «звірі геометрія» для котів сфінксів, розмір XL. Для прогулянок у прохолодну погоду. Захищає від протягів. Стильні прострочки. Натуральна бавовна дихає та відводить вологу. Прання при 30°C, без відбілювача, сушити в тіні; тканина не втрачає форму і колір навіть після частого прання. У цьому вбранні улюбленцю комфортно за температури 17–24°C. Розмір XL підійде так: для дуже великих котів сфінксів, вага 5,5-6,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "keywords": [
+        "комбінезон",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "звірі геометрія"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 600,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "G2tJQNnR5VF71fN9",
+  "pip:prev_hash": "sha256:10c0d6fca6ed400ae3bac62ffe02db40ff164752c243d65f2dc277b8766ffe43",
+  "pip:product_nonce": "630790.RQH7G1F",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/G2tJQNnR5VF71fN9.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.RQH7G1F",
+    "price": 600,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:X_m9EdfhPNR-Pn0VyWpCplTiup8cvmFVxe1UvYk-q2tHv7avFODk0-K0tgEnZZo-J5Nnt1fISq9sjse-PFrtBw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:4cdf8958f01212aeb0b3c3924ea7be4b72a82a47f681a3191d2d9572caf2bc6b"
+}

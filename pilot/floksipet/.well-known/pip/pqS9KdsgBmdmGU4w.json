@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велюр",
+    "pattern": "луі чорний",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "худі",
+    "fiber": "polyester",
+    "stretch": "так",
+    "weight_g": 55.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Худі «луі чорний» з велюру",
+      "description": "Худі для котів сфінксів, виконано з велюру, з принтом «луі чорний»; розмір L. Приємний та довговічний велюр добре тягнеться. Капюшон захищає голову та вушка. М’яке та еластичне. Догляд простий: делікатне прання при 30°C, швидко сохне, прасування не потрібне, форма та колір зберігаються надовго, прасування не знадобиться. У цьому вбранні улюбленцю комфортно за температури 17°C. Для великих котів породи сфінкс, вага 4,5-5,5 кг (розмір L); за сумніву між розмірами обирайте більший. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "keywords": [
+        "худі",
+        "велюр",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "луі чорний"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Худі"
+    }
+  },
+  "commerce": {
+    "suggested_price": 470,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "pqS9KdsgBmdmGU4w",
+  "pip:prev_hash": "sha256:86a393c7454634c373284dcc9472b14aa7e883cfbc223c17807a5002b981f0a6",
+  "pip:product_nonce": "630790.1WTX8QL",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/pqS9KdsgBmdmGU4w.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.1WTX8QL",
+    "price": 470,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 55.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Худі"
+  },
+  "pip:signature": "base64url:a0IJhydFGS-639VlQ6tHS8ba2eZQ4umeu06GF8pSXCoQvih8SpKOXd9Xl21P1HZ_eSTRYxNXpRj40hjo-2WSBw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:413471f1db03822edacda21ec647a95c1daa86fae16ea789d8c7747243eee8d5"
+}

@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велюр",
+    "pattern": "леопард",
+    "size": "S",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "худі",
+    "fiber": "polyester",
+    "stretch": "так",
+    "weight_g": 55.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Худі «леопард» з велюру",
+      "description": "Худі для котів сфінксів, виконано з велюру, з принтом «леопард»; розмір S. Капюшон захищає голову та вушка. М’яке та еластичне. Приємний та довговічний велюр добре тягнеться. Делікатне прання при 30°C, швидко сохне, прасування не потрібне — річ добре зберігає форму та колір і не потребує прасування. Комфортний температурний режим носіння: 17°C. Розмір S — для дорослих котів малих і середніх розмірів, підходить від 3 місяців; якщо кіт між розмірами, краще взяти більший. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/photo/clothes/velur/hoodie/v_h_leo.webp"
+      ],
+      "keywords": [
+        "худі",
+        "велюр",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "леопард"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Худі"
+    }
+  },
+  "commerce": {
+    "suggested_price": 430,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "9TzCMBE4Ur2kZxgv",
+  "pip:prev_hash": "sha256:f7463b289ea63185d9d192c6c5c23279ef4f9e513721c211234763603a7f7648",
+  "pip:product_nonce": "630790.37YL95N",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/9TzCMBE4Ur2kZxgv.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.37YL95N",
+    "price": 430,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 55.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Худі"
+  },
+  "pip:signature": "base64url:ikSMz9RYYuCaV8iszzg3m9HY0EwZfANH-Db4jSFUw_gizNEDKDInJp0qURluqJBbAy4-DwVLPKartB0UXANuAg",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:ca4111455c3622e00d6b84e2839674c686e8b69b32f264e954262a91b93b6b3b"
+}

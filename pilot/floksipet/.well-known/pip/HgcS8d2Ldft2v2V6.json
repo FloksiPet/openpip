@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велюр",
+    "pattern": "гуччі",
+    "size": "XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "худі",
+    "fiber": "polyester",
+    "stretch": "так",
+    "weight_g": 55.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Худі «гуччі» з велюру",
+      "description": "Модель «Худі» пошита з велюру, з принтом «гуччі», розмір XL — створена спеціально для котів сфінксів. Приємний та довговічний велюр добре тягнеться. Капюшон захищає голову та вушка. М’яке та еластичне. Комфортний температурний режим носіння: 17°C. Делікатне прання при 30°C, швидко сохне, прасування не потрібне — річ добре зберігає форму та колір і не потребує прасування. Для дуже великих котів сфінксів, вага 5,5-6,5 кг (розмір XL); за сумніву між розмірами обирайте більший. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "keywords": [
+        "худі",
+        "велюр",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "гуччі"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Худі"
+    }
+  },
+  "commerce": {
+    "suggested_price": 490,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "HgcS8d2Ldft2v2V6",
+  "pip:prev_hash": "sha256:1cc532a04d7159cf3adb6cc950b8cf35d5822ec1c93311cef8eefe8fc3392c6e",
+  "pip:product_nonce": "630790.1KMUL88",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/HgcS8d2Ldft2v2V6.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.1KMUL88",
+    "price": 490,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 55.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Худі"
+  },
+  "pip:signature": "base64url:J5SyRyrl0i4ennhO2M57py5PiOFKrmLwNoSNQnWKl6DBKPS6kz35IQpTi_JYXhURW3-uaqTd4QCtJv0uqEoOAw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:0ef8d71d87d3d843f9272775b9e4a69d057d84b5e7b7c324c3173da56a47b6aa"
+}

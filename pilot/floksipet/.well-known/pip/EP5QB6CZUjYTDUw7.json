@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велюр",
+    "color": "золотий",
+    "size": "3XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "комбінезон",
+    "fiber": "polyester",
+    "stretch": "так",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон золотий з велюру",
+      "description": "Комбінезон для котів сфінксів, виконано з велюру, кольору золотий; розмір 3XL. Приємний та довговічний велюр добре тягнеться. Для прогулянок у прохолодну погоду. Захищає від протягів. Стильні прострочки. У цьому вбранні улюбленцю комфортно за температури 15–25°C. Делікатне прання при 30°C, швидко сохне, прасування не потрібне — річ добре зберігає форму та колір і не потребує прасування. Розмір 3XL підійде так: для дуже великих котів породи сфінкс, вага понад 6 кг. Якщо кіт на межі двох розмірів — беріть більший. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "keywords": [
+        "комбінезон",
+        "велюр",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "золотий"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 625,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "EP5QB6CZUjYTDUw7",
+  "pip:prev_hash": "sha256:9c14ce80d876ef75f68a4f7217e91f242c048f0d1f3c5bac6b5424f6bfb94033",
+  "pip:product_nonce": "630790.2CD5O2J",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/EP5QB6CZUjYTDUw7.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.2CD5O2J",
+    "price": 625,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:0-h0LO6KkJ8pllUvE6nXv-l2LMCPPcsEe1RIZaNUihh0i7c_7q1XUMtz5aasuMssP5bHPjPRG-QMEzRQYRMmCg",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:f985fb7b1da07fac43459fb766d66b75bcf1c5b5be00d5f651d2ba79f653d3bd"
+}

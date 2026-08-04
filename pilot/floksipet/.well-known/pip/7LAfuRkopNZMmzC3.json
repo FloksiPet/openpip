@@ -1,0 +1,70 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "pattern": "бебійоди",
+    "size": "XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "безрукавка",
+    "fiber": "polyester",
+    "weight_g": 50.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Безрукавка «бебійоди» з велсофту",
+      "description": "Модель «Безрукавка» пошита з велсофту, з принтом «бебійоди», розмір XL — створена спеціально для котів сфінксів. М’який велюровий велсофт забезпечує максимальне тепло. Повна свобода рухів. Не обмежує активність. Розмір XL підійде так: для дуже великих котів сфінксів, вага 5,5-6,5 кг. Якщо кіт на межі двох розмірів — беріть більший. У цьому вбранні улюбленцю комфортно за температури 16–20°C. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "images": [
+        "https://i.ibb.co/dtymBpW/image.png"
+      ],
+      "keywords": [
+        "безрукавка",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "бебійоди"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Безрукавка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 460,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "7LAfuRkopNZMmzC3",
+  "pip:prev_hash": "sha256:eac7869607bdb9815fe540afc0cc55f08503f6373cb47e309080d4510b26ef38",
+  "pip:product_nonce": "630790.IOKZ6P4",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/7LAfuRkopNZMmzC3.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.IOKZ6P4",
+    "price": 460,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 50.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Безрукавка"
+  },
+  "pip:signature": "base64url:uVbdrVbu5xmjUEvtVLbuejkZZoRiq0gr6GXfnQObbfxb_lC1NDmnLbPt4Mqo7zg3SzgpS7jC70cws6drcqb1DQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:327e57203d653f416ec812b208a88d97ce2065867d1bf4e5da64b78fd1d1df7f"
+}

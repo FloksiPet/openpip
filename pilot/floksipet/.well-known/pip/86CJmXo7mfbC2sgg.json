@@ -1,0 +1,72 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "полар",
+    "color": "графіт",
+    "size": "XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "modification": "снуд",
+    "type": "комбінезон",
+    "fiber": "polyester",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон снуд графіт з полару",
+      "description": "Комбінезон для котів сфінксів, виконано з полару, кольору графіт; розмір XL. Замість звичайної резинки — подовжена горловина-снуд, схожа на шарф-трубу з рібани, яка додатково захищає шийку від протягу. Полар забезпечує відмінну теплоізоляцію. Рекомендований діапазон температур для прогулянок: 15–20°C. Догляд простий: делікатне прання при 30°C, швидко сохне, прасування не потрібне, форма та колір зберігаються надовго, прасування не знадобиться. Для дуже великих котів сфінксів, вага 5,5-6,5 кг (розмір XL); за сумніву між розмірами обирайте більший. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "images": [
+        "https://floksipet.com/photo/clothes/polar/overalls/polar-snud-grafit.webp"
+      ],
+      "keywords": [
+        "комбінезон",
+        "полар",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "графіт",
+        "снуд"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 720,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "86CJmXo7mfbC2sgg",
+  "pip:prev_hash": "sha256:068dd28fd85e9c29dabe3e8df46690d89e5e1403a789aa25517930d381a5d76c",
+  "pip:product_nonce": "630790.BWTLCY5",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/86CJmXo7mfbC2sgg.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.BWTLCY5",
+    "price": 720,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:pb7fUaKGh91tR_FrQBG0ydHVotxowUrQXxHji8c0ybCtediIAYzrwf6cTfirAbMJ6z3GQnZ3Y_I6-mQ5uQ8kBQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:9058a84cbbd997ab1b21ea09182106001634baba3c0c618ea976c7a4c9c432ef"
+}

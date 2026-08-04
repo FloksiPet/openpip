@@ -1,0 +1,70 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "pattern": "олені",
+    "size": "S",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "безрукавка",
+    "fiber": "polyester",
+    "weight_g": 50.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Безрукавка «олені» з велсофту",
+      "description": "Модель «Безрукавка» пошита з велсофту, з принтом «олені», розмір S — створена спеціально для котів сфінксів. М’який велюровий велсофт забезпечує максимальне тепло. Повна свобода рухів. Не обмежує активність. Делікатне прання при 30°C, швидко сохне, прасування не потрібне — річ добре зберігає форму та колір і не потребує прасування. У цьому вбранні улюбленцю комфортно за температури 16–20°C. Розмір S — для дорослих котів малих і середніх розмірів, підходить від 3 місяців; якщо кіт між розмірами, краще взяти більший. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "images": [
+        "https://i.ibb.co/Nnj3NPQ/1.png"
+      ],
+      "keywords": [
+        "безрукавка",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "олені"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Безрукавка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 420,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "3ovWRaoUqXWY3deL",
+  "pip:prev_hash": "sha256:9adb5ac657f846cb4bbe33736ef25014a161f0f77f3ee9f4ea9435c0cb8c3fa8",
+  "pip:product_nonce": "630790.1YO3A1D",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/3ovWRaoUqXWY3deL.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.1YO3A1D",
+    "price": 420,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 50.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Безрукавка"
+  },
+  "pip:signature": "base64url:OLzFheHs4o3E86cYpgTqwf3zy2i7DD7wFX1CaWRJVJRbXswHjyuLWd6BDIWLVgxad09_WDOxuXrfcbO2z2sdDg",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:5175e339c176ac842174b9b703d4db7ee927e964a9ccc91baf1d3dc4e87d9f4a"
+}

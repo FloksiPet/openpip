@@ -1,0 +1,67 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "color": "чорний",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "комбінезон",
+    "fiber": "polyester",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон чорний з велсофту",
+      "description": "Модель «Комбінезон» пошита з велсофту, кольору чорний, розмір L — створена спеціально для котів сфінксів. М’який велюровий велсофт забезпечує максимальне тепло. Для прогулянок у прохолодну погоду. Захищає від протягів. Стильні прострочки. Розмір L підійде так: для великих котів породи сфінкс, вага 4,5-5,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Рекомендований діапазон температур для прогулянок: 15–20°C. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "keywords": [
+        "комбінезон",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "чорний"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 640,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "6gUk5AJ1JeVuL3Ym",
+  "pip:prev_hash": "sha256:9a6480b8dcab04f11250e7b36c6060519023cd0f9962f4306c5ff609a106f972",
+  "pip:product_nonce": "630790.27BMI3E",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/6gUk5AJ1JeVuL3Ym.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.27BMI3E",
+    "price": 640,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:PsKEl17D5RYOSRLmsEgzcLALjE6GNXATBmF8bosRO6edJ9ltO2vtK4Ibzdf5vpyf8L-FdG9N1HSvxqEuw1H7Aw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:77da115a2c18b44da079fb5d541be24729cc7f3e4a10720a37434edd96076df2"
+}

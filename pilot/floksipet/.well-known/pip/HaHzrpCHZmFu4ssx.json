@@ -1,0 +1,67 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "color": "грейпфрут",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "безрукавка",
+    "fiber": "polyester",
+    "weight_g": 50.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Безрукавка грейпфрут з велсофту",
+      "description": "Безрукавка для котів сфінксів, виконано з велсофту, кольору грейпфрут; розмір L. Повна свобода рухів. Не обмежує активність. М’який велюровий велсофт забезпечує максимальне тепло. Делікатне прання при 30°C, швидко сохне, прасування не потрібне — річ добре зберігає форму та колір і не потребує прасування. Розмір L підійде так: для великих котів породи сфінкс, вага 4,5-5,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Комфортний температурний режим носіння: 16–20°C. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "keywords": [
+        "безрукавка",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "грейпфрут"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Безрукавка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 450,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "HaHzrpCHZmFu4ssx",
+  "pip:prev_hash": "sha256:43ecb5eee2ac6b0c9750578cd1b376b212a12e2ec744fb8fdd8eda2651cbd3ab",
+  "pip:product_nonce": "630790.L5S8HQ0",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/HaHzrpCHZmFu4ssx.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.L5S8HQ0",
+    "price": 450,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 50.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Безрукавка"
+  },
+  "pip:signature": "base64url:0bD9yAXfJkvcZFxWB-7MXbWS1aTA1I8JbtYVxCb6VkAtvg17w_7fmFZNeKKTtKaKO-vAkjWP0x90PbPY6mU2DQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:a24ddd4ff2510fa5054fa7248332a03a45dda515cbf4c795c239efd47de30b03"
+}

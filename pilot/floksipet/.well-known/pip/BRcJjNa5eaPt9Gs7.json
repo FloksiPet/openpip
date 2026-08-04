@@ -1,0 +1,70 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "color": "блакитний",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "безрукавка",
+    "fiber": "polyester",
+    "weight_g": 50.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Безрукавка блакитний з велсофту",
+      "description": "Безрукавка для котів сфінксів, виконано з велсофту, кольору блакитний; розмір L. М’який велюровий велсофт забезпечує максимальне тепло. Повна свобода рухів. Не обмежує активність. У цьому вбранні улюбленцю комфортно за температури 16–20°C. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Розмір L підійде так: для великих котів породи сфінкс, вага 4,5-5,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "images": [
+        "https://i.ibb.co/4YKtYrT/image.png"
+      ],
+      "keywords": [
+        "безрукавка",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "блакитний"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Безрукавка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 450,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "BRcJjNa5eaPt9Gs7",
+  "pip:prev_hash": "sha256:48cfed0466cba76a90eec9eb45f6eb8c9e609150762a7002bde73fdc33d2138e",
+  "pip:product_nonce": "630790.33MWSN3",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/BRcJjNa5eaPt9Gs7.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.33MWSN3",
+    "price": 450,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 50.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Безрукавка"
+  },
+  "pip:signature": "base64url:6Bl_2uB0bq-mYdIrn_UBr5WJAs5j1_E60OZdtxprxcx2vq_2T7nwyR4r1CCsi8pCDlHURCSxQLc0-X3i-Rj6Ag",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:c28a50e0ed72ee55dd75377632eb4f6e4306688c72b0c3be963ff17f252a8372"
+}

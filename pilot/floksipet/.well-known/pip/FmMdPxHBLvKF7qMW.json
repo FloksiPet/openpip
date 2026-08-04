@@ -1,0 +1,70 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "полар",
+    "color": "бордо",
+    "size": "S",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "комбінезон",
+    "fiber": "polyester",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон бордо з полару",
+      "description": "Комбінезон для котів сфінксів, виконано з полару, кольору бордо; розмір S. Полар забезпечує відмінну теплоізоляцію. Для прогулянок у прохолодну погоду. Захищає від протягів. Стильні прострочки. Делікатне прання при 30°C, швидко сохне, прасування не потрібне — річ добре зберігає форму та колір і не потребує прасування. Розмір S — для дорослих котів малих і середніх розмірів, підходить від 3 місяців; якщо кіт між розмірами, краще взяти більший. Рекомендований діапазон температур для прогулянок: 15–20°C. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "images": [
+        "https://i.ibb.co/px5HqWg/9.webp"
+      ],
+      "keywords": [
+        "комбінезон",
+        "полар",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "бордо"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 660,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "FmMdPxHBLvKF7qMW",
+  "pip:prev_hash": "sha256:f7654b3100c6d805a35483649a02d1a866944eb9a8a7030a9dff5212f76bbad5",
+  "pip:product_nonce": "630790.NPI2QG5",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/FmMdPxHBLvKF7qMW.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.NPI2QG5",
+    "price": 660,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:kh2agVufAXyUGss7Kh9YZY_MM6o2sQ2poosbreMcaS_4NMRyKo6zxJMKX_mj3hmT6DPfPxbHzo2VIdC6meFJCg",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:1e0103611014f8396188e0192350df3705f84e6107ca0ed384d709c4588690cc"
+}

@@ -74,11 +74,25 @@ def test_vector_counts() -> None:
 
 # ── 2. Quoted pilot size matches the published bundle ────────────────────────
 def test_pilot_product_count() -> None:
-    bundle = REPO / "pilot" / "floksipet" / ".well-known" / "pip" / "index.json"
-    if not bundle.exists():
-        ok("pilot bundle absent — skipped")
+    # index.json is the pointer index (§34); the full catalogue lives in
+    # bundle.json (§33 Variant C). Older layouts put the bundle at index.json,
+    # so accept either rather than fail on a historical checkout.
+    wk = REPO / "pilot" / "floksipet" / ".well-known" / "pip"
+    real = None
+    for name in ("bundle.json", "index.json"):
+        p = wk / name
+        if not p.exists():
+            continue
+        data = json.loads(p.read_text())
+        if "pip:feeds" in data:
+            real = len(data["pip:feeds"])
+            break
+        if "pip:pids" in data:
+            real = len(data["pip:pids"])
+            break
+    if real is None:
+        ok("pilot catalogue absent — skipped")
         return
-    real = len(json.loads(bundle.read_text())["pip:feeds"])
     claim_re = re.compile(r"(\d{3,5})\s*(?:products?|товар)", re.I)
     bad: list[str] = []
     for p in (REPO / "pilot").rglob("*.md"):

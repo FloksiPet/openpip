@@ -1,0 +1,70 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "pattern": "клітинка",
+    "size": "XS",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "безрукавка",
+    "fiber": "polyester",
+    "weight_g": 50.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Безрукавка «клітинка» з велсофту",
+      "description": "Безрукавка з велсофту з принтом «клітинка» для котів сфінксів, розмір XS. М’який велюровий велсофт забезпечує максимальне тепло. Повна свобода рухів. Не обмежує активність. Комфортний температурний режим носіння: 16–20°C. Розмір XS підійде так: для підлітків або дорослих котів малих розмірів. Якщо кіт на межі двох розмірів — беріть більший. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "images": [
+        "https://i.ibb.co/ykKgt07/image.png"
+      ],
+      "keywords": [
+        "безрукавка",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "клітинка"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Безрукавка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 395,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "GtEpAKnbRuWY5tE1",
+  "pip:prev_hash": "sha256:b49bf47c8ef26a6b378ebaea3ecc908f5fb5088493046d436b399be5fbef4b1c",
+  "pip:product_nonce": "630790.AEZ3GVN",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/GtEpAKnbRuWY5tE1.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.AEZ3GVN",
+    "price": 395,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 50.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Безрукавка"
+  },
+  "pip:signature": "base64url:IKZQzWMURXYAd0eDxn3xniP0FcShBxREpA78Rc9JU9xpU1WIiKEPQJHdf2aIj63AVVKQubSwBW-vB9GV9BRoBQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:1fb728431f9d2c0366a0c6023edad91abcc75a88ecb28d697f58c5d6a22defa7"
+}

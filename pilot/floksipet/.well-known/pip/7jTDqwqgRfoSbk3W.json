@@ -1,0 +1,70 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "color": "грейпфрут",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "комбінезон",
+    "fiber": "polyester",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон грейпфрут з велсофту",
+      "description": "Комбінезон з велсофту кольору грейпфрут для котів сфінксів, розмір L. Для прогулянок у прохолодну погоду. Захищає від протягів. Стильні прострочки. М’який велюровий велсофт забезпечує максимальне тепло. Догляд простий: делікатне прання при 30°C, швидко сохне, прасування не потрібне, форма та колір зберігаються надовго, прасування не знадобиться. У цьому вбранні улюбленцю комфортно за температури 15–20°C. Розмір L підійде так: для великих котів породи сфінкс, вага 4,5-5,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "images": [
+        "https://floksipet.com/photo/clothes/velsoft/overalls/w_k_graypfrut.webp"
+      ],
+      "keywords": [
+        "комбінезон",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "грейпфрут"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 640,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "7jTDqwqgRfoSbk3W",
+  "pip:prev_hash": "sha256:2d5995bb1de743caccc8834ff7a9f7c1150e67204c271972c37bfcfa9aafbe59",
+  "pip:product_nonce": "630790.TDL7HWD",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/7jTDqwqgRfoSbk3W.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.TDL7HWD",
+    "price": 640,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:eBMtweAO0oLuGWV8FMQ1JGvYpeyK3thVh0tmAcMflrasOq0Z_Wl4z2tkbRI2PkgA_5X3sSoXdAK4g1lCEMa1CQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:8a33012b83a6d12eb011f91a1d0f3eed38ae1f549fe7244e28ed8daccc88c048"
+}

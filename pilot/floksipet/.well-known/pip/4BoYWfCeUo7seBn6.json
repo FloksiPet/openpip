@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "черепа+троянди",
+    "size": "XS",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "футболка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Футболка «черепа+троянди» з кулірки",
+      "description": "Футболка з кулірки з принтом «черепа+троянди» для котів сфінксів, розмір XS. Натуральна бавовна дихає та відводить вологу. Повна свобода рухів. Не обмежує активність. Догляд простий: прання при 30°C, без відбілювача, сушити в тіні, форма та колір зберігаються надовго, прасування не знадобиться. Розмір XS підійде так: для підлітків або дорослих котів малих розмірів. Якщо кіт на межі двох розмірів — беріть більший. Комфортний температурний режим носіння: 19°C. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "keywords": [
+        "футболка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "черепа+троянди"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Футболка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 350,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "4BoYWfCeUo7seBn6",
+  "pip:prev_hash": "sha256:9c44c9ce26b530f5effc24682bca880d063aa9ff7f66808d707f50c85628800f",
+  "pip:product_nonce": "630790.B60LBQU",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/4BoYWfCeUo7seBn6.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.B60LBQU",
+    "price": 350,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Футболка"
+  },
+  "pip:signature": "base64url:oFW5-kc5a2Dj7TAsUDfOusYP5aGQKBrLKa6proNpuAkt-2P1S6rxmrpM6wbWd1ivFfsUbDgmBxUGn6fK_hJbBA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:617b79621f86cc8fe55bca0bf9e9d81907f2adfb9d6ceab76e6006426e6b0a50"
+}

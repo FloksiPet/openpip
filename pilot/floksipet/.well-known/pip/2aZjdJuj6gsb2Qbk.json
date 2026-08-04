@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велюр",
+    "color": "буряк",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "безрукавка",
+    "fiber": "polyester",
+    "stretch": "так",
+    "weight_g": 50.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Безрукавка буряк з велюру",
+      "description": "Безрукавка для котів сфінксів, виконано з велюру, кольору буряк; розмір L. Повна свобода рухів. Не обмежує активність. Приємний та довговічний велюр добре тягнеться. У цьому вбранні улюбленцю комфортно за температури 18°C. Делікатне прання при 30°C, швидко сохне, прасування не потрібне — річ добре зберігає форму та колір і не потребує прасування. Розмір L підійде так: для великих котів породи сфінкс, вага 4,5-5,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "keywords": [
+        "безрукавка",
+        "велюр",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "буряк"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Безрукавка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 400,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "2aZjdJuj6gsb2Qbk",
+  "pip:prev_hash": "sha256:576a62014489c03007e187c897b005f892f9ec62540ee9def4038fdc35319f57",
+  "pip:product_nonce": "630790.2ZFFJCG",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/2aZjdJuj6gsb2Qbk.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.2ZFFJCG",
+    "price": 400,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 50.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Безрукавка"
+  },
+  "pip:signature": "base64url:swHrOEllRhjv1bC9O6InSVhIo1nXBpGvsB34z0q5b9_-SU8dHpVyR0PJMsP00Ji5sG5XoWpRUpZ_qXP8ifXICA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:a7351d373d53296ef23c7f89eb871dcecf81a9df6564286a0d9768a722e21e96"
+}

@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "ківі",
+    "size": "2",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "футболка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Футболка «ківі» з кулірки",
+      "description": "Модель «Футболка» пошита з кулірки, з принтом «ківі», розмір 2 — створена спеціально для котів сфінксів. Натуральна бавовна дихає та відводить вологу. Повна свобода рухів. Не обмежує активність. Комфортний температурний режим носіння: 19°C. Підходить для кошенят від 3 місяців (розмір 2); за сумніву між розмірами обирайте більший. Прання при 30°C, без відбілювача, сушити в тіні; тканина не втрачає форму і колір навіть після частого прання. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "images": [
+        "https://i.ibb.co/ 1TQLSwb/image.png"
+      ],
+      "keywords": [
+        "футболка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "ківі"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Футболка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 330,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "GxcKECvEFAzd4M14",
+  "pip:prev_hash": "sha256:13615b0099529011850dc741dc988e299a25b56429746e1087a5a51605e4d974",
+  "pip:product_nonce": "630790.33FRB06",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/GxcKECvEFAzd4M14.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.33FRB06",
+    "price": 330,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Футболка"
+  },
+  "pip:signature": "base64url:DpohVYXnzQGoJtnoRtj5zPkIvplSRboXJ4-EdIdeVyY6t7cITC0LS1SeSxcycCikPBzhyMcozkM2JXyR9NFBBg",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:a6db0d6729614574ad6585280b991ec988c489cb1a486faf24b3a897f3c0023a"
+}

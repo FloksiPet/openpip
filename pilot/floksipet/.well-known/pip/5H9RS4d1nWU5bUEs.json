@@ -1,0 +1,70 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "полар",
+    "pattern": "клітинка червона",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "худі",
+    "fiber": "polyester",
+    "weight_g": 55.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Худі «клітинка червона» з полару",
+      "description": "Худі для котів сфінксів, виконано з полару, з принтом «клітинка червона»; розмір L. Капюшон захищає голову та вушка. М’яке та еластичне. Полар забезпечує відмінну теплоізоляцію. Розмір L — для великих котів породи сфінкс, вага 4,5-5,5 кг; якщо кіт між розмірами, краще взяти більший. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Комфортний температурний режим носіння: 15–20°C. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/photo/clothes/polar/hoodi/p_h_klitunkachervona.webp"
+      ],
+      "keywords": [
+        "худі",
+        "полар",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "клітинка червона"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Худі"
+    }
+  },
+  "commerce": {
+    "suggested_price": 490,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "5H9RS4d1nWU5bUEs",
+  "pip:prev_hash": "sha256:86882282128ef32a188d306c8699064875c79698fba8a4a8786125675635955a",
+  "pip:product_nonce": "630790.30H3PC5",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/5H9RS4d1nWU5bUEs.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.30H3PC5",
+    "price": 490,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 55.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Худі"
+  },
+  "pip:signature": "base64url:AaW-aZagwK6AmBezQGgQzg8C2VOCxWOt9rIRKbHMzzRfrh9440zJGOjiVJUJMKi8T1_FjiiBqo4FHyt5WCYlBg",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:e3dc69fe15837432f122c043f2a007c726fcbe44523dbcbceb825c9bfda3778a"
+}

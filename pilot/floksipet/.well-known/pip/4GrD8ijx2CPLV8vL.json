@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велюр",
+    "pattern": "сіро-бежевий",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "худі",
+    "fiber": "polyester",
+    "stretch": "так",
+    "weight_g": 55.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Худі «сіро-бежевий» з велюру",
+      "description": "Худі для котів сфінксів, виконано з велюру, з принтом «сіро-бежевий»; розмір L. Приємний та довговічний велюр добре тягнеться. Капюшон захищає голову та вушка. М’яке та еластичне. Для великих котів породи сфінкс, вага 4,5-5,5 кг (розмір L); за сумніву між розмірами обирайте більший. Рекомендований діапазон температур для прогулянок: 17°C. Догляд простий: делікатне прання при 30°C, швидко сохне, прасування не потрібне, форма та колір зберігаються надовго, прасування не знадобиться. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "keywords": [
+        "худі",
+        "велюр",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "сіро-бежевий"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Худі"
+    }
+  },
+  "commerce": {
+    "suggested_price": 470,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "4GrD8ijx2CPLV8vL",
+  "pip:prev_hash": "sha256:9f12292bcda0cdf37a7cf8785408fbffa934d4f4b5b8f545130a414d3ec1985f",
+  "pip:product_nonce": "630790.32PUI8O",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/4GrD8ijx2CPLV8vL.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.32PUI8O",
+    "price": 470,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 55.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Худі"
+  },
+  "pip:signature": "base64url:TeFz21u5lcJN1M2B2caYRb-bNGm31MhuXDDCr5hrm8fAuF1WnkBHEbb_oikjWsif1m6C8JK-jqGBJgnmpXIaBw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:01b0b85b2400d5230351170af716cdd2884abf5631b9291ef5f7b84141227280"
+}

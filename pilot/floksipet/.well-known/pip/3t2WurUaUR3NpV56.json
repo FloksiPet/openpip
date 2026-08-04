@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "перці",
+    "size": "XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "футболка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 40.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Футболка «перці» з кулірки",
+      "description": "Модель «Футболка» пошита з кулірки, з принтом «перці», розмір XL — створена спеціально для котів сфінксів. Повна свобода рухів. Не обмежує активність. Натуральна бавовна дихає та відводить вологу. Для дуже великих котів сфінксів, вага 5,5-6,5 кг (розмір XL); за сумніву між розмірами обирайте більший. Комфортний температурний режим носіння: 19°C. Прання при 30°C, без відбілювача, сушити в тіні — річ добре зберігає форму та колір і не потребує прасування. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "images": [
+        "https://i.ibb.co/zrxxPB4/31-1.png"
+      ],
+      "keywords": [
+        "футболка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "перці"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Футболка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 410,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "3t2WurUaUR3NpV56",
+  "pip:prev_hash": "sha256:f1203580edbddd15f78339f64cef104affad923ff4f2e2fec387a3973d815b6c",
+  "pip:product_nonce": "630790.3PP55FO",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/3t2WurUaUR3NpV56.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.3PP55FO",
+    "price": 410,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 40.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Футболка"
+  },
+  "pip:signature": "base64url:CwdOOeUTcXcHvVXcEG4O2puX4BwWpqKUkGFrs7DQHJ8FWGrBJVwkFqUXemvNnXqYgvLVnErAnu9kH4dpDQi6AA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:7e66ea04d3dddcc79cc3a8f3c7a701f3aed6221f5125dbbb9e3fe8b331195558"
+}

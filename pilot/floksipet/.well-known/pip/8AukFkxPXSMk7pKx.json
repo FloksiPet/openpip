@@ -1,0 +1,67 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "color": "зелений",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "комбінезон",
+    "fiber": "polyester",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон зелений з велсофту",
+      "description": "Комбінезон для котів сфінксів, виконано з велсофту, кольору зелений; розмір M. М’який велюровий велсофт забезпечує максимальне тепло. Для прогулянок у прохолодну погоду. Захищає від протягів. Стильні прострочки. Комфортний температурний режим носіння: 15–20°C. Догляд простий: делікатне прання при 30°C, швидко сохне, прасування не потрібне, форма та колір зберігаються надовго, прасування не знадобиться. Розмір M — стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг; якщо кіт між розмірами, краще взяти більший. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "keywords": [
+        "комбінезон",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "зелений"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 630,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "8AukFkxPXSMk7pKx",
+  "pip:prev_hash": "sha256:5599c3b26cc19838ea58a2f995797b44b14d5a789cedf73ae2bc203f988e792a",
+  "pip:product_nonce": "630790.FKQYA9B",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/8AukFkxPXSMk7pKx.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.FKQYA9B",
+    "price": 630,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:lEfyHcn7jX679FvDhF7wgufEFgXZ4vkAgpTDXjfv-8uIhF4vGAU3EkJgvi-vInn77iRiLVYqmKIVv8a_RW0VAQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:e434f0a51d739db094627555f02b06040b7bbbedef8ee06b5b0f2996d386552b"
+}

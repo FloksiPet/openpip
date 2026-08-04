@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велюр",
+    "color": "вино",
+    "size": "XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "худі",
+    "fiber": "polyester",
+    "stretch": "так",
+    "weight_g": 55.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Худі вино з велюру",
+      "description": "Модель «Худі» пошита з велюру, кольору вино, розмір XL — створена спеціально для котів сфінксів. Капюшон захищає голову та вушка. М’яке та еластичне. Приємний та довговічний велюр добре тягнеться. Рекомендований діапазон температур для прогулянок: 17°C. Розмір XL — для дуже великих котів сфінксів, вага 5,5-6,5 кг; якщо кіт між розмірами, краще взяти більший. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "images": [
+        "https://floksipet.com/photo/clothes/velur/hoodie/v_h_vine.webp"
+      ],
+      "keywords": [
+        "худі",
+        "велюр",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "вино"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Худі"
+    }
+  },
+  "commerce": {
+    "suggested_price": 490,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "FrbjpCGWgiXtPsAh",
+  "pip:prev_hash": "sha256:6dd01347bbbf071961d5a376c241e6ce0965105f328fc2b8934e7dbcf8cc5522",
+  "pip:product_nonce": "630790.3EOAOY1",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/FrbjpCGWgiXtPsAh.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.3EOAOY1",
+    "price": 490,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 55.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Худі"
+  },
+  "pip:signature": "base64url:PPJhvganh8A9ynESN8M7FTALlF9u7X4F9_due2kQeasWdo-eAtjFIMr-esUfLLMCcvQhUdzWtCJw3rbc1BeADw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:368c6ac12b75b6c48aefa260d6c6ea8aa3b87641a7ac8edfc045a976473f4cd7"
+}

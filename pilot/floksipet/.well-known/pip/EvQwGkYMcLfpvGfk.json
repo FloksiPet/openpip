@@ -1,0 +1,63 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "pattern": "блакитний + беж",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "modification": "2в1",
+    "type": "комбінезон",
+    "fiber": "polyester",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон 2в1 «блакитний + беж» з велсофту",
+      "description": "Модель «Комбінезон» пошита з велсофту, з принтом «блакитний + беж», розмір L — створена спеціально для котів сфінксів. М’який велюровий велсофт забезпечує максимальне тепло. Комфортний температурний режим носіння: 15–20°C. Для великих котів породи сфінкс, вага 4,5-5,5 кг (розмір L); за сумніву між розмірами обирайте більший. Догляд простий: делікатне прання при 30°C, швидко сохне, прасування не потрібне, форма та колір зберігаються надовго, прасування не знадобиться. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "keywords": [
+        "комбінезон",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "блакитний + беж",
+        "2в1"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "pip:pid": "EvQwGkYMcLfpvGfk",
+  "pip:prev_hash": "sha256:5b10f3119ccf28aac44c2d977ac3593ca456dec4e3ac412df138cc62d32541d7",
+  "pip:product_nonce": "630790.ZHEQNGY",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/EvQwGkYMcLfpvGfk.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.ZHEQNGY",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:Ur92uEZaYcCzZjrJvD-bQGsmSkxqOeBOOxfbAEeDSs4bO99yGVqTZ_t2qhny6c7T0EEXllAGMX0Mfk-gXadnBw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:ef5f18d268bf8c6f96a92af1aa7d8514fdb4ffc791199e803ba30adaef3667f9"
+}

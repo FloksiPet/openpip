@@ -132,7 +132,8 @@ jobs:
           import json
           from jsonschema import Draft202012Validator, RefResolver
 
-          bundle = json.load(open("pilot/floksipet/.well-known/pip/index.json"))
+          # index.json is the pointer index (§34); the catalogue is bundle.json (§33 C)
+          bundle = json.load(open("pilot/floksipet/.well-known/pip/bundle.json"))
           schema = json.load(open("schemas/feed-bundle.schema.json"))
           signed = json.load(open("schemas/signed-feed.schema.json"))
           store  = {schema["$id"]: schema, signed["$id"]: signed}

@@ -1,0 +1,70 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "мікрофліс",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "modification": "застібка-плечі",
+    "type": "жилетка",
+    "fiber": "polyester",
+    "weight_g": 50.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Жилетка із застібкою на плечах з мікрофлісу",
+      "description": "Модель «Жилетка» пошита з мікрофлісу, в асортименті кольорів, розмір M — створена спеціально для котів сфінксів. Легкий мікрофліс швидко сохне та зберігає тепло. Двостороння жилетка з пришитими швами та застібками на двох плечах. Не обмежує рухи під час ігор. Легко одягати та знімати. Два образи в одному. Рекомендований діапазон температур для прогулянок: 18°C. Розмір M — стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг; якщо кіт між розмірами, краще взяти більший. Догляд простий: делікатне прання при 30°C, швидко сохне, прасування не потрібне, форма та колір зберігаються надовго, прасування не знадобиться. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/photo/clothes/flice/west2/green-red-west2.webp"
+      ],
+      "keywords": [
+        "жилетка",
+        "мікрофліс",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "застібка-плечі"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Жилетка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 560,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "5UiTLgN283aB2FwF",
+  "pip:prev_hash": "sha256:136f590dcd83fb9c52d60e19dbad8ec90ce894eb2528c9f9c970584a12281633",
+  "pip:product_nonce": "630790.3ESSFUF",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/5UiTLgN283aB2FwF.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.3ESSFUF",
+    "price": 560,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 50.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Жилетка"
+  },
+  "pip:signature": "base64url:KxifPCTOzMrNeAzd2s6u1_wISB3b5E8vTapY-0IW2ff8L1QfcGCvAdHH_312kaWADFpc3Tqjoa5mfGbNtsGJAA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:1474d6e14113a19e89fd457ce70a1c0e068f2d99ab0963104e2fa68f3c1b29fa"
+}

@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "pattern": "їжаки",
+    "size": "2XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "худі",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 55.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Худі «їжаки» з кулірки",
+      "description": "Худі для котів сфінксів, виконано з кулірки, з принтом «їжаки»; розмір 2XL. Капюшон захищає голову та вушка. М’яке та еластичне. Натуральна бавовна дихає та відводить вологу. Розмір 2XL підійде так: для дуже великих котів породи сфінкс, вага понад 6 кг. Якщо кіт на межі двох розмірів — беріть більший. У цьому вбранні улюбленцю комфортно за температури 18°C. Прання при 30°C, без відбілювача, сушити в тіні; тканина не втрачає форму і колір навіть після частого прання. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "images": [
+        "https://i.ibb.co/ss0ntSG/4.webp"
+      ],
+      "keywords": [
+        "худі",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "їжаки"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Худі"
+    }
+  },
+  "commerce": {
+    "suggested_price": 470,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "7zn1dPyDcqMb9SBC",
+  "pip:prev_hash": "sha256:119520e844a14ed84ac7619c363f55e6983fd4f7e3c812fd445e8e1f83c986c2",
+  "pip:product_nonce": "630790.2PJHZUB",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/7zn1dPyDcqMb9SBC.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.2PJHZUB",
+    "price": 470,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 55.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Худі"
+  },
+  "pip:signature": "base64url:rvEBK5-BetlwkZJjFeT9UBrMvXq-t7fdsMLb_e6JpRoxYPkysshQMr551nez4q2JnkwYhzXnHFKqLaRGW8HyAQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:5dc5fac1c7467b945b676b5639ea129295a8e6462c86d2c8539a8e6973425721"
+}

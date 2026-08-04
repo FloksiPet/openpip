@@ -1,0 +1,67 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "pattern": "блакитний+беж",
+    "size": "XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "худі",
+    "fiber": "polyester",
+    "weight_g": 55.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Худі «блакитний+беж» з велсофту",
+      "description": "Худі з велсофту з принтом «блакитний+беж» для котів сфінксів, розмір XL. Капюшон захищає голову та вушка. М’яке та еластичне. М’який велюровий велсофт забезпечує максимальне тепло. У цьому вбранні улюбленцю комфортно за температури 16–20°C. Розмір XL підійде так: для дуже великих котів сфінксів, вага 5,5-6,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Догляд простий: делікатне прання при 30°C, швидко сохне, прасування не потрібне, форма та колір зберігаються надовго, прасування не знадобиться. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "keywords": [
+        "худі",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "блакитний+беж"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Худі"
+    }
+  },
+  "commerce": {
+    "suggested_price": 500,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "FQdZrYfvfd6LpDXS",
+  "pip:prev_hash": "sha256:d98720d8c245694fd284f0332de154429e244037e4366f880489d901c437fd58",
+  "pip:product_nonce": "630790.MCV0IHH",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/FQdZrYfvfd6LpDXS.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.MCV0IHH",
+    "price": 500,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 55.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Худі"
+  },
+  "pip:signature": "base64url:hWiyQtfG41x90SX8dBTnemHZjoRwx3mfgEonnWCycH-Sh8AAO4b8ei-aVU4phKjBR2dooL1i_rX-Kx0CVbHbDA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:c46be86c8f96a2619d84f6597b45edf557b61d26763e8abe36da45c57c3e7ffe"
+}

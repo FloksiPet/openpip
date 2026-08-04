@@ -1,0 +1,69 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "size": "S",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "кепка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 15.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Кепка з кулірки",
+      "description": "Кепка для котів сфінксів, виконано з кулірки, в асортименті кольорів; розмір S. Стильний головний убір. Натуральна бавовна дихає та відводить вологу. Прання при 30°C, без відбілювача, сушити в тіні — річ добре зберігає форму та колір і не потребує прасування. Розмір S підійде так: для дорослих котів малих і середніх розмірів, підходить від 3 місяців. Якщо кіт на межі двох розмірів — беріть більший. Універсальна демісезонна річ, яку можна носити в широкому діапазоні погоди. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "images": [
+        "https://i.ibb.co/LpCFSrk/4-1.png"
+      ],
+      "keywords": [
+        "кепка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Кепка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 350,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "AXCnaonHvsk7tLwW",
+  "pip:prev_hash": "sha256:5ec9bdb29ac74b6ef553af4e4ab69ba26d73ca4015cd9376c6a80e3f55b2381b",
+  "pip:product_nonce": "630790.X37ODAM",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/AXCnaonHvsk7tLwW.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.X37ODAM",
+    "price": 350,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 15.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Кепка"
+  },
+  "pip:signature": "base64url:jDMMLrSJDKvOpnJsPLXYN-G1j5ZmuXlpgOavpoM_QO9Y7AoiBtToXT85YH70z3R5tvT3VqOWw8oOrBWIi_NrBA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:b93c8da4bc732e9c27eb4d6b557200baec7f6b74936aafed02c362cf25f7c507"
+}

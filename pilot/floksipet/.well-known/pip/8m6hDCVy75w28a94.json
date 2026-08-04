@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "європолар",
+    "color": "молочний",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "худі",
+    "fiber": "polyester",
+    "stretch": "так",
+    "weight_g": 55.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Худі молочний з європолару",
+      "description": "Модель «Худі» пошита з європолару, кольору молочний, розмір L — створена спеціально для котів сфінксів. Європолар м’який та пружний, тепліший за звичайний фліс. Капюшон захищає голову та вушка. М’яке та еластичне. Розмір L підійде так: для великих котів породи сфінкс, вага 4,5-5,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Носити можна цілий демісезон, погодні рамки тут не критичні. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "keywords": [
+        "худі",
+        "європолар",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "молочний"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Худі"
+    }
+  },
+  "commerce": {
+    "suggested_price": 550,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "8m6hDCVy75w28a94",
+  "pip:prev_hash": "sha256:16496fbc05f933d373ae4758f8604fcee5c81cf8051f674aaff39365988214de",
+  "pip:product_nonce": "630790.Q0BLI8N",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/8m6hDCVy75w28a94.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.Q0BLI8N",
+    "price": 550,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 55.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Худі"
+  },
+  "pip:signature": "base64url:KUQAtxJvCYpDM5J5t7TK_Zsufnrp3VjmG6Y-ZfFc-3bMMjekHEOgWmrM001UZgncz6t1DXeziBrKBrtuaSALDg",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:c5134de592120015f633a40aa51b185a8c163a88537de75dd88ed24c66727528"
+}

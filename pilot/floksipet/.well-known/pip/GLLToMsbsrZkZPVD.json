@@ -1,0 +1,69 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "плащівка",
+    "color": "чорний",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "modification": "утеплений",
+    "type": "жилет",
+    "fiber": "polyester",
+    "weight_g": 50.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Жилет утеплений чорний з плащівки",
+      "description": "Жилет з плащівки кольору чорний для котів сфінксів, розмір M. Щільна плащівка практична та добре тримає форму. Не обмежує рухи під час ігор. Підходить на демісезон — без прив’язки до вузького температурного діапазону. Розмір M підійде так: стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг. Якщо кіт на межі двох розмірів — беріть більший. Додатковий шар утеплювача для комфорту при нижчих температурах. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "keywords": [
+        "жилет",
+        "плащівка",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "чорний",
+        "утеплений"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Жилет"
+    }
+  },
+  "commerce": {
+    "suggested_price": 830,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "GLLToMsbsrZkZPVD",
+  "pip:prev_hash": "sha256:5d744892915ae5f2efb3eed4e0c5bdda8bad31912696ddb8cc9660e5a291e5e7",
+  "pip:product_nonce": "630790.1K69NI7",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/GLLToMsbsrZkZPVD.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.1K69NI7",
+    "price": 830,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 50.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Жилет"
+  },
+  "pip:signature": "base64url:rh2_3g3EbyT3yWaphL3VmQQUL_P5dEMso_Atq2wF6ilVv-F1gFjptKW-JPq3Ms8ygbo_VC6hTBHoPDn5s0j-AA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:e1e54bf6f45741f03edeb535709fbbdc2db16c535df5ce66de905250a86dd5b9"
+}

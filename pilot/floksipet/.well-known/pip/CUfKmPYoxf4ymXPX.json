@@ -1,0 +1,67 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "полар",
+    "pattern": "синій+сірий меланж",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "комбінезон",
+    "fiber": "polyester",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон «синій+сірий меланж» з полару",
+      "description": "Комбінезон для котів сфінксів, виконано з полару, з принтом «синій+сірий меланж»; розмір L. Для прогулянок у прохолодну погоду. Захищає від протягів. Стильні прострочки. Полар забезпечує відмінну теплоізоляцію. Делікатне прання при 30°C, швидко сохне, прасування не потрібне — річ добре зберігає форму та колір і не потребує прасування. Комфортний температурний режим носіння: 15–20°C. Для великих котів породи сфінкс, вага 4,5-5,5 кг (розмір L); за сумніву між розмірами обирайте більший. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "keywords": [
+        "комбінезон",
+        "полар",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "синій+сірий меланж"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 680,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "CUfKmPYoxf4ymXPX",
+  "pip:prev_hash": "sha256:83f4e404e7a2855266f4239defcd0b1ef83cdbfea3985d3856e154f64719105e",
+  "pip:product_nonce": "630790.CMH3XBH",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/CUfKmPYoxf4ymXPX.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.CMH3XBH",
+    "price": 680,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:zVR1AeHVDRWSXFva2p81z62LqKhNe4WyAYP73p1UyUlZM5w5x_V5VfcDasjDGFuy0C3oVYHCUWxRvWWquuMKDw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:6517f503cb47ac0a0b02fcf0f9444628b3cf48b45ad090e6bf9ed886f1894a2b"
+}

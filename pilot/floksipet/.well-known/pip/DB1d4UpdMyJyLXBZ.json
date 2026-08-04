@@ -1,0 +1,61 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "color": "зелений",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "халат",
+    "fiber": "polyester",
+    "weight_g": 60.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Халат зелений з велсофту",
+      "description": "Халат для котів сфінксів, виконано з велсофту, кольору зелений; розмір L. М’який та затишний для відпочинку вдома. М’який велюровий велсофт забезпечує максимальне тепло. Носити можна цілий демісезон, погодні рамки тут не критичні. Для великих котів породи сфінкс, вага 4,5-5,5 кг (розмір L); за сумніву між розмірами обирайте більший. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Floksi Pet шиє спеціально для сфінксів та інших лисих порід: м’які шви не натирають шкіру, доставляємо Новою Поштою по всій Україні, повернення можливе протягом 2 днів.",
+      "keywords": [
+        "халат",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "зелений"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Халат"
+    }
+  },
+  "pip:pid": "DB1d4UpdMyJyLXBZ",
+  "pip:prev_hash": "sha256:87d097351aaedd01741f9f6d8a620714bcbbddc50cd6e90a8646e16598307cea",
+  "pip:product_nonce": "630790.1JN411V",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/DB1d4UpdMyJyLXBZ.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.1JN411V",
+    "shippingWeight": {
+      "value": 60.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Халат"
+  },
+  "pip:signature": "base64url:9UPOFZsjEw83qbZJbZ1iUoT13jHgIG-Cm8qT8HBq-ollMmA1GY_lrTjnu3TKaTiFpFqFhNr1vYF2QFvzY-7zDQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:d6d64de8dc271bd5619f3422e127ffc44f8713be4cacc1b25d54a8d34a57a844"
+}

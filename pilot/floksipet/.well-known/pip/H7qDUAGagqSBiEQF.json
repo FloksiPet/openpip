@@ -1,0 +1,70 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "плащівка",
+    "pattern": "вангог",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "шапочка для душа",
+    "fiber": "polyester",
+    "weight_g": 60.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Шапочка для душа «вангог» з плащівки",
+      "description": "Шапочка для душа для котів сфінксів, виконано з плащівки, з принтом «вангог»; розмір L. Щільна плащівка практична та добре тримає форму. Захищає вушка від води під час купання. Розмір L — для великих котів породи сфінкс, вага 4,5-5,5 кг; якщо кіт між розмірами, краще взяти більший. Універсальна демісезонна річ, яку можна носити в широкому діапазоні погоди. Делікатне прання при 30°C, швидко сохне, прасування не потрібне — річ добре зберігає форму та колір і не потребує прасування. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/photo/clothes/raincoat/swimming_cap/r_sc_vangoh.webp"
+      ],
+      "keywords": [
+        "шапочка для душа",
+        "плащівка",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "вангог"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Шапочка для душа"
+    }
+  },
+  "commerce": {
+    "suggested_price": 290,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "H7qDUAGagqSBiEQF",
+  "pip:prev_hash": "sha256:a4d74646808a8b87a36b61428e2a9b8d56a649ccbcde41ccc4a9f5883bff6228",
+  "pip:product_nonce": "630790.XFQGMAK",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/H7qDUAGagqSBiEQF.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.XFQGMAK",
+    "price": 290,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 60.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Шапочка для душа"
+  },
+  "pip:signature": "base64url:cO7wHwt4MbCcoRMTPsVe5L5no2WlkWdMUuiLLx7QHB6ZKua1xN1QNDB5f-d8XbEYqWf6T7jYmJ6PlYQyFaRPBA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:662b96231ed560da64b16502febb9d76a2d668b9a48908aa8d479b37fdd11af8"
+}

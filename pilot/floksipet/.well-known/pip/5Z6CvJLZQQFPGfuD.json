@@ -1,0 +1,71 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велюр",
+    "pattern": "леопард",
+    "size": "S",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "комбінезон",
+    "fiber": "polyester",
+    "stretch": "так",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон «леопард» з велюру",
+      "description": "Комбінезон для котів сфінксів, виконано з велюру, з принтом «леопард»; розмір S. Для прогулянок у прохолодну погоду. Захищає від протягів. Стильні прострочки. Приємний та довговічний велюр добре тягнеться. Розмір S — для дорослих котів малих і середніх розмірів, підходить від 3 місяців; якщо кіт між розмірами, краще взяти більший. У цьому вбранні улюбленцю комфортно за температури 15–25°C. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "images": [
+        "https://floksipet.com/photo/clothes/velur/overalls/v_k_leopard.webp"
+      ],
+      "keywords": [
+        "комбінезон",
+        "велюр",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "леопард"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 560,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "5Z6CvJLZQQFPGfuD",
+  "pip:prev_hash": "sha256:6c902053dcc0e7caf21d76bb2a78ad77f7ebe986833898da2924607cd31f599e",
+  "pip:product_nonce": "630790.24EC224",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/5Z6CvJLZQQFPGfuD.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.24EC224",
+    "price": 560,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:cGsX84GACKh78K4SOM709yVnIZlKys0kVyZdMPOrj7Dib6ZQu6aKGm_WhiDE3CLjDbwHmlJ8ENrmnR46mOnXDA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:3a1592466b21cf7b66706ba8520c98bc0f90a6de5e128545e0ad3066308c5b65"
+}

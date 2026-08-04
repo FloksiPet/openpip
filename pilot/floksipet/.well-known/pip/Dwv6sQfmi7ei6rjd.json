@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велюр",
+    "color": "ягідний",
+    "size": "XS",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "комбінезон",
+    "fiber": "polyester",
+    "stretch": "так",
+    "weight_g": 100.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Комбінезон ягідний з велюру",
+      "description": "Модель «Комбінезон» пошита з велюру, кольору ягідний, розмір XS — створена спеціально для котів сфінксів. Приємний та довговічний велюр добре тягнеться. Для прогулянок у прохолодну погоду. Захищає від протягів. Стильні прострочки. Догляд простий: делікатне прання при 30°C, швидко сохне, прасування не потрібне, форма та колір зберігаються надовго, прасування не знадобиться. Розмір XS — для підлітків або дорослих котів малих розмірів; якщо кіт між розмірами, краще взяти більший. У цьому вбранні улюбленцю комфортно за температури 15–25°C. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "keywords": [
+        "комбінезон",
+        "велюр",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "ягідний"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Комбінезон"
+    }
+  },
+  "commerce": {
+    "suggested_price": 540,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "Dwv6sQfmi7ei6rjd",
+  "pip:prev_hash": "sha256:63cac7d8bd6d2f8987bdd217b66e30efbaef2020183525c9a318a6464cf3e326",
+  "pip:product_nonce": "630790.3VBZSI1",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/Dwv6sQfmi7ei6rjd.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.3VBZSI1",
+    "price": 540,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 100.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Комбінезон"
+  },
+  "pip:signature": "base64url:aZDZS-vNrhOk2cOtMvg2mMqrxtzehtUjJK18dbKJY4pLjBSPVlwJnfjYpB6jyaI3lhOyFJE8JvQ6LmGpDWadAQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:cabbd2fd7b295a2753486ef95e3a3f6fa018b3b521fa8f5e1d453fd01bbcb303"
+}

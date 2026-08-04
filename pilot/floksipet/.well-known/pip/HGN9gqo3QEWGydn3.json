@@ -1,0 +1,69 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "панама",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 15.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Панама з кулірки",
+      "description": "Панама для котів сфінксів, виконано з кулірки, в асортименті кольорів; розмір L. Натуральна бавовна дихає та відводить вологу. Стильний головний убір. Носити можна цілий демісезон, погодні рамки тут не критичні. Розмір L — для великих котів породи сфінкс, вага 4,5-5,5 кг; якщо кіт між розмірами, краще взяти більший. Догляд простий: прання при 30°C, без відбілювача, сушити в тіні, форма та колір зберігаються надовго, прасування не знадобиться. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "images": [
+        "https://i.ibb.co/Njr2Hhk/IMG-3903.png"
+      ],
+      "keywords": [
+        "панама",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Панама"
+    }
+  },
+  "commerce": {
+    "suggested_price": 350,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "HGN9gqo3QEWGydn3",
+  "pip:prev_hash": "sha256:955bfc999245a7d626906ab195e03e1342229bdd3d05c240bc2ce578d906ada5",
+  "pip:product_nonce": "630790.3JM571N",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/HGN9gqo3QEWGydn3.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.3JM571N",
+    "price": 350,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 15.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Панама"
+  },
+  "pip:signature": "base64url:TY9C7hCrGX2Qk8kPGaCTObQpc9ySt8cupqdTaYoR23awIZtHbDBmfUgBm_OABGgBbBetZzZdGhsHAqIJDRLTCw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:87782de27dc5c982139e00b80d4c11aa42bc878f6a9d27149a4abf7d4c21336d"
+}

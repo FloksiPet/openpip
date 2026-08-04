@@ -1,0 +1,68 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "size": "M",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "шапка",
+    "fiber": "polyester",
+    "weight_g": 15.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Шапка з велсофту",
+      "description": "Шапка для котів сфінксів, виконано з велсофту, в асортименті кольорів; розмір M. Тепла шапка для захисту від холоду. М’який велюровий велсофт забезпечує максимальне тепло. Стандартний розмір для більшості дорослих котів, вага 3,8-4,5 кг (розмір M); за сумніву між розмірами обирайте більший. Підходить на демісезон — без прив’язки до вузького температурного діапазону. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "images": [
+        "https://i.ibb.co/FYfQFwF/13-1.png"
+      ],
+      "keywords": [
+        "шапка",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Шапка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 250,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "EGBvbZfwBSYZ8dzi",
+  "pip:prev_hash": "sha256:5ad2912663654a1bf29324a1fae44aa038dbd119f502007371fae973ecceb663",
+  "pip:product_nonce": "630790.19GWLZC",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/EGBvbZfwBSYZ8dzi.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.19GWLZC",
+    "price": 250,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 15.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Шапка"
+  },
+  "pip:signature": "base64url:Ld-1_hMkC2L6_3Sk--Ba6Ma3R444HV4MsX21YX9gcLxcOAbRJvq2BN7wYcvumWrQI5WIwtltOKe06qhlNtrKDQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:063fb1bfe0363de16881b54faa56fd801ef163aaec46e8afa7f3ed84317058ad"
+}

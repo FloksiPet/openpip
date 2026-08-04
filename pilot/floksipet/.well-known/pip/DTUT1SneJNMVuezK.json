@@ -1,0 +1,67 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "велсофт",
+    "color": "грейпфрут",
+    "size": "L",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "піжама",
+    "fiber": "polyester",
+    "weight_g": 60.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Піжама грейпфрут з велсофту",
+      "description": "Модель «Піжама» пошита з велсофту, кольору грейпфрут, розмір L — створена спеціально для котів сфінксів. Штанці є, рукавів немає — по суті безрукавка, зшита разом зі штанцями; м’яка та затишна для сну. М’який велюровий велсофт забезпечує максимальне тепло. Розмір L — для великих котів породи сфінкс, вага 4,5-5,5 кг; якщо кіт між розмірами, краще взяти більший. Делікатне прання при 30°C, швидко сохне, прасування не потрібне; тканина не втрачає форму і колір навіть після частого прання. Підходить на демісезон — без прив’язки до вузького температурного діапазону. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "keywords": [
+        "піжама",
+        "велсофт",
+        "polyester",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів",
+        "грейпфрут"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Піжама"
+    }
+  },
+  "commerce": {
+    "suggested_price": 640,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "DTUT1SneJNMVuezK",
+  "pip:prev_hash": "sha256:42a47498c3e034a21e7aaaeea4b7bd24ae514ec84e5c427a5766b396307fdfc0",
+  "pip:product_nonce": "630790.XBVYJID",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/DTUT1SneJNMVuezK.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "InStock",
+    "sku": "630790.XBVYJID",
+    "price": 640,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 60.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Піжама"
+  },
+  "pip:signature": "base64url:_h89haPAVrD1U9V0sah8Xa44dskCnotdshr5ppZL1Rt-ZkbOMp1dH2HNB7aDJFHobqy_KW_8S97uAzxcJxvADQ",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:c0faf3ceba912720712262a6306e2901fe933a961f7c99c60b3122bc82870107"
+}

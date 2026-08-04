@@ -1,0 +1,69 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "size": "3XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "кепка",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 15.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Кепка з кулірки",
+      "description": "Кепка для котів сфінксів, виконано з кулірки, в асортименті кольорів; розмір 3XL. Натуральна бавовна дихає та відводить вологу. Стильний головний убір. Догляд простий: прання при 30°C, без відбілювача, сушити в тіні, форма та колір зберігаються надовго, прасування не знадобиться. Універсальна демісезонна річ, яку можна носити в широкому діапазоні погоди. Для дуже великих котів породи сфінкс, вага понад 6 кг (розмір 3XL); за сумніву між розмірами обирайте більший. Ми у Floksi Pet створюємо одяг саме для сфінксів та інших порід котів — шви м’які й не натирають, відправка Новою Поштою по Україні, повернути товар можна протягом 2 днів.",
+      "images": [
+        "https://i.ibb.co/LpCFSrk/4-1.png"
+      ],
+      "keywords": [
+        "кепка",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Кепка"
+    }
+  },
+  "commerce": {
+    "suggested_price": 350,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "CZPh6c6aH9WXUG9d",
+  "pip:prev_hash": "sha256:cb91f49b052cb9d8eeb641f463c9ea5e1a09dded8f77fd5892de14575ea993ea",
+  "pip:product_nonce": "630790.4XFRMMD",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/CZPh6c6aH9WXUG9d.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.4XFRMMD",
+    "price": 350,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 15.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Кепка"
+  },
+  "pip:signature": "base64url:QbB2EIhFjnnxTSryXRio2UmLEM54ULN6mIEjCLo1RuELhF2Xxu1Uj5NthcAS4GYnIcoPr2_k4htLbe0hITtBBw",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:033893f450af3d02742a64108c96d46d3cba44522147e3c8494f73ad90701496"
+}

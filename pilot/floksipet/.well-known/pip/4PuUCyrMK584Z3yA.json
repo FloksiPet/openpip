@@ -1,0 +1,69 @@
+{
+  "invariant": {
+    "country_of_origin": "UA",
+    "brand": "Floksi Pet",
+    "material": "кулір",
+    "size": "3XL",
+    "gender": "unisex",
+    "age_group": "adult",
+    "type": "панама",
+    "fiber": "cotton",
+    "stretch": "так",
+    "weight_g": 15.0
+  },
+  "localized": {
+    "uk": {
+      "inLanguage": "uk",
+      "source": "manufacturer",
+      "name": "Панама з кулірки",
+      "description": "Модель «Панама» пошита з кулірки, в асортименті кольорів, розмір 3XL — створена спеціально для котів сфінксів. Натуральна бавовна дихає та відводить вологу. Стильний головний убір. Для дуже великих котів породи сфінкс, вага понад 6 кг (розмір 3XL); за сумніву між розмірами обирайте більший. Універсальна демісезонна річ, яку можна носити в широкому діапазоні погоди. Прання при 30°C, без відбілювача, сушити в тіні — річ добре зберігає форму та колір і не потребує прасування. Floksi Pet — бренд для сфінксів: м’які шви без натирання, швидка доставка Новою Поштою по Україні, повернення протягом 2 днів з уточненням причин.",
+      "images": [
+        "https://i.ibb.co/Njr2Hhk/IMG-3903.png"
+      ],
+      "keywords": [
+        "панама",
+        "кулір",
+        "cotton",
+        "одяг для котів",
+        "одяг для сфінксів",
+        "для лисих котів"
+      ],
+      "category": "Товари для тварин/Одяг для котів/Панама"
+    }
+  },
+  "commerce": {
+    "suggested_price": 350,
+    "price_currency": "UAH"
+  },
+  "pip:pid": "4PuUCyrMK584Z3yA",
+  "pip:prev_hash": "sha256:f0c2ca788df0390dadfa52a03f0831d94b8cf2ab04941af3975a415211dda5ad",
+  "pip:product_nonce": "630790.9VJGL9R",
+  "pip:protocol_id": "pip/1.0/db8dc559",
+  "pip:pubkey": "base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+  "pip:seq": 2,
+  "pip:status": "active",
+  "pip:vid": 1,
+  "pip:anchor_domain": "floksipet.com",
+  "pip:roles": [
+    "creator",
+    "manufacturer"
+  ],
+  "pip:feed_url": "https://floksipet.com/.well-known/pip/4PuUCyrMK584Z3yA.json",
+  "offers": {
+    "@type": "Offer",
+    "itemCondition": "new",
+    "availability": "OutOfStock",
+    "sku": "630790.9VJGL9R",
+    "price": 350,
+    "priceCurrency": "UAH",
+    "shippingWeight": {
+      "value": 15.0,
+      "unitCode": "GRM"
+    },
+    "google_product_category": "5029",
+    "product_type": "Товари для тварин/Одяг для котів/Панама"
+  },
+  "pip:signature": "base64url:QAZ-87fb4n41xXSxKjBOAFUSyIdOjMhnNcMiUzJyFmYWTsQ-Zk_hgYQ3go0-CPy6ZBLB7s8Bz05Xady2KUhYDA",
+  "pip:signed_at": "2026-08-04T04:22:17Z",
+  "pip:feed_hash": "sha256:c9ce753a06b4135c8c4d48d885ee498c4f6aad02b7cac88c3292395a5873e8bb"
+}
