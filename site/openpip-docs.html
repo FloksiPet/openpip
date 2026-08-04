@@ -236,6 +236,10 @@ tr:hover td{background:var(--bg3)}
 .mono{font-family:var(--mono)}.pi-color{color:var(--pi)}.accent{color:var(--accent)}
 .inline-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mt-sm{margin-top:8px}.mt{margin-top:16px}
+
+.lang-btn{margin-left:10px;padding:3px 9px;border-radius:7px;border:1px solid currentColor;
+ background:transparent;color:inherit;font:600 12px/1 inherit;cursor:pointer;opacity:.75}
+.lang-btn:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -245,6 +249,7 @@ tr:hover td{background:var(--bg3)}
   <a href="#" class="nav-brand">
     <span class="nav-pi">π</span>
     <span class="nav-name">openpip.org</span>
+    <button id="lang" class="lang-btn" title="EN / UA" aria-label="Switch language">UA</button>
     <span class="nav-ver">v2.2</span>
   </a>
   <div class="nav-links">
@@ -273,8 +278,8 @@ tr:hover td{background:var(--bg3)}
     <span class="badge">Spec v2.2</span>
     <span class="badge">100% Client-side</span>
   </div>
-  <h1>Product Identity Protocol</h1>
-  <p>A cryptographic standard for giving any physical or digital product a permanent, unforgeable, self-verifiable identity. No central registry. No fees. Anchored to the mathematical constant π.</p>
+  <h1 data-i18n="x001">Product Identity Protocol</h1>
+  <p data-i18n="x002">A cryptographic standard for giving any physical or digital product a permanent, unforgeable, self-verifiable identity. No central registry. No fees. Anchored to the mathematical constant π.</p>
   <div class="hero-links">
     <a href="#quickstart" class="hero-link-primary">Quick Start (5 min)</a>
     <a href="#algorithm" class="hero-link-ghost">Algorithm Reference</a>
@@ -344,16 +349,16 @@ tr:hover td{background:var(--bg3)}
 <!-- ───────────── OVERVIEW ───────────── -->
 <section class="section" id="overview">
   <h2>Overview</h2>
-  <p>PIP assigns every product a <strong>16-character PID</strong> (Product Identity) derived deterministically from the creator's Ed25519 public key and a product nonce. The PID is permanent, unforgeable without the private key, and verifiable by anyone offline.</p>
+  <p data-i18n="x003">PIP assigns every product a <strong>16-character PID</strong> (Product Identity) derived deterministically from the creator's Ed25519 public key and a product nonce. The PID is permanent, unforgeable without the private key, and verifiable by anyone offline.</p>
 
   <div class="card">
-    <h4>What PIP solves</h4>
+    <h4 data-i18n="x004">What PIP solves</h4>
     <ul>
-      <li><strong>Counterfeit prevention</strong> — a PID cryptographically proves it was created by the private-key holder</li>
-      <li><strong>No central authority</strong> — verification is pure math, no API calls required</li>
-      <li><strong>Immutable invariants</strong> — physical properties (brand, material, GTIN) are signed and cannot be altered post-publication</li>
-      <li><strong>Supply chain transparency</strong> — roles (creator / manufacturer / dealer) encoded in the feed</li>
-      <li><strong>Google Merchant Center compatible</strong> — feed fields map directly to Shopping feed requirements</li>
+      <li data-i18n="x005"><strong>Counterfeit prevention</strong> — a PID cryptographically proves it was created by the private-key holder</li>
+      <li data-i18n="x006"><strong>No central authority</strong> — verification is pure math, no API calls required</li>
+      <li data-i18n="x007"><strong>Immutable invariants</strong> — physical properties (brand, material, GTIN) are signed and cannot be altered post-publication</li>
+      <li data-i18n="x008"><strong>Supply chain transparency</strong> — roles (creator / manufacturer / dealer) encoded in the feed</li>
+      <li data-i18n="x009"><strong>Google Merchant Center compatible</strong> — feed fields map directly to Shopping feed requirements</li>
     </ul>
   </div>
 
@@ -365,12 +370,12 @@ tr:hover td{background:var(--bg3)}
 
 <!-- ───────────── CORE CONCEPTS ───────────── -->
 <section class="section" id="concepts">
-  <h2>Core Concepts</h2>
+  <h2 data-i18n="x010">Core Concepts</h2>
 
-  <h3>The PID (Product Identity)</h3>
-  <p>A PID is exactly <strong>16 Base58 characters</strong>, e.g. <code>5xcJLpHK3zUgNkT6</code>. It encodes the creator's identity and the product's unique nonce. Same inputs always produce the same PID — it is <em>deterministic</em>.</p>
+  <h3 data-i18n="x011">The PID (Product Identity)</h3>
+  <p data-i18n="x012">A PID is exactly <strong>16 Base58 characters</strong>, e.g. <code>5xcJLpHK3zUgNkT6</code>. It encodes the creator's identity and the product's unique nonce. Same inputs always produce the same PID — it is <em>deterministic</em>.</p>
 
-  <h3>Field model: invariant · localized · suggested price · dealer offer</h3>
+  <h3 data-i18n="x013">Field model: invariant · localized · suggested price · dealer offer</h3>
   <div class="legend">
     <span class="tag tag-inv">invariant</span> Physical facts — <strong>signed</strong>, immutable after first publication (brand, material, GTIN, weight…)
   </div>
@@ -385,24 +390,24 @@ tr:hover td{background:var(--bg3)}
   </div>
 
   <h3>Hash Chain</h3>
-  <p>Each product in a bundle is an <strong>independent, self-verifying genesis feed</strong> (<code>pip:seq=1</code>, <code>pip:prev_hash=GENESIS_HASH</code>). The hash chain links a <em>single PID's own versions over time</em> — a later feed's <code>pip:prev_hash</code> equals the previous <code>feed_hash</code> of the <strong>same</strong> PID — not different products in the bundle. Tampering with any past version of a PID breaks that PID's chain and is detectable (spec §23.5, D.5).</p>
+  <p data-i18n="x014">Each product in a bundle is an <strong>independent, self-verifying genesis feed</strong> (<code>pip:seq=1</code>, <code>pip:prev_hash=GENESIS_HASH</code>). The hash chain links a <em>single PID's own versions over time</em> — a later feed's <code>pip:prev_hash</code> equals the previous <code>feed_hash</code> of the <strong>same</strong> PID — not different products in the bundle. Tampering with any past version of a PID breaks that PID's chain and is detectable (spec §23.5, D.5).</p>
 
   <h3>Feed Types</h3>
-  <p><strong>Single feed</strong> (most common) — one producer, one <code>products</code> array, one signing key.<br>
+  <p data-i18n="x015"><strong>Single feed</strong> (most common) — one producer, one <code>products</code> array, one signing key.<br>
   <strong>Bundled feed / Variant C</strong> — an aggregator bundles multiple single feeds into a <code>pip:feeds</code> array. Each sub-feed is independently verifiable.</p>
 </section>
 
 <!-- ───────────── QUICK START ───────────── -->
 <section class="section" id="quickstart">
   <h2>Quick Start</h2>
-  <p>Publish your first signed PIP feed in 5 minutes using the <strong>browser-based Studio</strong> or the <strong>Node.js snippet</strong> below.</p>
+  <p data-i18n="x016">Publish your first signed PIP feed in 5 minutes using the <strong>browser-based Studio</strong> or the <strong>Node.js snippet</strong> below.</p>
 
   <div class="callout ok">
     <span class="callout-icon">🛠</span>
     <span><strong>No-code path:</strong> open <a href="./pip-studio.html">PIP Studio</a>, generate a key pair (Block 1), fill in your product (Block 3), download the ZIP and upload <code>index.json</code> to <code>/.well-known/pip/index.json</code>. Done.</span>
   </div>
 
-  <h3>Minimal Node.js example (no dependencies)</h3>
+  <h3 data-i18n="x017">Minimal Node.js example (no dependencies)</h3>
 
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">quickstart.mjs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -515,16 +520,16 @@ console.log(JSON.stringify(feed, null, 2));
 </code></pre>
   </div>
 
-  <p>For a production-ready implementation with real Ed25519 signing, see the <a href="#code-js">full JavaScript example</a> using <code>tweetnacl</code>.</p>
+  <p data-i18n="x018">For a production-ready implementation with real Ed25519 signing, see the <a href="#code-js">full JavaScript example</a> using <code>tweetnacl</code>.</p>
 </section>
 
 <!-- ───────────── ALGORITHM ───────────── -->
 <section class="section" id="algorithm">
-  <h2>Algorithm Reference</h2>
+  <h2 data-i18n="x019">Algorithm Reference</h2>
 
   <!-- KEY GEN -->
-  <h3 id="algo-keygen">Key Generation</h3>
-  <p>PIP uses <strong>Ed25519</strong> (RFC 8032). The user stores a 32-byte <em>seed</em> (private key). The public key is derived deterministically from the seed.</p>
+  <h3 id="algo-keygen" data-i18n="x020">Key Generation</h3>
+  <p data-i18n="x021">PIP uses <strong>Ed25519</strong> (RFC 8032). The user stores a 32-byte <em>seed</em> (private key). The public key is derived deterministically from the seed.</p>
 
   <div class="const-grid">
     <div class="const-item"><div class="const-label">Key type</div><div class="const-val">Ed25519 (Twisted Edwards)</div></div>
@@ -539,8 +544,8 @@ console.log(JSON.stringify(feed, null, 2));
   </div>
 
   <!-- PID DERIVATION -->
-  <h3 id="algo-pid">PID Derivation</h3>
-  <p>The PID is a <strong>permanent cryptographic fingerprint</strong> of (creator identity + product nonce). It is computed entirely from public information — anyone can verify it.</p>
+  <h3 id="algo-pid" data-i18n="x022">PID Derivation</h3>
+  <p data-i18n="x023">The PID is a <strong>permanent cryptographic fingerprint</strong> of (creator identity + product nonce). It is computed entirely from public information — anyone can verify it.</p>
 
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">pseudocode</span><span class="code-file">PID Algorithm</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -565,7 +570,7 @@ pid  = b58[0:16]
   </div>
 
   <div class="card">
-    <h4>Protocol constants (exact strings)</h4>
+    <h4 data-i18n="x024">Protocol constants (exact strings)</h4>
     <div class="const-grid">
       <div class="const-item" style="grid-column:1/-1">
         <div class="const-label">PIP_CONSTANT — used as prefix in PID payload</div>
@@ -587,8 +592,8 @@ pid  = b58[0:16]
   </div>
 
   <!-- CANONICAL JSON -->
-  <h3 id="algo-canonical">Canonical JSON (RFC 8785)</h3>
-  <p>Before signing or hashing, the payload object is serialized to <strong>canonical JSON</strong>: alphabetically sorted keys, no whitespace, Unicode characters preserved (not ASCII-escaped).</p>
+  <h3 id="algo-canonical" data-i18n="x025">Canonical JSON (RFC 8785)</h3>
+  <p data-i18n="x026">Before signing or hashing, the payload object is serialized to <strong>canonical JSON</strong>: alphabetically sorted keys, no whitespace, Unicode characters preserved (not ASCII-escaped).</p>
 
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">canonicalJSON.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -613,7 +618,7 @@ canonicalJSON({"name":"Дрон","brand":"Floksi","price":350})
 
   <!-- SIGNING -->
   <h3 id="algo-sign">Signing</h3>
-  <p>The <strong>signed payload</strong> is the product record <em>minus</em> a small unsigned set. Everything else is hashed and signed — <code>invariant</code>, <code>localized</code>, <code>commerce</code>, <code>sku_variants</code>, and the <code>pip:</code> core fields. Only transport/presentation metadata stays outside the signature: <code>pip:signature</code>, <code>pip:signed_at</code>, <code>pip:feed_hash</code>, <code>pip:feed_url</code>, <code>pip:transfer_from</code>, <code>pip:roles</code>, and the dealer <code>offers</code> block. The rule is a single source of truth: <code>signed_payload = record \ SIGNING_EXCLUDED</code> — the signer builds it and every verifier reconstructs it identically.</p>
+  <p data-i18n="x027">The <strong>signed payload</strong> is the product record <em>minus</em> a small unsigned set. Everything else is hashed and signed — <code>invariant</code>, <code>localized</code>, <code>commerce</code>, <code>sku_variants</code>, and the <code>pip:</code> core fields. Only transport/presentation metadata stays outside the signature: <code>pip:signature</code>, <code>pip:signed_at</code>, <code>pip:feed_hash</code>, <code>pip:feed_url</code>, <code>pip:transfer_from</code>, <code>pip:roles</code>, and the dealer <code>offers</code> block. The rule is a single source of truth: <code>signed_payload = record \ SIGNING_EXCLUDED</code> — the signer builds it and every verifier reconstructs it identically.</p>
 
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">signed-payload structure</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -653,17 +658,17 @@ const feedHash   = "sha256:" + bytesToHex(new Uint8Array(hashBytes));
   <!-- HASH CHAIN -->
   <h3 id="algo-chain">Hash Chain</h3>
   <div class="algo-steps">
-    <div class="algo-step"><div class="algo-step-body"><strong>Product #1: prev_hash = GENESIS_HASH</strong><p><code>"sha256:" + "0".repeat(64)</code> — always, for the first product in any feed or after <code>clearFeed()</code>.</p></div></div>
-    <div class="algo-step"><div class="algo-step-body"><strong>After signing product #N: compute its hash</strong><p><code>hash_N = "sha256:" + sha256hex( canonicalJSON( signedPayload_N ) )</code></p></div></div>
-    <div class="algo-step"><div class="algo-step-body"><strong>Every bundle member: prev_hash = GENESIS_HASH, seq = 1</strong><p>Each product is its own genesis, regardless of position in the bundle. Do NOT chain one product's hash into the next product's <code>pip:prev_hash</code>.</p></div></div>
-    <div class="algo-step"><div class="algo-step-body"><strong>A PID advances to seq = 2 only for a NEW version of that SAME PID</strong><p>Re-sign the same <code>pip:pid</code> with updated data; then <code>pip:prev_hash</code> = that PID's previous <code>feed_hash</code>. Adding more products to a bundle just appends more genesis records.</p></div></div>
+    <div class="algo-step"><div class="algo-step-body"><strong>Product #1: prev_hash = GENESIS_HASH</strong><p data-i18n="x028"><code>"sha256:" + "0".repeat(64)</code> — always, for the first product in any feed or after <code>clearFeed()</code>.</p></div></div>
+    <div class="algo-step"><div class="algo-step-body"><strong>After signing product #N: compute its hash</strong><p data-i18n="x029"><code>hash_N = "sha256:" + sha256hex( canonicalJSON( signedPayload_N ) )</code></p></div></div>
+    <div class="algo-step"><div class="algo-step-body"><strong>Every bundle member: prev_hash = GENESIS_HASH, seq = 1</strong><p data-i18n="x030">Each product is its own genesis, regardless of position in the bundle. Do NOT chain one product's hash into the next product's <code>pip:prev_hash</code>.</p></div></div>
+    <div class="algo-step"><div class="algo-step-body"><strong>A PID advances to seq = 2 only for a NEW version of that SAME PID</strong><p data-i18n="x031">Re-sign the same <code>pip:pid</code> with updated data; then <code>pip:prev_hash</code> = that PID's previous <code>feed_hash</code>. Adding more products to a bundle just appends more genesis records.</p></div></div>
   </div>
 </section>
 
 <!-- ───────────── FEED FORMAT ───────────── -->
 <section class="section" id="feed-format">
   <h2>Feed Format</h2>
-  <p>A PIP feed is a single JSON file, typically published at <code>/.well-known/pip/index.json</code>.</p>
+  <p data-i18n="x032">A PIP feed is a single JSON file, typically published at <code>/.well-known/pip/index.json</code>.</p>
 
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">json</span><span class="code-file">index.json — complete annotated example</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -732,7 +737,7 @@ const feedHash   = "sha256:" + bytesToHex(new Uint8Array(hashBytes));
 
 <!-- ───────────── FIELDS ───────────── -->
 <section class="section" id="fields">
-  <h2>Field Reference</h2>
+  <h2 data-i18n="x033">Field Reference</h2>
 
   <div class="legend">
     <span class="tag tag-inv">invariant</span> Signed, immutable after publication &nbsp;
@@ -742,119 +747,119 @@ const feedHash   = "sha256:" + bytesToHex(new Uint8Array(hashBytes));
     <span class="tag tag-req">required</span> Must be present for valid feed
   </div>
 
-  <h3>Feed-level fields</h3>
+  <h3 data-i18n="x034">Feed-level fields</h3>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
       <tbody>
-        <tr><td><code>pip:feed_version</code></td><td>string</td><td>Always <code>"2.2"</code></td></tr>
-        <tr><td><code>pip:owner_pubkey</code></td><td>string</td><td><code>"base64url:&lt;43 chars&gt;"</code> — Ed25519 public key of the feed owner <span class="tag tag-req">required</span></td></tr>
-        <tr><td><code>pip:protocol_id</code></td><td>string</td><td>Always <code>"pip/1.0/db8dc559"</code> <span class="tag tag-req">required</span></td></tr>
-        <tr><td><code>pip:roles</code></td><td>array</td><td><code>["creator"]</code> / <code>["manufacturer"]</code> / <code>["dealer"]</code> or combinations</td></tr>
-        <tr><td><code>pip:anchor_domain</code></td><td>string</td><td>Domain with DNS TXT record (e.g. <code>"floksi.ua"</code>). Required for manufacturer role.</td></tr>
-        <tr><td><code>pip:generated_at</code></td><td>ISO 8601</td><td>Feed generation timestamp</td></tr>
-        <tr><td><code>products</code></td><td>array</td><td>Array of product records <span class="tag tag-req">required</span></td></tr>
+        <tr><td data-i18n="x035"><code>pip:feed_version</code></td><td>string</td><td data-i18n="x036">Always <code>"2.2"</code></td></tr>
+        <tr><td data-i18n="x037"><code>pip:owner_pubkey</code></td><td>string</td><td data-i18n="x038"><code>"base64url:&lt;43 chars&gt;"</code> — Ed25519 public key of the feed owner <span class="tag tag-req">required</span></td></tr>
+        <tr><td data-i18n="x039"><code>pip:protocol_id</code></td><td>string</td><td data-i18n="x040">Always <code>"pip/1.0/db8dc559"</code> <span class="tag tag-req">required</span></td></tr>
+        <tr><td><code>pip:roles</code></td><td>array</td><td data-i18n="x041"><code>["creator"]</code> / <code>["manufacturer"]</code> / <code>["dealer"]</code> or combinations</td></tr>
+        <tr><td data-i18n="x042"><code>pip:anchor_domain</code></td><td>string</td><td data-i18n="x043">Domain with DNS TXT record (e.g. <code>"floksi.ua"</code>). Required for manufacturer role.</td></tr>
+        <tr><td data-i18n="x044"><code>pip:generated_at</code></td><td>ISO 8601</td><td data-i18n="x045">Feed generation timestamp</td></tr>
+        <tr><td><code>products</code></td><td>array</td><td data-i18n="x046">Array of product records <span class="tag tag-req">required</span></td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>Product record — signed payload fields</h3>
-  <p>These fields are <strong>canonicalized and signed</strong> (signed payload = record minus the unsigned set). <code>invariant</code>, <code>localized</code> and <code>commerce</code> carry the data; the <code>pip:</code> core fields anchor identity and the hash chain.</p>
+  <h3 data-i18n="x047">Product record — signed payload fields</h3>
+  <p data-i18n="x048">These fields are <strong>canonicalized and signed</strong> (signed payload = record minus the unsigned set). <code>invariant</code>, <code>localized</code> and <code>commerce</code> carry the data; the <code>pip:</code> core fields anchor identity and the hash chain.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
       <tbody>
-        <tr><td><code>invariant</code></td><td>object</td><td>Physical properties — signed, VID-locked (see invariant fields below)</td></tr>
-        <tr><td><code>localized</code></td><td>object</td><td>Language-keyed name/description/images — signed (see localized fields below)</td></tr>
-        <tr><td><code>commerce</code></td><td>object</td><td>MSRP: <code>suggested_price</code> + <code>price_currency</code> — signed, optional, updatable (§6.4)</td></tr>
-        <tr><td><code>pip:pid</code></td><td>string</td><td>16-char Base58 product identity <span class="tag tag-req">required</span></td></tr>
-        <tr><td><code>pip:prev_hash</code></td><td>string</td><td><code>"sha256:&lt;64 hex&gt;"</code> — <code>GENESIS_HASH</code> for a genesis (seq=1) record; for a later version of the SAME PID, the previous version's <code>feed_hash</code> <span class="tag tag-req">required</span></td></tr>
-        <tr><td><code>pip:product_nonce</code></td><td>string</td><td>Unique nonce used in PID derivation (e.g. <code>"product:sku-001"</code>) <span class="tag tag-req">required</span></td></tr>
-        <tr><td><code>pip:protocol_id</code></td><td>string</td><td><code>"pip/1.0/db8dc559"</code> <span class="tag tag-req">required</span></td></tr>
-        <tr><td><code>pip:pubkey</code></td><td>string</td><td><code>"base64url:&lt;43 chars&gt;"</code> — signer's public key <span class="tag tag-req">required</span></td></tr>
-        <tr><td><code>pip:seq</code></td><td>integer</td><td>1-based sequence number in this feed <span class="tag tag-req">required</span></td></tr>
-        <tr><td><code>pip:status</code></td><td>string</td><td>§32.3 lifecycle: <code>"draft"</code> → <code>"active"</code> → <code>"deprecated"</code> / <code>"archived"</code> / <code>"pending_transfer"</code></td></tr>
-        <tr><td><code>pip:vid</code></td><td>integer</td><td>Payload version, always <code>1</code> in v2.2</td></tr>
+        <tr><td><code>invariant</code></td><td>object</td><td data-i18n="x049">Physical properties — signed, VID-locked (see invariant fields below)</td></tr>
+        <tr><td><code>localized</code></td><td>object</td><td data-i18n="x050">Language-keyed name/description/images — signed (see localized fields below)</td></tr>
+        <tr><td><code>commerce</code></td><td>object</td><td data-i18n="x051">MSRP: <code>suggested_price</code> + <code>price_currency</code> — signed, optional, updatable (§6.4)</td></tr>
+        <tr><td><code>pip:pid</code></td><td>string</td><td data-i18n="x052">16-char Base58 product identity <span class="tag tag-req">required</span></td></tr>
+        <tr><td data-i18n="x053"><code>pip:prev_hash</code></td><td>string</td><td data-i18n="x054"><code>"sha256:&lt;64 hex&gt;"</code> — <code>GENESIS_HASH</code> for a genesis (seq=1) record; for a later version of the SAME PID, the previous version's <code>feed_hash</code> <span class="tag tag-req">required</span></td></tr>
+        <tr><td data-i18n="x055"><code>pip:product_nonce</code></td><td>string</td><td data-i18n="x056">Unique nonce used in PID derivation (e.g. <code>"product:sku-001"</code>) <span class="tag tag-req">required</span></td></tr>
+        <tr><td data-i18n="x057"><code>pip:protocol_id</code></td><td>string</td><td data-i18n="x058"><code>"pip/1.0/db8dc559"</code> <span class="tag tag-req">required</span></td></tr>
+        <tr><td><code>pip:pubkey</code></td><td>string</td><td data-i18n="x059"><code>"base64url:&lt;43 chars&gt;"</code> — signer's public key <span class="tag tag-req">required</span></td></tr>
+        <tr><td><code>pip:seq</code></td><td>integer</td><td data-i18n="x060">1-based sequence number in this feed <span class="tag tag-req">required</span></td></tr>
+        <tr><td><code>pip:status</code></td><td>string</td><td data-i18n="x061">§32.3 lifecycle: <code>"draft"</code> → <code>"active"</code> → <code>"deprecated"</code> / <code>"archived"</code> / <code>"pending_transfer"</code></td></tr>
+        <tr><td><code>pip:vid</code></td><td>integer</td><td data-i18n="x062">Payload version, always <code>1</code> in v2.2</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>Product record — unsigned metadata</h3>
+  <h3 data-i18n="x063">Product record — unsigned metadata</h3>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
       <tbody>
-        <tr><td><code>pip:signature</code></td><td>string</td><td><code>"base64url:&lt;86 chars&gt;"</code> — Ed25519 signature of canonicalJSON(signedPayload)</td></tr>
-        <tr><td><code>pip:signed_at</code></td><td>ISO 8601</td><td>Signing timestamp</td></tr>
-        <tr><td><code>pip:roles</code></td><td>array</td><td>Roles for this specific product record</td></tr>
-        <tr><td><code>pip:feed_url</code></td><td>URL</td><td>Canonical URL of this feed</td></tr>
-        <tr><td><code>offers</code></td><td>object</td><td>Dealer's actual price/availability — Schema.org Offer, unsigned (§6.3/§10)</td></tr>
+        <tr><td data-i18n="x064"><code>pip:signature</code></td><td>string</td><td data-i18n="x065"><code>"base64url:&lt;86 chars&gt;"</code> — Ed25519 signature of canonicalJSON(signedPayload)</td></tr>
+        <tr><td data-i18n="x066"><code>pip:signed_at</code></td><td>ISO 8601</td><td data-i18n="x067">Signing timestamp</td></tr>
+        <tr><td><code>pip:roles</code></td><td>array</td><td data-i18n="x068">Roles for this specific product record</td></tr>
+        <tr><td data-i18n="x069"><code>pip:feed_url</code></td><td>URL</td><td data-i18n="x070">Canonical URL of this feed</td></tr>
+        <tr><td><code>offers</code></td><td>object</td><td data-i18n="x071">Dealer's actual price/availability — Schema.org Offer, unsigned (§6.3/§10)</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3 id="fields-invariant">Invariant fields</h3>
+  <h3 id="fields-invariant" data-i18n="x072">Invariant fields</h3>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Field</th><th>Format</th><th>Google MC</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td><code>brand</code></td><td>string</td><td>Required</td><td>Brand name (canonical)</td></tr>
-        <tr><td><code>gtin</code></td><td>EAN-8/12/13/14</td><td>Required*</td><td>Luhn-validated</td></tr>
-        <tr><td><code>mpn</code></td><td>string</td><td>Required*</td><td>Manufacturer part number (* either gtin or mpn+brand)</td></tr>
-        <tr><td><code>condition</code></td><td>new / refurbished / used</td><td>Required</td><td>Product condition at manufacture</td></tr>
-        <tr><td><code>color</code></td><td>UPPERCASE string</td><td>Clothing req.</td><td>e.g. <code>RED</code>, <code>BLACK</code></td></tr>
-        <tr><td><code>material</code></td><td>UPPERCASE string</td><td>Optional</td><td>e.g. <code>COTTON</code>, <code>CERAMIC</code></td></tr>
-        <tr><td><code>gender</code></td><td>male / female / unisex</td><td>Clothing req.</td><td></td></tr>
-        <tr><td><code>age_group</code></td><td>adult / kids / infant / newborn</td><td>Clothing req.</td><td></td></tr>
-        <tr><td><code>size</code></td><td>string</td><td>Clothing req.</td><td>e.g. <code>40</code>, <code>XL</code></td></tr>
+        <tr><td><code>brand</code></td><td>string</td><td>Required</td><td data-i18n="x073">Brand name (canonical)</td></tr>
+        <tr><td><code>gtin</code></td><td data-i18n="x074">EAN-8/12/13/14</td><td>Required*</td><td data-i18n="x075">Luhn-validated</td></tr>
+        <tr><td><code>mpn</code></td><td>string</td><td>Required*</td><td data-i18n="x076">Manufacturer part number (* either gtin or mpn+brand)</td></tr>
+        <tr><td><code>condition</code></td><td data-i18n="x077">new / refurbished / used</td><td>Required</td><td data-i18n="x078">Product condition at manufacture</td></tr>
+        <tr><td><code>color</code></td><td data-i18n="x079">UPPERCASE string</td><td data-i18n="x080">Clothing req.</td><td data-i18n="x081">e.g. <code>RED</code>, <code>BLACK</code></td></tr>
+        <tr><td><code>material</code></td><td data-i18n="x082">UPPERCASE string</td><td>Optional</td><td data-i18n="x083">e.g. <code>COTTON</code>, <code>CERAMIC</code></td></tr>
+        <tr><td><code>gender</code></td><td data-i18n="x084">male / female / unisex</td><td data-i18n="x085">Clothing req.</td><td></td></tr>
+        <tr><td><code>age_group</code></td><td data-i18n="x086">adult / kids / infant / newborn</td><td data-i18n="x087">Clothing req.</td><td></td></tr>
+        <tr><td><code>size</code></td><td>string</td><td data-i18n="x088">Clothing req.</td><td>e.g. <code>40</code>, <code>XL</code></td></tr>
         <tr><td><code>size_system</code></td><td>EU / US / UK / IT / FR / DE / JP / AU</td><td>Optional</td><td></td></tr>
-        <tr><td><code>weight_g</code></td><td>integer (grams)</td><td>Recommended</td><td></td></tr>
-        <tr><td><code>length_mm</code></td><td>integer (mm)</td><td>Optional</td><td></td></tr>
-        <tr><td><code>width_mm</code></td><td>integer (mm)</td><td>Optional</td><td></td></tr>
-        <tr><td><code>height_mm</code></td><td>integer (mm)</td><td>Optional</td><td></td></tr>
-        <tr><td><code>country_of_origin</code></td><td>ISO 3166-1 alpha-2</td><td>Optional</td><td>e.g. <code>UA</code>, <code>DE</code></td></tr>
-        <tr><td><code>hs_code</code></td><td>string</td><td>Optional</td><td>Harmonized System code for customs</td></tr>
+        <tr><td><code>weight_g</code></td><td data-i18n="x089">integer (grams)</td><td>Recommended</td><td></td></tr>
+        <tr><td><code>length_mm</code></td><td data-i18n="x090">integer (mm)</td><td>Optional</td><td></td></tr>
+        <tr><td><code>width_mm</code></td><td data-i18n="x091">integer (mm)</td><td>Optional</td><td></td></tr>
+        <tr><td><code>height_mm</code></td><td data-i18n="x092">integer (mm)</td><td>Optional</td><td></td></tr>
+        <tr><td data-i18n="x093"><code>country_of_origin</code></td><td data-i18n="x094">ISO 3166-1 alpha-2</td><td>Optional</td><td>e.g. <code>UA</code>, <code>DE</code></td></tr>
+        <tr><td><code>hs_code</code></td><td>string</td><td>Optional</td><td data-i18n="x095">Harmonized System code for customs</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>Commerce fields — signed MSRP (§6.4)</h3>
+  <h3 data-i18n="x096">Commerce fields — signed MSRP (§6.4)</h3>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Field</th><th>Format</th><th>Object</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td><code>suggested_price</code></td><td>number (≤2 decimals)</td><td><code>commerce</code></td><td>Manufacturer MSRP — signed, optional, updatable without a new VID</td></tr>
-        <tr><td><code>price_currency</code></td><td>ISO 4217 (UAH, USD…)</td><td><code>commerce</code></td><td>Currency of <code>suggested_price</code></td></tr>
+        <tr><td data-i18n="x097"><code>suggested_price</code></td><td data-i18n="x098">number (≤2 decimals)</td><td><code>commerce</code></td><td data-i18n="x099">Manufacturer MSRP — signed, optional, updatable without a new VID</td></tr>
+        <tr><td data-i18n="x100"><code>price_currency</code></td><td data-i18n="x101">ISO 4217 (UAH, USD…)</td><td><code>commerce</code></td><td data-i18n="x102">Currency of <code>suggested_price</code></td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>Dealer-offer fields — unsigned (§6.3/§10)</h3>
-  <p>The dealer's <strong>actual</strong> terms live in a Schema.org <code>offers</code> object; the manufacturer never signs them.</p>
+  <h3 data-i18n="x103">Dealer-offer fields — unsigned (§6.3/§10)</h3>
+  <p data-i18n="x104">The dealer's <strong>actual</strong> terms live in a Schema.org <code>offers</code> object; the manufacturer never signs them.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Field</th><th>Format</th><th>Google MC</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td><code>price</code></td><td>number (≤2 decimals)</td><td>Required</td><td>Dealer's actual sale price</td></tr>
-        <tr><td><code>priceCurrency</code></td><td>ISO 4217 (UAH, USD…)</td><td>Required</td><td></td></tr>
-        <tr><td><code>availability</code></td><td>InStock / OutOfStock / PreOrder</td><td>Required</td><td></td></tr>
-        <tr><td><code>itemCondition</code></td><td>new / refurbished / used</td><td>Required</td><td>GMC: <code>offers.itemCondition</code></td></tr>
-        <tr><td><code>sku</code></td><td>string</td><td>Required (id)</td><td>Dealer's internal SKU</td></tr>
-        <tr><td><code>url</code></td><td>https:// URL</td><td>Required</td><td>Dealer product page</td></tr>
+        <tr><td><code>price</code></td><td data-i18n="x105">number (≤2 decimals)</td><td>Required</td><td data-i18n="x106">Dealer's actual sale price</td></tr>
+        <tr><td data-i18n="x107"><code>priceCurrency</code></td><td data-i18n="x108">ISO 4217 (UAH, USD…)</td><td>Required</td><td></td></tr>
+        <tr><td data-i18n="x109"><code>availability</code></td><td data-i18n="x110">InStock / OutOfStock / PreOrder</td><td>Required</td><td></td></tr>
+        <tr><td data-i18n="x111"><code>itemCondition</code></td><td data-i18n="x112">new / refurbished / used</td><td>Required</td><td data-i18n="x113">GMC: <code>offers.itemCondition</code></td></tr>
+        <tr><td><code>sku</code></td><td>string</td><td data-i18n="x114">Required (id)</td><td data-i18n="x115">Dealer's internal SKU</td></tr>
+        <tr><td><code>url</code></td><td data-i18n="x116">https:// URL</td><td>Required</td><td data-i18n="x117">Dealer product page</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>Localized fields</h3>
+  <h3 data-i18n="x118">Localized fields</h3>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Field</th><th>Format</th><th>Google MC</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td><code>name</code></td><td>string</td><td>Required (title)</td><td>Product name in this language</td></tr>
+        <tr><td><code>name</code></td><td>string</td><td data-i18n="x119">Required (title)</td><td data-i18n="x120">Product name in this language</td></tr>
         <tr><td><code>description</code></td><td>string</td><td>Required</td><td></td></tr>
-        <tr><td><code>images</code></td><td>array of https:// URLs</td><td>Required (image_link)</td><td>First entry is the primary image</td></tr>
+        <tr><td><code>images</code></td><td data-i18n="x121">array of https:// URLs</td><td data-i18n="x122">Required (image_link)</td><td data-i18n="x123">First entry is the primary image</td></tr>
         <tr><td><code>inLanguage</code></td><td>BCP-47 tag</td><td>—</td><td>e.g. <code>uk</code>, <code>en</code>, <code>de</code></td></tr>
-        <tr><td><code>source</code></td><td>manufacturer / dealer / ai_generated</td><td>—</td><td>Origin of this localized content (§15.1)</td></tr>
+        <tr><td><code>source</code></td><td data-i18n="x124">manufacturer / dealer / ai_generated</td><td>—</td><td data-i18n="x125">Origin of this localized content (§15.1)</td></tr>
       </tbody>
     </table>
   </div>
@@ -868,14 +873,14 @@ const feedHash   = "sha256:" + bytesToHex(new Uint8Array(hashBytes));
 <!-- ───────────── ROLES ───────────── -->
 <section class="section" id="roles">
   <h2>Roles</h2>
-  <p>The <code>pip:roles</code> array describes the identity of the key holder in the product lifecycle. It is stored as <strong>unsigned metadata</strong> (not in the signed payload).</p>
+  <p data-i18n="x126">The <code>pip:roles</code> array describes the identity of the key holder in the product lifecycle. It is stored as <strong>unsigned metadata</strong> (not in the signed payload).</p>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Role</th><th>Meaning</th><th>pip:anchor_domain required?</th></tr></thead>
+      <thead><tr><th>Role</th><th>Meaning</th><th data-i18n="x127">pip:anchor_domain required?</th></tr></thead>
       <tbody>
-        <tr><td><code>creator</code></td><td>Original author / designer</td><td>No</td></tr>
-        <tr><td><code>manufacturer</code></td><td>Physical producer</td><td>Yes — domain with DNS TXT record</td></tr>
-        <tr><td><code>dealer</code></td><td>Distributor / reseller (does not sign; references a PID)</td><td>No</td></tr>
+        <tr><td><code>creator</code></td><td data-i18n="x128">Original author / designer</td><td>No</td></tr>
+        <tr><td data-i18n="x129"><code>manufacturer</code></td><td data-i18n="x130">Physical producer</td><td data-i18n="x131">Yes — domain with DNS TXT record</td></tr>
+        <tr><td><code>dealer</code></td><td data-i18n="x132">Distributor / reseller (does not sign; references a PID)</td><td>No</td></tr>
       </tbody>
     </table>
   </div>
@@ -883,9 +888,9 @@ const feedHash   = "sha256:" + bytesToHex(new Uint8Array(hashBytes));
 
 <!-- ───────────── DISCOVERY ───────────── -->
 <section class="section" id="discovery">
-  <h2>Discovery (DNS + .well-known)</h2>
-  <h3>.well-known path</h3>
-  <p>Publish your feed at the well-known path so verifiers can find it automatically:</p>
+  <h2 data-i18n="x133">Discovery (DNS + .well-known)</h2>
+  <h3 data-i18n="x134">.well-known path</h3>
+  <p data-i18n="x135">Publish your feed at the well-known path so verifiers can find it automatically:</p>
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">text</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
 <pre><code class="language-text">https://yourdomain.ua/.well-known/pip/index.json
@@ -896,8 +901,8 @@ Access-Control-Allow-Origin: *
 </code></pre>
   </div>
 
-  <h3>DNS TXT Record (per product)</h3>
-  <p>For maximum verifiability, add a DNS TXT record for each product using the <code>_pip</code> subdomain:</p>
+  <h3 data-i18n="x136">DNS TXT Record (per product)</h3>
+  <p data-i18n="x137">For maximum verifiability, add a DNS TXT record for each product using the <code>_pip</code> subdomain:</p>
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">dns</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
 <pre><code class="language-text">; Zone: yourdomain.ua
@@ -911,10 +916,10 @@ $ dig TXT _pip.yourdomain.ua
 
 <!-- ───────────── CODE EXAMPLES ───────────── -->
 <section class="section" id="code">
-  <h2>Code Examples</h2>
+  <h2 data-i18n="x138">Code Examples</h2>
 
   <!-- ── JAVASCRIPT ── -->
-  <h3 id="code-js">JavaScript / Node.js (with tweetnacl)</h3>
+  <h3 id="code-js" data-i18n="x139">JavaScript / Node.js (with tweetnacl)</h3>
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">pip-full.mjs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
 <pre><code class="language-javascript">/**
@@ -1099,7 +1104,7 @@ console.log('Valid:', result.valid, result.errors);
   </div>
 
   <!-- ── PYTHON ── -->
-  <h3 id="code-py">Python 3.10+</h3>
+  <h3 id="code-py" data-i18n="x140">Python 3.10+</h3>
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">python</span><span class="code-file">pip_v22.py</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
 <pre><code class="language-python"># PIP v2.2 — Python implementation
@@ -1572,7 +1577,7 @@ function buildFeed(array $products, string $seedB64u,
   </div>
 
   <!-- ── CURL ── -->
-  <h3 id="code-curl">cURL — Publish &amp; Discover</h3>
+  <h3 id="code-curl" data-i18n="x141">cURL — Publish &amp; Discover</h3>
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
 <pre><code class="language-bash"># Publish feed to your server
@@ -1603,7 +1608,7 @@ python3 scripts/validate-feed.py https://floksipet.com/.well-known/pip/index.jso
   </div>
 
   <!-- ── AI PROMPTS ── -->
-  <h3 id="code-ai">AI Prompt Templates</h3>
+  <h3 id="code-ai" data-i18n="x142">AI Prompt Templates</h3>
   <div class="callout pi">
     <span class="callout-icon">🤖</span>
     <span>PIP is designed to be AI-implementable. These prompts give Claude, GPT-4o, Gemini, or any other LLM exactly what they need to implement a compliant parser or generator.</span>
@@ -1698,8 +1703,8 @@ pubkey → derive_pid(pubkey_hex, nonce)[:16]
 
 <!-- ───────────── TEST VECTORS ───────────── -->
 <section class="section" id="vectors">
-  <h2>Test Vectors (Appendix D)</h2>
-  <p>Use these vectors to validate your implementation before deploying. A correct PIP implementation must pass all of them.</p>
+  <h2 data-i18n="x143">Test Vectors (Appendix D)</h2>
+  <p data-i18n="x144">Use these vectors to validate your implementation before deploying. A correct PIP implementation must pass all of them.</p>
 
   <div class="vec-block">
     <div class="vec-hd"><span>D.1 — protocol_id derivation</span><span class="tag">SHA-256</span></div>
@@ -1801,23 +1806,23 @@ pubkey → derive_pid(pubkey_hex, nonce)[:16]
 <!-- ───────────── CHANGELOG ───────────── -->
 <section class="section" id="changelog">
   <h2>Changelog</h2>
-  <h3>v2.2 (current)</h3>
+  <h3 data-i18n="x145">v2.2 (current)</h3>
   <ul>
-    <li>Added <code>pip:roles</code> as unsigned feed-level and record-level metadata</li>
-    <li>Added <code>pip:anchor_domain</code> for manufacturer identity anchoring</li>
-    <li>Added signed <code>commerce</code> object (MSRP): <code>suggested_price</code> + <code>price_currency</code> (§6.4)</li>
-    <li>Defined signed payload as <code>record \ SIGNING_EXCLUDED</code>; dealer price/stock moved to the unsigned <code>offers</code> block (<code>condition</code>, <code>link</code>, <code>availability</code>, <code>sku</code>) (§6.3)</li>
-    <li>Added <code>gender</code>, <code>age_group</code>, <code>size</code>, <code>size_system</code> for Google Merchant Center apparel compliance</li>
-    <li>Clarified: <code>pip:roles</code> must NOT enter the canonical signed payload</li>
-    <li>Added Variant C (bundled feed) <code>pip:feeds</code> structure</li>
-    <li>Custom fields via signed <code>invariant.additionalProperty</code> (<code>PropertyValue</code>, §6.6)</li>
+    <li data-i18n="x146">Added <code>pip:roles</code> as unsigned feed-level and record-level metadata</li>
+    <li data-i18n="x147">Added <code>pip:anchor_domain</code> for manufacturer identity anchoring</li>
+    <li data-i18n="x148">Added signed <code>commerce</code> object (MSRP): <code>suggested_price</code> + <code>price_currency</code> (§6.4)</li>
+    <li data-i18n="x149">Defined signed payload as <code>record \ SIGNING_EXCLUDED</code>; dealer price/stock moved to the unsigned <code>offers</code> block (<code>condition</code>, <code>link</code>, <code>availability</code>, <code>sku</code>) (§6.3)</li>
+    <li data-i18n="x150">Added <code>gender</code>, <code>age_group</code>, <code>size</code>, <code>size_system</code> for Google Merchant Center apparel compliance</li>
+    <li data-i18n="x151">Clarified: <code>pip:roles</code> must NOT enter the canonical signed payload</li>
+    <li data-i18n="x152">Added Variant C (bundled feed) <code>pip:feeds</code> structure</li>
+    <li data-i18n="x153">Custom fields via signed <code>invariant.additionalProperty</code> (<code>PropertyValue</code>, §6.6)</li>
   </ul>
   <h3>v2.1</h3>
   <ul>
-    <li>Initial public specification release</li>
-    <li>PID derivation algorithm stabilized with π constant</li>
-    <li>Ed25519 + SHA-256 + Base58 finalized</li>
-    <li>Appendix D test vectors published</li>
+    <li data-i18n="x154">Initial public specification release</li>
+    <li data-i18n="x155">PID derivation algorithm stabilized with π constant</li>
+    <li data-i18n="x156">Ed25519 + SHA-256 + Base58 finalized</li>
+    <li data-i18n="x157">Appendix D test vectors published</li>
   </ul>
 </section>
 
@@ -1825,7 +1830,7 @@ pubkey → derive_pid(pubkey_hex, nonce)[:16]
 </div><!-- end page-grid -->
 
 <footer class="footer">
-  <p>Product Identity Protocol v2.2 &nbsp;·&nbsp; π = 3.14159265358979323846264338327950288...
+  <p data-i18n="x158">Product Identity Protocol v2.2 &nbsp;·&nbsp; π = 3.14159265358979323846264338327950288...
   <br><a href="./pip-studio.html">PIP Studio</a> &nbsp;·&nbsp;
   <a href="#overview">Docs</a> &nbsp;·&nbsp;
   <a href="#vectors">Test Vectors</a> &nbsp;·&nbsp;
@@ -1891,6 +1896,190 @@ const io = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-20% 0px -70% 0px' });
 sections.forEach(s => io.observe(s));
+</script>
+
+<script>
+/* Локалізація: англійська — джерело в HTML, українська накладається зверху. */
+const I18N = { en:{}, uk:{
+ "x001": "Product Identity Protocol",
+ "x002": "Криптографічний стандарт, що дає будь-якому фізичному чи цифровому товару постійну, непідробну ідентичність, яку можна перевірити самостійно. Без центрального реєстру. Без платежів. Прив'язано до математичної константи π.",
+ "x003": "PIP присвоює кожному товару <strong>16-символьний PID</strong> (Product Identity), детерміновано виведений із публічного ключа Ed25519 творця і nonce товару. PID постійний, непідробний без приватного ключа і перевіряється будь-ким офлайн.",
+ "x004": "Які задачі розв'язує PIP",
+ "x005": "<strong>Захист від підробок</strong> — PID криптографічно доводить, що його створив власник приватного ключа",
+ "x006": "<strong>Без центрального авторитету</strong> — перевірка це чиста математика, звернень до API не потрібно",
+ "x007": "<strong>Незмінні характеристики</strong> — фізичні властивості (бренд, матеріал, GTIN) підписані й не можуть бути змінені після публікації",
+ "x008": "<strong>Прозорість ланцюжка постачання</strong> — ролі (творець / виробник / дилер) закодовані у фіді",
+ "x009": "<strong>Сумісність із Google Merchant Center</strong> — поля фіду напряму відповідають вимогам Shopping-фіду",
+ "x010": "Основні поняття",
+ "x011": "PID (Product Identity)",
+ "x012": "PID — це рівно <strong>16 символів Base58</strong>, наприклад <code>5xcJLpHK3zUgNkT6</code>. Він кодує ідентичність творця й унікальний nonce товару. Ті самі вхідні дані завжди дають той самий PID — він <em>детермінований</em>.",
+ "x013": "Модель полів: invariant · localized · рекомендована ціна · оферта дилера",
+ "x014": "Кожен товар у бандлі — це <strong>незалежний genesis-фід, що перевіряє сам себе</strong> (<code>pip:seq=1</code>, <code>pip:prev_hash=GENESIS_HASH</code>). Ланцюг хешів зв'язує <em>версії одного PID у часі</em> — <code>pip:prev_hash</code> пізнішого фіду дорівнює попередньому <code>feed_hash</code> <strong>того самого</strong> PID, а не різних товарів у бандлі. Підміна будь-якої минулої версії PID розриває його ланцюг і виявляється (спека §23.5, D.5).",
+ "x015": "<strong>Одиночний фід</strong> (найчастіше) — один виробник, один масив <code>products</code>, один ключ підпису.<br> <strong>Бандл / Варіант C</strong> — збирач об'єднує кілька одиночних фідів у масив <code>pip:feeds</code>. Кожен вкладений фід перевіряється незалежно.",
+ "x016": "Опублікуйте свій перший підписаний PIP-фід за 5 хвилин — через <strong>Майстерню в браузері</strong> або <strong>сніпет на Node.js</strong> нижче.",
+ "x017": "Мінімальний приклад на Node.js (без залежностей)",
+ "x018": "Для продакшн-реалізації зі справжнім підписом Ed25519 дивіться <a href=\"#code-js\">повний приклад на JavaScript</a> із <code>tweetnacl</code>.",
+ "x019": "Довідник алгоритмів",
+ "x020": "Генерація ключів",
+ "x021": "PIP використовує <strong>Ed25519</strong> (RFC 8032). Користувач зберігає 32-байтне <em>зерно</em> (приватний ключ). Публічний ключ виводиться з нього детерміновано.",
+ "x022": "Виведення PID",
+ "x023": "PID — це <strong>постійний криптографічний відбиток</strong> пари (ідентичність творця + nonce товару). Він обчислюється виключно з публічної інформації, тож перевірити його може будь-хто.",
+ "x024": "Константи протоколу (точні рядки)",
+ "x025": "Канонічний JSON (RFC 8785)",
+ "x026": "Перед підписом або хешуванням об'єкт серіалізується в <strong>канонічний JSON</strong>: ключі за абеткою, без пробілів, Unicode збережений (не екранований в ASCII).",
+ "x027": "<strong>Підписаний payload</strong> — це запис товару <em>мінус</em> невеликий непідписаний набір. Усе решта хешується й підписується: <code>invariant</code>, <code>localized</code>, <code>commerce</code>, <code>sku_variants</code> і ядрові поля <code>pip:</code>. Поза підписом лишаються тільки транспортні й презентаційні метадані: <code>pip:signature</code>, <code>pip:signed_at</code>, <code>pip:feed_hash</code>, <code>pip:feed_url</code>, <code>pip:transfer_from</code>, <code>pip:roles</code> і дилерський блок <code>offers</code>. Правило єдине: <code>signed_payload = record \\ SIGNING_EXCLUDED</code> — той, хто підписує, будує його, а кожен верифікатор відтворює один-в-один.",
+ "x028": "<code>\"sha256:\" + \"0\".repeat(64)</code> — завжди, для першого товару в будь-якому фіді або після <code>clearFeed()</code>.",
+ "x029": "<code>hash_N = \"sha256:\" + sha256hex( canonicalJSON( signedPayload_N ) )</code>",
+ "x030": "Кожен товар — власний genesis, незалежно від позиції в бандлі. НЕ треба зчіплювати хеш одного товару в <code>pip:prev_hash</code> наступного.",
+ "x031": "Перепідпишіть той самий <code>pip:pid</code> з оновленими даними; тоді <code>pip:prev_hash</code> = попередній <code>feed_hash</code> цього PID. Додавання нових товарів у бандл просто додає нові genesis-записи.",
+ "x032": "PIP-фід — це один JSON-файл, зазвичай опублікований за адресою <code>/.well-known/pip/index.json</code>.",
+ "x033": "Довідник полів",
+ "x034": "Поля рівня фіду",
+ "x035": "<code>pip:feed_version</code>",
+ "x036": "Завжди <code>\"2.2\"</code>",
+ "x037": "<code>pip:owner_pubkey</code>",
+ "x038": "<code>\"base64url:&lt;43 символи&gt;\"</code> — публічний ключ Ed25519 власника фіду <span class=\"tag tag-req\">обов'язково</span>",
+ "x039": "<code>pip:protocol_id</code>",
+ "x040": "Завжди <code>\"pip/1.0/db8dc559\"</code> <span class=\"tag tag-req\">обов'язково</span>",
+ "x041": "<code>[\"creator\"]</code> / <code>[\"manufacturer\"]</code> / <code>[\"dealer\"]</code> або комбінації",
+ "x042": "<code>pip:anchor_domain</code>",
+ "x043": "Домен із DNS TXT записом (напр. <code>\"floksi.ua\"</code>). Обов'язковий для ролі виробника.",
+ "x044": "<code>pip:generated_at</code>",
+ "x045": "Час генерації фіду",
+ "x046": "Масив записів товарів <span class=\"tag tag-req\">обов'язково</span>",
+ "x047": "Запис товару — поля підписаного payload",
+ "x048": "Ці поля <strong>канонікалізуються й підписуються</strong> (підписаний payload = запис мінус непідписаний набір). <code>invariant</code>, <code>localized</code> і <code>commerce</code> несуть дані; ядрові поля <code>pip:</code> закріплюють ідентичність і ланцюг хешів.",
+ "x049": "Фізичні властивості — підписані, прив'язані до VID (див. поля invariant нижче)",
+ "x050": "Назва/опис/зображення за мовами — підписані (див. поля localized нижче)",
+ "x051": "MSRP: <code>suggested_price</code> + <code>price_currency</code> — підписані, необов'язкові, оновлювані (§6.4)",
+ "x052": "16-символьна ідентичність товару в Base58 <span class=\"tag tag-req\">обов'язково</span>",
+ "x053": "<code>pip:prev_hash</code>",
+ "x054": "<code>\"sha256:&lt;64 hex&gt;\"</code> — <code>GENESIS_HASH</code> для genesis-запису (seq=1); для пізнішої версії ТОГО САМОГО PID — <code>feed_hash</code> попередньої версії <span class=\"tag tag-req\">обов'язково</span>",
+ "x055": "<code>pip:product_nonce</code>",
+ "x056": "Унікальний nonce, використаний при виведенні PID (напр. <code>\"product:sku-001\"</code>) <span class=\"tag tag-req\">обов'язково</span>",
+ "x057": "<code>pip:protocol_id</code>",
+ "x058": "<code>\"pip/1.0/db8dc559\"</code> <span class=\"tag tag-req\">обов'язково</span>",
+ "x059": "<code>\"base64url:&lt;43 символи&gt;\"</code> — публічний ключ того, хто підписав <span class=\"tag tag-req\">обов'язково</span>",
+ "x060": "Порядковий номер у цьому фіді, від 1 <span class=\"tag tag-req\">обов'язково</span>",
+ "x061": "Життєвий цикл §32.3: <code>\"draft\"</code> → <code>\"active\"</code> → <code>\"deprecated\"</code> / <code>\"archived\"</code> / <code>\"pending_transfer\"</code>",
+ "x062": "Версія payload, у v2.2 завжди <code>1</code>",
+ "x063": "Запис товару — непідписані метадані",
+ "x064": "<code>pip:signature</code>",
+ "x065": "<code>\"base64url:&lt;86 символів&gt;\"</code> — підпис Ed25519 над canonicalJSON(signedPayload)",
+ "x066": "<code>pip:signed_at</code>",
+ "x067": "Час підписання",
+ "x068": "Ролі для цього конкретного запису товару",
+ "x069": "<code>pip:feed_url</code>",
+ "x070": "Канонічний URL цього фіду",
+ "x071": "Фактична ціна/наявність дилера — Schema.org Offer, не підписується (§6.3/§10)",
+ "x072": "Поля invariant",
+ "x073": "Назва бренду (канонічна)",
+ "x074": "EAN-8/12/13/14",
+ "x075": "Перевірка за Луном",
+ "x076": "Артикул виробника (* або gtin, або mpn+brand)",
+ "x077": "новий / відновлений / вживаний",
+ "x078": "Стан товару на момент виробництва",
+ "x079": "рядок ВЕЛИКИМИ",
+ "x080": "Обов'язково для одягу",
+ "x081": "напр. <code>RED</code>, <code>BLACK</code>",
+ "x082": "рядок ВЕЛИКИМИ",
+ "x083": "напр. <code>COTTON</code>, <code>CERAMIC</code>",
+ "x084": "чоловіча / жіноча / унісекс",
+ "x085": "Обов'язково для одягу",
+ "x086": "дорослий / дитячий / немовля / новонароджений",
+ "x087": "Обов'язково для одягу",
+ "x088": "Обов'язково для одягу",
+ "x089": "ціле (грами)",
+ "x090": "ціле (мм)",
+ "x091": "ціле (мм)",
+ "x092": "ціле (мм)",
+ "x093": "<code>country_of_origin</code>",
+ "x094": "ISO 3166-1 alpha-2",
+ "x095": "Код УКТЗЕД для митниці",
+ "x096": "Поля commerce — підписаний MSRP (§6.4)",
+ "x097": "<code>suggested_price</code>",
+ "x098": "число (≤2 знаки)",
+ "x099": "Рекомендована ціна виробника — підписана, необов'язкова, оновлюється без нового VID",
+ "x100": "<code>price_currency</code>",
+ "x101": "ISO 4217 (UAH, USD…)",
+ "x102": "Валюта для <code>suggested_price</code>",
+ "x103": "Поля оферти дилера — не підписуються (§6.3/§10)",
+ "x104": "<strong>Фактичні</strong> умови дилера живуть в об'єкті <code>offers</code> за Schema.org; виробник їх ніколи не підписує.",
+ "x105": "число (≤2 знаки)",
+ "x106": "Фактична ціна продажу дилера",
+ "x107": "<code>priceCurrency</code>",
+ "x108": "ISO 4217 (UAH, USD…)",
+ "x109": "<code>availability</code>",
+ "x110": "InStock / OutOfStock / PreOrder",
+ "x111": "<code>itemCondition</code>",
+ "x112": "новий / відновлений / вживаний",
+ "x113": "GMC: <code>offers.itemCondition</code>",
+ "x114": "Обов'язково (id)",
+ "x115": "Внутрішній артикул дилера",
+ "x116": "URL https://",
+ "x117": "Сторінка товару в дилера",
+ "x118": "Поля localized",
+ "x119": "Обов'язково (title)",
+ "x120": "Назва товару цією мовою",
+ "x121": "масив URL https://",
+ "x122": "Обов'язково (image_link)",
+ "x123": "Перший елемент — головне зображення",
+ "x124": "manufacturer / dealer / ai_generated",
+ "x125": "Походження цього локалізованого вмісту (§15.1)",
+ "x126": "Масив <code>pip:roles</code> описує роль власника ключа в життєвому циклі товару. Зберігається як <strong>непідписані метадані</strong> (не входить у підписаний payload).",
+ "x127": "Чи потрібен pip:anchor_domain?",
+ "x128": "Первинний автор / дизайнер",
+ "x129": "<code>manufacturer</code>",
+ "x130": "Фізичний виробник",
+ "x131": "Так — домен із DNS TXT записом",
+ "x132": "Дистриб'ютор / перепродавець (не підписує; посилається на PID)",
+ "x133": "Пошук фіду (DNS + .well-known)",
+ "x134": "Шлях .well-known",
+ "x135": "Публікуйте фід за стандартним шляхом, щоб верифікатори знаходили його автоматично:",
+ "x136": "DNS TXT запис (на кожен товар)",
+ "x137": "Для максимальної перевірюваності додайте DNS TXT запис для кожного товару в піддомені <code>_pip</code>:",
+ "x138": "Приклади коду",
+ "x139": "JavaScript / Node.js (з tweetnacl)",
+ "x140": "Python 3.10+",
+ "x141": "cURL — публікація і пошук",
+ "x142": "Шаблони промптів для AI",
+ "x143": "Тест-вектори (Додаток D)",
+ "x144": "Використайте ці вектори, щоб перевірити свою реалізацію перед запуском. Коректна реалізація PIP має пройти їх усі.",
+ "x145": "v2.2 (поточна)",
+ "x146": "Додано <code>pip:roles</code> як непідписані метадані рівня фіду й рівня запису",
+ "x147": "Додано <code>pip:anchor_domain</code> для прив'язки ідентичності виробника",
+ "x148": "Додано підписаний об'єкт <code>commerce</code> (MSRP): <code>suggested_price</code> + <code>price_currency</code> (§6.4)",
+ "x149": "Підписаний payload визначено як <code>record \\ SIGNING_EXCLUDED</code>; ціну й наявність дилера перенесено в непідписаний блок <code>offers</code> (<code>condition</code>, <code>link</code>, <code>availability</code>, <code>sku</code>) (§6.3)",
+ "x150": "Додано <code>gender</code>, <code>age_group</code>, <code>size</code>, <code>size_system</code> для сумісності з Google Merchant Center у категорії одягу",
+ "x151": "Уточнено: <code>pip:roles</code> НЕ має входити в канонічний підписаний payload",
+ "x152": "Додано структуру Варіанта C (бандл) <code>pip:feeds</code>",
+ "x153": "Власні поля через підписаний <code>invariant.additionalProperty</code> (<code>PropertyValue</code>, §6.6)",
+ "x154": "Перший публічний випуск специфікації",
+ "x155": "Алгоритм виведення PID стабілізовано з константою π",
+ "x156": "Ed25519 + SHA-256 + Base58 зафіксовано",
+ "x157": "Опубліковано тест-вектори Додатка D",
+ "x158": "Product Identity Protocol v2.2 &nbsp;·&nbsp; π = 3.14159265358979323846264338327950288... <br><a href=\"./pip-studio.html\">PIP Studio</a> &nbsp;·&nbsp; <a href=\"#overview\">Документація</a> &nbsp;·&nbsp; <a href=\"#vectors\">Тест-вектори</a> &nbsp;·&nbsp; Протокол відкритий і не потребує дозволу."
+} };
+document.querySelectorAll('[data-i18n]').forEach(el=>{ I18N.en[el.getAttribute('data-i18n')] = el.innerHTML; });
+const root = document.documentElement;
+function setLang(l){
+  root.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v = (I18N[l]||{})[el.getAttribute('data-i18n')];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  const b = document.getElementById('lang');
+  if (b) b.textContent = (l === 'uk' ? 'EN' : 'UA');
+  try { localStorage.setItem('pip_lang', l); } catch(e){}
+}
+(function init(){
+  const b = document.getElementById('lang');
+  if (b) b.onclick = () => setLang(root.lang === 'uk' ? 'en' : 'uk');
+  let l = null;
+  try { l = localStorage.getItem('pip_lang'); } catch(e){}
+  if (!l) l = (navigator.language||'').toLowerCase().startsWith('uk') ? 'uk' : 'en';
+  setLang(l === 'uk' ? 'uk' : 'en');
+})();
 </script>
 </body>
 </html>
