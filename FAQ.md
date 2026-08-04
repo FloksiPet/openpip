@@ -8,6 +8,24 @@ Answers to the most common questions. No technical jargon.
 
 ---
 
+## ⚠️ Що працює вже сьогодні, а що ще ні
+
+Щоб не витрачати ваш час на очікування від того, чого поки немає:
+
+| | Стан |
+|---|---|
+| Створити ключ, PID і підписаний фід | ✅ **працює** — у браузері (PIP Studio) або через `scripts/` |
+| Перевірити чужий фід локально — PID, підпис, ланцюг версій | ✅ **працює**, без інтернету й без сервера |
+| Опублікувати фід на своєму домені (`/.well-known/pip/`) + DNS TXT | ✅ **працює** — уже зроблено на реальному каталозі (`pilot/floksipet`) |
+| Дилер забирає фід виробника і синхронізує дані | ✅ **працює** — референс-код і гайд є |
+| **Публічний індекс openpip.org**: пошук за PID, `GET /p/{pid}`, `/verify`, реєстрація за email, рівні доступу, Web Trust | ⏳ **Фаза 2 — ще не запущено.** Домен поки не зареєстровано |
+
+Тобто **протокол працює вже зараз** — між виробником і дилером, без посередника. **Централізованого пошуку ще немає.**
+Усе, що нижче описує звернення до `openpip.org`, стосується Фази 2 — це план, а не наявний сервіс.
+Актуальний стан → [`ROADMAP.md`](ROADMAP.md).
+
+---
+
 ## 🇺🇦 Українська
 
 ### Загальні питання
@@ -16,7 +34,9 @@ Answers to the most common questions. No technical jargon.
 PIP (Product Identity Protocol) — це система. PID (Product Identity number) — це конкретний 16-символьний номер який отримує кожен товар. Як номерний знак на машині — тільки для будь-якого товару у світі.
 
 **Це безкоштовно?**  
-Так. Реєстрація PIDs на openpip.org безкоштовна для рівня 1 і 2. Специфікація відкрита. Реалізація відкрита. Система не залежить від жодної компанії.
+Так. Сам протокол безкоштовний назавжди й за визначенням: PID ви генеруєте самі на своєму комп'ютері, фід підписуєте своїм ключем, публікуєте де хочете. Ніхто не виставляє рахунок за математику — платити просто нема кому. Специфікація і референс-реалізації відкриті (див. `LICENSE`).
+
+Окреме питання — **майбутній публічний індекс** (Фаза 2). Базове індексування планується безкоштовним; специфікація (§17.3) допускає, що частина сервісів індексу може стати платною для покриття інфраструктури. Це рішення оператора конкретного індексу, а не властивість протоколу: якщо будь-який індекс стане платним, ваші PID і фіди від цього не залежать — вони працюють без нього, і будь-хто може підняти власний.
 
 **Чим PIP відрізняється від штрихкоду або QR-коду?**  
 Штрихкод (EAN/GTIN) і QR — це способи зберігати і сканувати числа. Вони нічого не говорять про те чи ці числа справжні і чи відповідають вони конкретному виробнику. PID — це число що математично прив'язане до виробника. Підробити його неможливо. QR-код або штрихкод може містити PID — тоді він стає верифікованим.
@@ -27,15 +47,25 @@ PIP (Product Identity Protocol) — це система. PID (Product Identity n
 **Що якщо openpip.org закриється?**  
 Система продовжить працювати. PIP децентралізований — будь-хто може запустити власний індекс. Алгоритм PIDs математичний і не залежить від жодного сервера. Це як DNS — якщо один провайдер закривається, інтернет не зупиняється.
 
+Найпростіший доказ цього — те, що індексу **ще й не існує**, а протокол уже працює: реальний каталог на 661 товар підписаний, опублікований і перевіряється будь-ким без будь-якого сервера (`pilot/floksipet`).
+
 **Хто може зареєструвати PID?**  
-Будь-хто. Для старту потрібна лише email-адреса (рівень 1). Для розширених можливостей — підтвердження домену (рівень 2) або верифікація компанії через ЄДРПОУ/ГС1 (рівень 3).
+Будь-хто, і **сьогодні для цього не потрібно нікуди звертатися** — ані email, ані акаунт, ані дозвіл. PID виводиться математично з вашого ключа: згенерували ключ, обрали `nonce` — PID уже ваш. У цьому й суть: «реєстратора» не існує.
+
+Рівні доступу (email → підтвердження домену → верифікація компанії через ЄДРПОУ/GS1) — це майбутні правила **індексу** (§17): скільки PID на день він прийме від вас і чий пріоритет вище у спорі. До самої можливості створити й підписати PID вони стосунку не мають.
 
 ---
 
 ### Для виробників і продавців
 
 **Скільки часу займає реєстрація?**  
-Перший PID — від 5 хвилин. Реєстрація email → заповнення характеристик → публікація. Масова реєстрація (тисячі товарів) — через API або CSV імпорт.
+Чесно, за етапами:
+
+- **Створити ключ і перший підписаний фід** — 5–15 хвилин у PIP Studio, без коду й без реєстрації.
+- **Опублікувати його так, щоб інші могли перевірити** — залежить від того, чи маєте ви сайт. Файл треба покласти за адресою `вашдомен/.well-known/pip/index.json`, тобто потрібен доступ до свого вебсервера. Якщо сайту немає — безкоштовний GitHub Pages, але це вже вимагає акаунта GitHub і години-двох на перший раз.
+- **Тисячі товарів** — імпорт CSV/XML, дивіться `pilot/floksipet/build.py`: реальний каталог на 661 товар збирається й підписується однією командою.
+
+Отже «5 хвилин» — це чесно про створення фіду, але не про публікацію, якщо у вас немає власного домену.
 
 **Хто контролює інформацію про мій товар?**  
 Тільки ви. Інформація підписана вашим ключем. Жоден магазин, маркетплейс або навіть openpip.org не може змінити дані підписані вашим ключем. Це як нотаріально завірений документ — підробити неможливо.
@@ -44,7 +74,15 @@ PIP (Product Identity Protocol) — це система. PID (Product Identity n
 Магазини пишуть власні «лістинги» — ціни і наявність. Але характеристики товару (вага, розміри, матеріал) беруться тільки з вашого підписаного фіду. Якщо магазин показує неправильні характеристики — значить він не підключений до PIP. Ви можете це перевірити.
 
 **Я малий підприємець і не маю сайту. Чи можу я використовувати PIP?**  
-Так. Вам не потрібен власний сайт. pform.org (перша PIP-сумісна платформа) дозволяє публікувати фіди без власного хостингу. Для рівня 1 достатньо email.
+Створити ключ, PID і підписаний фід — так, без сайту, прямо в браузері. Файл лишається у вас.
+
+А от **щоб інші могли його перевірити, фід має десь лежати за постійною адресою** — і тут без сайту складніше. Варіанти, чесно:
+
+- **Власний домен** — найкращий шлях: фід за `/.well-known/pip/`, плюс DNS TXT як доказ, що ключ ваш.
+- **GitHub Pages** — безкоштовно й дає стабільну адресу, але потрібен акаунт GitHub і трохи часу на перший раз.
+- **Платформа, що хостить фіди за вас** — найзручніше для тих, хто не хоче технічних деталей. Таких платформ поки що **немає жодної**: реєстр інтеграцій (`IMPLEMENTATIONS.md`) порожній. `pform.org` працює над цим як перша дилерська сторона, але публікацію фідів за виробника ще не запущено.
+
+Тобто сьогодні PIP найбільше дає тим, у кого вже є домен. Зняти цю вимогу — окреме завдання (див. `ROADMAP.md`), і воно свідомо в роботі, бо суперечить меті «малий на рівних із великим».
 
 **Що якщо я продаю товар але не є виробником?**  
 Якщо виробник вже зареєстрував PID — ви просто посилаєтесь на нього у своєму лістингу. Якщо PID ще немає — ви можете зареєструвати його як дистриб'ютор (рівень 1), але без права власності на товар виробника.
@@ -68,11 +106,41 @@ PIDs переносити не потрібно — вони ваші і зал�
 **Що таке «відкритий ключ» і «закритий ключ»?**  
 Уявіть замок і ключ. Закритий ключ — це ключ який тільки у вас. Відкритий ключ — це замок який ви роздаєте всім. Ви підписуєте документи своїм закритим ключем. Будь-хто може перевірити підпис вашим відкритим замком — але підробити підпис без закритого ключа неможливо. Зберігайте закритий ключ як паролі від банківського рахунку.
 
-**Що станеться якщо я втрачу свій ключ?**  
-Є процедура аварійної ротації ключа (Розділ 30 специфікації) — через підтвердження права власності на домен. Якщо ви втратите і ключ і домен — зв'яжіться з openpip.org адміністрацією для Level 2 процедури. Саме тому рекомендується одразу підтверджувати домен (рівень 2).
+**Чи захищає PIP від підробки самого товару?**  
+Частково — і тут важливо не переоцінити. Розрізняйте дві різні речі:
 
-**Мій товар змінився — нова упаковка, новий вага. Що робити?**  
-Якщо змінились фізичні характеристики — треба реєструвати новий PID. Незмінні характеристики (вага, розміри, матеріал) — це «ДНК» товару. Зміна упаковки без зміни товару — оновлення існуючого PID.
+- **Підробити підпис неможливо.** Без вашого приватного ключа ніхто не створить фід, який пройде перевірку. Це математична гарантія, і вона абсолютна.
+- **Скопіювати QR-код можливо.** Фальсифікатор може сфотографувати наклейку з вашого справжнього товару й надрукувати її на тисячі підробок. Скан покаже валідний підпис — бо дані справді ваші.
+
+Тобто **підпис доводить, що дані справжні й від вас, а не що конкретна річ у руках покупця справжня.** Так само працює будь-яке маркування: голограму теж можна скопіювати.
+
+Що PIP усе-таки дає проти підробок: покупець бачить **справжні** характеристики від виробника й одразу помічає розбіжність (вага, розмір, комплектація «не ті»); а магазин, що показує дані, не підтверджені вашим підписом, — видно одразу.
+
+Захист на рівні конкретного екземпляра (серійні номери, виявлення того, що один код сканують у 50 містах) — це наступний рівень, який протокол поки не описує. Він додається без зміни ядра, коли буде потрібен.
+
+**Що станеться якщо я втрачу свій ключ?**  
+Це найсерйозніший ризик у всій системі, тому без прикрас.
+
+**Без приватного ключа ви більше не можете оновлювати свої фіди.** Уже опубліковані фіди лишаються валідними назавжди — їх підпис перевіряється й далі. Але підписати нову версію нічим.
+
+Відновлення описане у §30 і спирається на **контроль над доменом**: ви публікуєте спеціальний DNS-запис `_pip-emergency.вашдомен`, і після 24-годинного періоду очікування новий ключ приймається. Тобто домен — це ваша страховка.
+
+**Якщо домену немає — шляху відновлення сьогодні не існує.** Процедура §30.2 вимагає або DNS, або звернення до оператора індексу, а індексу поки немає (Фаза 2). Тому:
+
+- **Зробіть резервну копію приватного ключа одразу** — на другий носій, у менеджер паролів, у сейф. Це файл на 64 символи.
+- **Підтвердьте домен**, щойно він у вас з'явиться.
+- Не тримайте єдину копію на одній флешці.
+
+
+
+**Мій товар змінився — нова упаковка, нова вага. Що робити?**  
+**PID залишається той самий — він не змінюється ніколи** (інваріант I-001). Змінюється версія:
+
+- **Змінились фізичні характеристики** (вага, розміри, GTIN, матеріал) → та сама картка отримує **новий VID** — номер версії фізичних даних (§12). Історія попередніх версій зберігається і залишається перевірюваною.
+- **Змінився тільки текст, фото або рекомендована ціна** → новий `pip:seq`, VID той самий.
+- **Це зовсім інший товар, а не нова версія цього** → ось тоді реєструється окремий PID, а старий можна позначити `deprecated` із посиланням на наступника (`pip:successor_pid`, §32).
+
+Саме тому PID і порівнюють із VIN: він переживає всі оновлення товару. Якби кожна зміна ваги породжувала новий номер, ідентифікатор втратив би сенс.
 
 ---
 
@@ -85,11 +153,38 @@ PIDs переносити не потрібно — вони ваші і зал�
 Ні. PIP фіди містять тільки дані про товари. Ніяких імен, адрес, або особистих даних. Домен brand_owner може бути публічним (якщо ви підтверджуєте домен для рівня 2) — але це ваш вибір.
 
 **Чи можна перевірити будь-який PID без реєстрації?**  
-Так. `GET https://openpip.org/p/{PID}` — публічний endpoint без реєстрації. Верифікація `GET /p/{PID}/verify` — також публічна.
+Так — і навіть без інтернету. Але важливо розуміти, що саме потрібно для перевірки.
+
+**Перевірка робиться з фіду, а не з самого номера.** Маючи підписаний фід (файл `.json`), будь-хто локально перевіряє чотири речі: PID справді виведений із ключа виробника; підпис Ed25519 валідний; `feed_hash` збігається; ланцюг версій не розірваний. Жодного сервера, жодної реєстрації — інструменти в `reference/` і `scripts/`.
+
+**Одного лише 16-символьного PID для цього не досить** — і це властивість криптографії, а не недоробка. PID — це хеш, а з хешу неможливо відновити ключ. Потрібен або сам фід, або пара `pubkey` + `nonce`. Тому:
+
+- Є **посилання на фід** (напр. з QR-коду на упаковці) → перевіряєте самі, без будь-кого. ✅
+- Є **тільки голий номер** → спершу треба десь дізнатись, де лежить фід. Для цього й потрібен індекс — а він у Фазі 2.
+
+*(Ендпойнти `GET /p/{PID}` і `GET /verify/{pid}?pubkey=…&nonce=…` описані у §22 специфікації і належать до Фази 2. Зверніть увагу: `/verify` вимагає `pubkey` і `nonce` — з тієї самої причини.)*
 
 ---
 
 ## 🇬🇧 English
+
+## ⚠️ What works today, and what does not yet
+
+So you don't wait on something that isn't there:
+
+| | Status |
+|---|---|
+| Create a key, a PID and a signed feed | ✅ **works** — in the browser (PIP Studio) or via `scripts/` |
+| Verify someone's feed locally — PID, signature, version chain | ✅ **works**, offline and with no server |
+| Publish a feed on your domain (`/.well-known/pip/`) + DNS TXT | ✅ **works** — already done on a real catalogue (`pilot/floksipet`) |
+| A dealer pulls a producer's feed and syncs the data | ✅ **works** — reference code and guide exist |
+| **The public openpip.org index**: search by PID, `GET /p/{pid}`, `/verify`, email sign-up, access levels, Web Trust | ⏳ **Phase 2 — not launched.** The domain is not registered yet |
+
+In other words, **the protocol already works today** — between a producer and a dealer, with no middleman. **Centralised search does not exist yet.**
+Everything below that describes calling `openpip.org` refers to Phase 2 — a plan, not a running service.
+Current status → [`ROADMAP.md`](ROADMAP.md).
+
+---
 
 ### General Questions
 
@@ -97,7 +192,9 @@ PIDs переносити не потрібно — вони ваші і зал�
 PIP (Product Identity Protocol) is the system. A PID (Product Identity number) is the specific 16-character number assigned to each product. Think of it like a license plate for a car — but for any product in the world.
 
 **Is this free?**  
-Yes. Registering PIDs on openpip.org is free for access levels 1 and 2. The specification is open. The implementation is open. The system doesn't depend on any single company.
+Yes. The protocol itself is free permanently and by construction: you generate the PID on your own machine, sign the feed with your own key and publish it wherever you like. Nobody invoices you for mathematics — there is no one to pay. The specification and reference implementations are open (see `LICENSE`).
+
+A separate question is the **future public index** (Phase 2). Basic indexing is intended to be free; the specification (§17.3) allows that some index services may become paid to cover infrastructure. That is a decision of whoever operates a given index, not a property of the protocol: if any index starts charging, your PIDs and feeds are unaffected — they work without it, and anyone can run their own.
 
 **How is PIP different from a barcode or QR code?**  
 Barcodes (EAN/GTIN) and QR codes are ways to store and scan numbers. They say nothing about whether those numbers are authentic or tied to a specific manufacturer. A PID is a number mathematically linked to its producer. It can't be faked. A QR code or barcode can contain a PID — then it becomes verifiable.
@@ -108,15 +205,25 @@ Your marketplace page is rented space. The marketplace can change your descripti
 **What if openpip.org shuts down?**  
 The system keeps working. PIP is decentralized — anyone can run their own index. The PID algorithm is mathematical and doesn't depend on any server. Like the internet itself — if one provider shuts down, traffic routes around it.
 
+The simplest proof is that the index **does not exist yet** and the protocol already works: a real 661-product catalogue is signed, published and verifiable by anyone with no server involved (`pilot/floksipet`).
+
 **Who can register a PID?**  
-Anyone. To start, all you need is an email address (access level 1). For expanded capabilities — domain verification (level 2) or company verification via GS1/LEI (level 3).
+Anyone, and **today you do not have to approach anybody** — no email, no account, no permission. A PID derives mathematically from your key: generate a key, pick a `nonce`, and the PID is already yours. That is the whole point: there is no registrar.
+
+Access levels (email → domain verification → company verification via GS1/LEI) are future rules of an **index** (§17): how many PIDs a day it will accept from you and whose claim ranks higher in a dispute. They have no bearing on your ability to create and sign a PID.
 
 ---
 
 ### For Manufacturers and Sellers
 
 **How long does registration take?**  
-Your first PID — as little as 5 minutes. Register email → fill in product specs → publish. Bulk registration (thousands of products) — via API or CSV import.
+Honestly, stage by stage:
+
+- **Create a key and your first signed feed** — 5–15 minutes in PIP Studio, no code and no sign-up.
+- **Publish it so others can verify** — depends on whether you have a website. The file has to sit at `yourdomain/.well-known/pip/index.json`, so you need access to your own web server. No website? Free GitHub Pages works, but that already means a GitHub account and an hour or two the first time.
+- **Thousands of products** — CSV/XML import; see `pilot/floksipet/build.py`, where a real 661-product catalogue is built and signed with one command.
+
+So "5 minutes" is honest about creating the feed, but not about publishing it if you do not already have a domain.
 
 **Who controls my product's information?**  
 Only you. The data is signed with your key. No store, no marketplace, not even openpip.org can change data signed with your key. It's like a notarized document — impossible to forge.
@@ -125,7 +232,15 @@ Only you. The data is signed with your key. No store, no marketplace, not even o
 Stores write their own "listings" — prices and availability. But product specifications (weight, dimensions, material) come only from your signed feed. If a store shows wrong specs — they're not connected to PIP. You can verify this.
 
 **I'm a small seller with no website. Can I use PIP?**  
-Yes. You don't need your own website. pform.org (the first PIP-compatible platform) lets you publish feeds without your own hosting. For level 1, an email address is enough.
+Creating a key, a PID and a signed feed — yes, with no website, right in the browser. The file stays with you.
+
+But **for others to verify it, the feed has to live somewhere at a stable address** — and that is harder without a site. The honest options:
+
+- **Your own domain** — the best path: the feed under `/.well-known/pip/`, plus a DNS TXT record proving the key is yours.
+- **GitHub Pages** — free and gives a stable address, but needs a GitHub account and some time the first time round.
+- **A platform that hosts feeds for you** — easiest for anyone who would rather skip the technical parts. There are currently **none**: the integrations registry (`IMPLEMENTATIONS.md`) is empty. `pform.org` is working on this as the first dealer-side platform, but publishing feeds on a producer's behalf is not live yet.
+
+So today PIP gives most to those who already have a domain. Removing that requirement is tracked separately (see `ROADMAP.md`) and is deliberately on the list, because it contradicts the goal of "a small maker on equal footing with a large one".
 
 **What if I sell products but I'm not the manufacturer?**  
 If the manufacturer already registered a PID — you simply reference it in your listing. If there's no PID yet — you can register one as a distributor (level 1), but without ownership rights on the manufacturer's product.
@@ -149,11 +264,41 @@ A hash is a mathematical "fingerprint" of a document. Change even one letter and
 **What are "public key" and "private key"?**  
 Think of a lock and a key. The private key is the key only you hold. The public key is the lock you give to everyone. You sign documents with your private key. Anyone can verify your signature using your public lock — but forging the signature without the private key is impossible. Guard your private key like your banking password.
 
+**Does PIP protect against the product itself being counterfeited?**  
+Partly — and it is important not to overstate it. Two different things:
+
+- **The signature cannot be forged.** Without your private key nobody can produce a feed that passes verification. That guarantee is mathematical and absolute.
+- **A QR code can be copied.** A counterfeiter can photograph the label on a genuine item of yours and print it on a thousand fakes. A scan will show a valid signature — because the data really is yours.
+
+So **the signature proves the data is genuine and came from you, not that the object in the buyer's hand is genuine.** Every marking technology works this way: holograms can be copied too.
+
+What PIP does give against counterfeits: the buyer sees the **real** specifications from the producer and immediately notices a mismatch (wrong weight, wrong size, missing parts); and a shop showing data not backed by your signature stands out at once.
+
+Protection at the level of an individual unit (serial numbers, spotting one code being scanned in fifty cities) is the next tier, which the protocol does not describe yet. It can be added without changing the core, once it is needed.
+
 **What happens if I lose my key?**  
-There's an emergency key rotation procedure (Section 30 of the specification) — through proof of domain ownership. If you lose both the key and the domain — contact openpip.org administration for a Level 2 procedure. This is why domain verification (level 2) is recommended early.
+This is the single most serious risk in the whole system, so plainly.
+
+**Without the private key you can no longer update your feeds.** Feeds already published stay valid forever — their signatures keep verifying. But you have nothing to sign a new version with.
+
+Recovery is described in §30 and rests on **control of your domain**: you publish a special `_pip-emergency.yourdomain` DNS record and, after a 24-hour cooling period, the new key is accepted. Your domain is your insurance policy.
+
+**If you have no domain, there is no recovery path today.** The §30.2 procedure needs either DNS or an index operator to appeal to, and no index exists yet (Phase 2). Therefore:
+
+- **Back the private key up immediately** — a second drive, a password manager, a safe. It is a 64-character file.
+- **Verify your domain** as soon as you have one.
+- Never keep the only copy on a single USB stick.
+
+
 
 **My product changed — new packaging, new weight. What do I do?**  
-If physical specifications changed — register a new PID. Immutable characteristics (weight, dimensions, material) are the product's "DNA." Changing packaging without changing the product — update the existing PID.
+**The PID stays the same — it never changes** (invariant I-001). What changes is the version:
+
+- **Physical characteristics changed** (weight, dimensions, GTIN, material) → the same record gets a **new VID**, the version number of the physical data (§12). Previous versions stay on record and remain verifiable.
+- **Only text, photos or the suggested price changed** → a new `pip:seq`, same VID.
+- **It is a genuinely different product, not a new version of this one** → then you register a separate PID, and the old one can be marked `deprecated` with a pointer to its successor (`pip:successor_pid`, §32).
+
+This is exactly why a PID is compared to a VIN: it outlives every update to the product. If every weight change minted a new number, the identifier would be pointless.
 
 ---
 
@@ -166,7 +311,16 @@ The specification is open and governed through a public PRC (Protocol Request fo
 No. PIP feeds contain only product data. No names, addresses, or personal information. The brand_owner's domain may be public (if you verify your domain for level 2) — but that's your choice.
 
 **Can anyone verify a PID without registration?**  
-Yes. `GET https://openpip.org/p/{PID}` is a public endpoint requiring no registration. Verification `GET /p/{PID}/verify` is also public.
+Yes — and even offline. But it matters what verification actually needs.
+
+**Verification runs against the feed, not against the number alone.** Given a signed feed (a `.json` file), anyone checks four things locally: the PID really derives from the producer's key; the Ed25519 signature is valid; `feed_hash` matches; the version chain is unbroken. No server, no registration — the tools live in `reference/` and `scripts/`.
+
+**The 16-character PID on its own is not enough** — that is a property of cryptography, not a gap. A PID is a hash, and a key cannot be recovered from a hash. You need either the feed itself or the `pubkey` + `nonce` pair. So:
+
+- You have a **link to the feed** (e.g. from a QR code on the box) → you verify it yourself, needing nobody. ✅
+- You have **only the bare number** → you first need to learn where the feed lives. That is what an index is for — and that is Phase 2.
+
+*(The `GET /p/{PID}` and `GET /verify/{pid}?pubkey=…&nonce=…` endpoints are described in §22 of the specification and belong to Phase 2. Note that `/verify` requires `pubkey` and `nonce` — for the same reason.)*
 
 ---
 

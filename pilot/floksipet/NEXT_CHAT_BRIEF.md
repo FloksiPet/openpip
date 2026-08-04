@@ -21,7 +21,7 @@
   (стать/вік/вага/keywords/категорія/google_category).
 - Усі словники — у вкладках `реєстр_*` (матеріал/назва/колір/аліаси/розмір/надбавки/фото/температура),
   редагуються БЕЗ коду. `setupRegistries()` створює/дооновлює їх, не затираючи правки.
-- Результат прогону — файл `docs/article/фінал_одяг.csv` (665 товарів, заголовки:
+- Результат прогону — файл `docs/article/фінал_одяг.csv` (661 товар, заголовки:
   `артикул,бренд,вид,тип,назва,модифікації,матеріал,волокно,начіс,stretch,колір,принт,hex,
   розмір,стать,вік,вага_г,кількість,ціна,категорія,ключові_слова,фото,опис,google_category,HS`).
 - Повна документація моделі: `docs/article/filtred/OBLIK_TZ.md` (інваріанти OBL-01..16).
@@ -41,9 +41,9 @@
 - Ключі вже існують: `docs/git_PIP/pilot/floksipet/keys/private.key` + `public.key`.
   Публічний ключ: `base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA`
 - **Файл виведено в продакшн:** `docs/git_PIP/pilot/floksipet/.well-known/pip/index.json`
-  (665 товарів, 2 031 141 байт) → викладено на `https://floksipet.com/.well-known/pip/index.json`
+  (661 товар, 2 363 090 байт) → викладено на `https://floksipet.com/.well-known/pip/index.json`
   → ПЕРЕВІРЕНО: MD5 живого файлу на сайті == MD5 локального (curl + md5sum, збіглись).
-  → `python3 verify.py` (у тій же папці) = `✅ ALL 665 products verified`.
+  → `python3 verify.py` (у тій же папці) = `✅ ALL 661 products verified`.
 - **DNS TXT-запис додано** (Access Level 2, домен↔ключ):
   `_pip.floksipet.com TXT "pip1 pubkey=base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA domain=floksipet.com"`
   Поширення DNS в процесі (нормально: різні резолвери бачать TXT у різний час, то з'являється

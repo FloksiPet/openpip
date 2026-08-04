@@ -33,6 +33,12 @@ PIP (Product Identity Protocol) is a system where every product gets its own uni
 
 **What it costs:** nothing. No registration, fees or membership — a schoolkid and a corporation are equals.
 
+> **What works today, and what does not.** Creating a key, a PID and a signed feed, publishing it on
+> your own domain and letting anyone verify it — **works today** (proven on a real 661-product
+> catalogue). But **public lookup by number is Phase 2**: the openpip.org index does not exist yet.
+> So the producer → dealer link is operational; "a buyer types the number and finds the product"
+> is not, yet. Details → [`ROADMAP.md`](ROADMAP.md), [`FAQ.md`](FAQ.md).
+
 ---
 
 ## The analogy everyone knows
@@ -172,11 +178,19 @@ Technical specification → `spec/v2.2/PIP_Specification_v2_2.md`
 
 **If you want to look up a specific product:**
 
-```
-https://openpip.org/p/{PID}
+Today — from the producer's feed, locally and with no server at all:
+
+```bash
+python3 scripts/validate-feed.py https://floksipet.com/.well-known/pip/index.json
 ```
 
-For example: `https://openpip.org/p/2QMbLiwWmfnoLDHB`
+Four things are checked: the PID derives from the producer's key, the Ed25519 signature is
+valid, `feed_hash` matches, and the version chain is intact.
+
+Lookup by the bare number (`https://openpip.org/p/{PID}`) is described in §22 of the
+specification and belongs to **Phase 2** — no index exists yet. The reason is not scheduling:
+a PID is a hash, and a key cannot be recovered from a hash, so a bare number will always need
+a directory to say where the feed lives.
 
 ---
 

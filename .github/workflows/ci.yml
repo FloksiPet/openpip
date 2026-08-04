@@ -215,6 +215,48 @@ jobs:
           print(f"✅ GENESIS_PREV_HASH: {GENESIS[:20]}... ({len(GENESIS)} chars)")
           EOF
 
+  # ─── Docs ↔ artefact consistency, links, canonical URLs ───────────────────
+  check-docs:
+    name: Docs Consistency and Links
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Numbers quoted in prose vs the files that decide them; guards against
+      # the "physical change → new PID" error (contradicts I-001 / §12).
+      - name: Documentation consistency
+        run: python3 tests/test_docs_consistency.py
+
+      # Structural only — deterministic, no network.
+      - name: Links and canonical URLs
+        run: python3 tests/test_links.py
+
+  # ─── Weekly: resolve every external link over the network ─────────────────
+  check-links-online:
+    name: External Links (network)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule'
+    continue-on-error: true   # third-party outages must not fail the build
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve external links
+        run: python3 tests/test_links.py --online
+
   # ─── Markdown linting ─────────────────────────────────────────────────────
   lint-markdown:
     name: Markdown Structure Check

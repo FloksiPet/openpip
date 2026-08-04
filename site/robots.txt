@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://openpip.org/sitemap.xml
+Sitemap: https://pip-protocol.github.io/pip-protocol/sitemap.xml

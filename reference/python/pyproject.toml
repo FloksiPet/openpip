@@ -59,9 +59,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage      = "https://openpip.org"
+Homepage      = "https://pip-protocol.github.io/pip-protocol"
 Repository    = "https://github.com/pip-protocol/pip-protocol"
-Documentation = "https://openpip.org/docs"
+Documentation = "https://pip-protocol.github.io/pip-protocol/openpip-docs.html"
 Changelog     = "https://github.com/pip-protocol/pip-protocol/blob/main/CHANGELOG.md"
 "Bug Tracker" = "https://github.com/pip-protocol/pip-protocol/issues"
 

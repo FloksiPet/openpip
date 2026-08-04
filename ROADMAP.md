@@ -9,50 +9,87 @@
 
 ## Поточна версія: v2.2 (червень 2026)
 
-**Що є:**
-- Повна математична основа PID (derive_pid, verify, hash chain)
-- Ed25519 підписи і Canonical JSON (RFC 8785)
-- Публічний API (14 endpoints)
-- Voluntary Ownership Transfer (Section 31)
-- PID Lifecycle States (Section 32)
-- Feed File Structure і Discovery (Sections 33–34)
-- Python і JavaScript reference implementations
-- JSON Schemas для всіх структур даних
-- OpenAPI 3.0 специфікація
-- Test vectors з CORE/FULL compliance рівнями
+**Працює сьогодні (є код, перевірено на реальних даних):**
+- Математичне ядро: `derive_pid`, `verify`, canonical JSON (RFC 8785), Ed25519, hash chain
+- Python і JavaScript reference implementations + тест-вектори (CORE / FULL)
+- CLI: створення ключів, підпис, валідація, публікація фіду
+- Публікація на власному домені + DNS TXT
+- Пілот на реальному каталозі: 661 товар підписано й опубліковано
+
+**Описано в специфікації, але ще не запущено:**
+- Публічний API-індекс (§22, 14 ендпойнтів) — включно з пошуком і `GET /p/{pid}`
+- Web Trust Signal (§16), Access Levels (§17), Deny Lists (§24.5)
+- Challenge (§29), KeyRotation (§30), Ownership Transfer (§31), Lifecycle States (§32)
+- Feed Discovery (§34), Snapshot (§22.w)
+
+> Домен `openpip.org` ще не зареєстровано. Сайт живе на GitHub Pages.
+> Це не заважає протоколу працювати: підписаний фід валідний без будь-якого сервера.
 
 ---
 
-## Phase 1 — Core Protocol ✅ (поточна)
+## Phase 1 — Core Protocol (поточна)
 
-**Мета:** Специфікація достатньо повна щоб хтось міг написати першу реалізацію і зареєструвати перший реальний PID.
+**Мета:** Специфікація достатньо повна, щоб хтось міг написати першу реалізацію і опублікувати перший реальний підписаний фід.
 
-### Завершено:
-- [x] PID derivation algorithm (Section 2)
-- [x] Ed25519 signed feeds (Section 12)
-- [x] Hash chain / immutable history (Section 13)
-- [x] Public API endpoints (Section 22)
-- [x] DNS-based verification, Access Levels 1–3 (Section 5)
-- [x] Web Trust Score alpha (Section 6)
-- [x] Dealer Listings (Section 8)
-- [x] SKU variants (Section 25)
-- [x] Deny List (Section 24)
-- [x] Challenge Mechanism (Section 29)
-- [x] KeyRotation Procedure (Section 30)
-- [x] Voluntary Ownership Transfer (Section 31)
-- [x] PID Lifecycle States (Section 32)
-- [x] Feed Discovery / Crawler TTL (Section 34)
-- [x] Snapshot Format (Section 22.w)
-- [x] Python reference implementation
-- [x] JavaScript ESM reference implementation
-- [x] Test vectors (42 must_pass cases, CORE + FULL)
-- [x] OpenAPI 3.0 spec
-- [x] JSON Schemas (feed, dealer listing, transfer events, key rotation, discovery index)
+> **Як читати цю сторінку.** «Специфіковано» ≠ «працює». Механізм може бути повністю
+> описаний у документі й не мати жодного рядка робочого коду. Нижче ці стани розділені —
+> раніше вони були злиті, і сторінка стверджувала, що працює те, чого не існує.
 
-### Відкрито з Phase 1:
-- [ ] **OPEN-1:** Deny list governance — хто має право блокувати без апеляції?
-- [ ] **OPEN-2:** Web Trust Score ваги — потрібна калібрація на реальних даних
-- [ ] **OPEN-3:** Challenge Level 2 арбітраж — поки що openpip.org вирішує вручну
+### ✅ Специфіковано І працює (є код, є тести, перевірено на реальних даних)
+
+- [x] **PID derivation** (§4) — `Base58(SHA256(π + pubkey_hex + nonce))[:16]`
+- [x] **Ed25519-підпис фіду + canonical JSON RFC 8785** (§23)
+- [x] **Hash chain / незмінна історія** (§23.5)
+- [x] **Python reference implementation** — `reference/python/pip_core.py`
+- [x] **JavaScript ESM reference implementation** — `reference/javascript/pip-core.js`
+- [x] **Тест-вектори** — `test-vectors/pip-test-vectors.json` (20 suites, 61 case, 41 `must_pass`), рівні CORE + FULL
+- [x] **CLI-інструменти** — `scripts/`: generate-pid, sign-feed, validate-feed, publish-feed
+- [x] **Публікація на власному домені** — `/.well-known/pip/` + DNS TXT
+- [x] **Реальний пілот** — `pilot/floksipet`: 661 товар, підписано й опубліковано, перевіряється незалежно
+
+### 📄 Специфіковано, але ще НЕ реалізовано (коду немає)
+
+Ці розділи повністю описані в специфікації — цього достатньо, щоб хтось їх реалізував. Але
+жодної працюючої реалізації поки немає, і в §28 самої специфікації вони так само стоять як `□`.
+
+- [ ] **Публічний API-індекс** (§22) — `GET /p/{pid}`, `/verify`, `/search`, `POST /register/ping`
+- [ ] **DNS-верифікація і Access Levels 1–3** (§17) — автоматичне присвоєння рівня
+- [ ] **Web Trust Score** (§16) — формула є, кравлера немає *(і ваги потребують перегляду, див. нижче)*
+- [ ] **Dealer Listing як сутність індексу** (§10) — формат є, зберігання/валідації немає
+- [ ] **Variant / ProductGroup** (§25.1)
+- [ ] **Deny List** (§24.5) — **механізм зарезервовано, активується у Фазі 2.** Репозиторій
+      `pip-protocol/deny-lists` і `DENY_LIST_PUBKEY` буде створено при першому реальному
+      застосуванні; §24.5 фіксує, що зміна цього ключа = нова мінорна версія специфікації,
+      тож він генерується один раз і свідомо
+- [ ] **Challenge Mechanism** (§29) — потребує оператора індексу
+- [ ] **KeyRotation** (§30) — потребує індексу для emergency-процедури
+- [ ] **Voluntary Ownership Transfer** (§31)
+- [ ] **PID Lifecycle States** (§32) — валідатор перевіряє `pip:status`, індексної логіки немає
+- [ ] **Feed Discovery / Crawler TTL** (§34)
+- [ ] **Snapshot Format** (§22.w)
+- [x] **OpenAPI 3.0** — `openapi/pip-api-v2.2.yaml` (описує API, що ще не запущений)
+- [x] **JSON Schemas** — feed, dealer listing, transfer, key rotation, discovery index
+
+### ⚠️ Відкриті питання Phase 1
+
+> Нумерація `OPEN-n` тут **своя** і не збігається з `OPEN-n` у специфікації.
+> Щоб не плутати, нижче — з префіксом `RM-`.
+
+- [ ] **RM-1:** Deny list governance — хто має право блокувати без апеляції?
+- [ ] **RM-2:** Ваги Web Trust потребують калібрування на реальних даних *(= `OPEN-1` у специфікації)*
+- [ ] **RM-3:** Challenge Level 2 — арбітраж поки не має процедури
+- [ ] **RM-4:** **Web Trust системно програє малим.** 35% ваги — DNS TXT, 25% — `.well-known`,
+      20% — Domain Authority. Тобто ≥60% рейтингу закрито за наявністю власного домену, а ще
+      20% — за корпоративною вагою. Це прямо суперечить меті «малий виробник на рівних із
+      великим». Потрібен спосіб підтвердити ідентичність **без домену** (профіль у соцмережі
+      чи маркетплейсі як anchor, proof-of-work, поручительство). Оформлюється як PRC.
+- [ ] **RM-5:** **DNS TXT має три несумісні формати** — у §A.4/D.8, у `scripts/generate-pid.py`
+      і в реальному записі `_pip.floksipet.com`. Живий продакшн-запис відкидається
+      верифікатором, написаним за специфікацією. Форму треба звести до однієї —
+      найімовірніше до доменної (`pubkey` + `domain`), бо вона єдина масштабується.
+- [ ] **RM-6:** **Ліміт `feed_too_large` 512 КБ (§22) менший за реальний фід.** Каталог із
+      661 товару важить 2,36 МБ. Будь-який справжній каталог перевищує ліміт у рази —
+      потрібна пагінація бандла або інший ліміт.
 
 ---
 

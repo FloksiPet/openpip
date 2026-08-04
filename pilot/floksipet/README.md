@@ -56,7 +56,7 @@ feeds as FloksiPet; if it leaks, rotate it (KeyRotation).
 - **anchor_domain:** `floksipet.com` · **feed_url:** `https://floksipet.com/.well-known/pip/index.json`
 - **nonce scheme:** `pip:product_nonce = g:id` (the SKU, e.g. `FLP0119203-S`)
 - **roles:** `["creator","manufacturer"]`
-- **scale:** 401 products signed & verified (398 with MSRP; 3 published without `commerce`, see below)
+- **scale:** 661 products signed & verified — the count in `.well-known/pip/index.json`, the published artefact (a few are published without `commerce`, see below)
 
 ---
 
@@ -89,5 +89,5 @@ The pilot's second job was to find bugs. It found four, all addressed:
 dealer may repackage, so it is published in the **unsigned** `offers.shippingWeight` (dealer-overridable —
 proven: changing it does not break the signature). The signed `invariant.weight_g` is reserved for **net**
 product weight and is emitted only when supplied via `build.py --net-weights sku,grams` (the catalog feed
-has no net weight today). **GTIN:** `g:gtin` is empty for all 401 items (`g:identifier_exists=false`), so
+has no net weight today). **GTIN:** `g:gtin` is empty for all 661 items (`g:identifier_exists=false`), so
 `gtin` is omitted; it maps into `invariant.gtin` automatically once you start populating it.

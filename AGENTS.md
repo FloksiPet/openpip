@@ -87,7 +87,7 @@ spec/v2.2/PIP_Specification_v2_2.md   ← MASTER (normative source of truth)
 AUDIT_*.md                            master audit (defect/fix history)
 reference/
   python/pip_core.py                  REFERENCE: derive_pid, canonical_json, signing_payload, compute_feed_hash
-  python/test_pip.py                  36 test vectors (single verification command)
+  python/test_pip.py                  runs test-vectors/*.json (61 cases, 41 must_pass; single command)
   javascript/pip-core.js, test_pip.mjs mirror JS reference
 impl/
   python.md javascript.md go.md php.md  per-language self-contained implementation guides (§6)

@@ -388,6 +388,91 @@ def print_json(source: str, result: CheckResult):
     print(json.dumps(out, indent=2, ensure_ascii=False))
 
 
+# ─── Bundles (§33 Variant C) ──────────────────────────────────────────────────
+
+def validate_one(feed: dict, prev_feed: dict | None) -> CheckResult:
+    """Run every check against a single signed feed."""
+    r = CheckResult()
+    check_schema(feed, r)
+    check_pid(feed, r)
+    check_hash_chain(feed, prev_feed, r)
+    check_lifecycle(feed, prev_feed, r)
+    check_signing_payload(feed, r)
+    check_ed25519(feed, r)
+    return r
+
+
+def validate_bundle(doc: dict, source: str, quiet: bool, as_json: bool) -> int:
+    """
+    Validate a §33 Variant C bundle: one file, many independently signed feeds
+    under `pip:feeds`. Each feed carries its own signature (I-049), so each is
+    checked on its own; the bundle adds one rule of its own (I-051): every feed
+    must be signed by the same key the bundle declares as its owner.
+    """
+    feeds = doc["pip:feeds"]
+    owner = doc.get("pip:owner_pubkey") or doc.get("pip:pubkey")
+
+    results: list[tuple[str, CheckResult]] = []
+    key_mismatch: list[str] = []
+    for feed in feeds:
+        pid = feed.get("pip:pid", "?")
+        results.append((pid, validate_one(feed, None)))
+        if owner and feed.get("pip:pubkey") and feed["pip:pubkey"] != owner:
+            key_mismatch.append(pid)
+
+    passed = [p for p, r in results if r.all_passed]
+    failed = [(p, r) for p, r in results if not r.all_passed]
+
+    if as_json:
+        print(json.dumps({
+            "source": source,
+            "feed_type": doc.get("pip:feed_type", "bundle"),
+            "owner_pubkey": owner,
+            "total": len(results),
+            "passed": len(passed),
+            "failed": [
+                {"pid": p, "checks": [c for c in r.checks if not c["passed"]]}
+                for p, r in failed
+            ],
+            "owner_key_mismatch": key_mismatch,
+        }, indent=2, ensure_ascii=False))
+        return 0 if not failed and not key_mismatch else 1
+
+    print("═" * 60)
+    print("  PIP Feed Validator v2.2")
+    print(f"  Source: {source}")
+    print(f"  Bundle (§33 Variant C) — {len(feeds)} feed(s)")
+    if owner:
+        print(f"  Owner pubkey: {owner}")
+    print("═" * 60 + "\n")
+
+    if failed:
+        print(f"  ✗  {len(failed)} of {len(results)} feed(s) failed:\n")
+        for pid, r in failed[:20]:
+            for c in r.failed:
+                print(f"      {pid}  [{c['code']}] {c['name']}")
+                if c.get("detail") and not quiet:
+                    print(f"          {c['detail']}")
+        if len(failed) > 20:
+            print(f"      … and {len(failed) - 20} more")
+        print()
+    if key_mismatch:
+        print(f"  ✗  I-051: {len(key_mismatch)} feed(s) signed by a key other than the "
+              f"bundle owner — such feeds MUST be ignored by an index:")
+        for pid in key_mismatch[:10]:
+            print(f"      {pid}")
+        print()
+
+    print("─" * 60)
+    if not failed and not key_mismatch:
+        print(f"  ✅  {len(passed)}/{len(results)} feeds passed every check")
+        print("═" * 60)
+        return 0
+    print(f"  ❌  {len(passed)}/{len(results)} feeds passed")
+    print("═" * 60)
+    return 1
+
+
 # ─── Main ─────────────────────────────────────────────────────────────────────
 
 def main():
@@ -405,15 +490,14 @@ def main():
     args = parser.parse_args()
 
     feed = load_feed(args.source)
-    prev_feed = load_feed(args.prev) if args.prev else None
 
-    r = CheckResult()
-    check_schema(feed, r)
-    check_pid(feed, r)
-    check_hash_chain(feed, prev_feed, r)
-    check_lifecycle(feed, prev_feed, r)
-    check_signing_payload(feed, r)
-    check_ed25519(feed, r)
+    # A published feed is often a bundle of many signed feeds (§33 Variant C) —
+    # that is what `/.well-known/pip/index.json` normally contains in practice.
+    if isinstance(feed.get("pip:feeds"), list):
+        sys.exit(validate_bundle(feed, args.source, args.quiet, args.json))
+
+    prev_feed = load_feed(args.prev) if args.prev else None
+    r = validate_one(feed, prev_feed)
 
     if args.json:
         print_json(args.source, r)
