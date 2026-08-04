@@ -228,6 +228,7 @@ def run_all(vectors: dict, filter_suite: str | None = None,
         allowed_suites = set(levels[compliance]["required_suites"])
 
     passed = failed = 0
+    uncovered: list[tuple[str, int, str]] = []
 
     for suite in vectors["suites"]:
         sid = suite["id"]
@@ -237,11 +238,18 @@ def run_all(vectors: dict, filter_suite: str | None = None,
         if allowed_suites and sid not in allowed_suites:
             continue
 
+        cases = [c for c in suite.get("cases", []) if c.get("must_pass")]
+
         runner = RUNNERS.get(sid)
         if not runner:
-            continue  # metadata-only suite
+            # A suite with must_pass cases and no runner is NOT "metadata-only":
+            # it is a claim the harness never checks. Reporting the total as if
+            # it were complete is how D.8 and D.4b.autodetect stayed green while
+            # the mechanisms they cover diverged in three directions.
+            if cases:
+                uncovered.append((sid, len(cases), suite.get("name", "")))
+            continue
 
-        cases = [c for c in suite.get("cases", []) if c.get("must_pass")]
         if not cases:
             continue
 
@@ -265,18 +273,55 @@ def run_all(vectors: dict, filter_suite: str | None = None,
                 extra = f" [{note}]" if note else ""
                 print(f"  ✗  {cid}  →  {detail}{extra}")
 
-    return passed, failed
+    return passed, failed, uncovered
 
 
-def print_summary(passed: int, failed: int):
+# Suites whose vectors assert a mechanism that is under active revision. A runner
+# here would not test the implementation — it would DECIDE the open question by
+# way of the vectors file, bypassing the specification. That is precisely how the
+# DNS format came to have three incompatible forms. Each entry must name the PRC
+# that will resolve it, and disappear once it does.
+KNOWN_UNCOVERED = {
+    "D.8": "DNS TXT record format — vectors assert the pre-PRC-0003 form "
+           "(pid=/nonce=). Writing a runner would settle the canonical form in "
+           "the vectors file instead of in §18. Blocked on PRC-0003.",
+    "D.4b.autodetect": "?pubkey= autodetect — §22 accepts a 'base64url:' prefix, "
+                       "I-036 and D.4b list lengths only. The spec contradicts "
+                       "itself; a runner would pick a winner. Blocked on PRC-0003.",
+}
+
+def print_summary(passed: int, failed: int, uncovered: list) -> int:
+    """Print results. Returns the process exit code."""
     total = passed + failed
+    skipped = sum(n for _, n, _ in uncovered)
+    unexpected = [(sid, n, nm) for sid, n, nm in uncovered if sid not in KNOWN_UNCOVERED]
+
     print(f"\n{'═' * 56}")
-    print(f"  Results: {passed}/{total} passed")
+    print(f"  Executed: {passed}/{total} passed")
+    if skipped:
+        print(f"  NOT RUN:  {skipped} must_pass case(s) in {len(uncovered)} suite(s) — no runner")
     print(f"{'═' * 56}")
-    if failed == 0:
-        print("\n  ✅  ALL TESTS PASSED — implementation is PIP-compliant\n")
-    else:
+
+    for sid, n, name in uncovered:
+        reason = KNOWN_UNCOVERED.get(sid)
+        mark = "⚠ " if reason else "❌"
+        print(f"\n  {mark} {sid} — {n} must_pass case(s) NOT executed  ({name})")
+        print(f"       {reason if reason else 'NO RUNNER AND NO RECORDED REASON — add one or write the runner.'}")
+
+    if failed:
         print(f"\n  ❌  {failed} FAILURE(S) — implementation is NOT PIP-compliant\n")
+        return 1
+    if unexpected:
+        print("\n  ❌  Uncovered suites with no recorded reason — the total above is not a\n"
+              "      statement about the protocol. Add them to KNOWN_UNCOVERED with a\n"
+              "      reason, or write their runners.\n")
+        return 1
+    if skipped:
+        print(f"\n  ✅  {passed}/{total} executed cases passed — but {skipped} must_pass case(s)\n"
+              f"      were NOT run (reasons above). This is NOT full coverage.\n")
+        return 0
+    print("\n  ✅  ALL TESTS PASSED — implementation is PIP-compliant\n")
+    return 0
 
 
 def main():
@@ -304,9 +349,8 @@ def main():
     if args.compliance:
         print(f"Mode: {args.compliance} compliance")
 
-    passed, failed = run_all(vectors, args.suite, args.compliance)
-    print_summary(passed, failed)
-    sys.exit(1 if failed else 0)
+    passed, failed, uncovered = run_all(vectors, args.suite, args.compliance)
+    sys.exit(print_summary(passed, failed, uncovered))
 
 
 if __name__ == "__main__":
