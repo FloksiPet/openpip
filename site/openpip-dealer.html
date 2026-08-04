@@ -307,6 +307,19 @@ tr:hover td{background:var(--bg3)}
     <a href="#catalog" class="hero-link-ghost">Build Dealer Catalog</a>
     <a href="#badge" class="hero-link-ghost">Display Badge</a>
   </div>
+  <div class="callout warn" style="margin-top:20px;text-align:left">
+    <span class="callout-icon">⏳</span>
+    <span><strong>What works today.</strong> Everything on this page that a dealer actually does —
+    fetch a producer's feed, verify it cryptographically, build and sign your catalogue, show a
+    badge — <strong>works now and needs no server</strong>. It has been run against a live
+    661-product catalogue.
+    <br><br>
+    <strong>What does not exist yet.</strong> The public index at <code>openpip.org</code>
+    (search by PID, <code>GET /p/{pid}</code>, hosted verification) is <strong>Phase 2</strong>;
+    the domain is not registered. So you cannot look a product up by its number alone — you need
+    the producer's feed URL, which they give you once. See
+    <a href="https://github.com/pip-protocol/pip-protocol/blob/main/ROADMAP.md" target="_blank" rel="noopener">ROADMAP</a>.</span>
+  </div>
 </div>
 
 <div class="page-grid">
@@ -453,7 +466,7 @@ tr:hover td{background:var(--bg3)}
       <div class="wf-num">4</div>
       <div class="wf-body">
         <strong>Display the badge to customers</strong>
-        <p>Embed the 3-line badge widget on your product page. Customers can click to verify the PID themselves via <code>openpip.org/verify/&lt;PID&gt;</code>.</p>
+        <p>Embed the 3-line badge widget on your product page. Customers can click through to the producer's signed feed and check it themselves — verification is local, no index involved.</p>
         <span class="wf-tag can">3 lines HTML</span>
       </div>
     </div>
@@ -1081,9 +1094,12 @@ if (verification.valid) {
     &lt;strong&gt;PIP Verified&lt;/strong&gt;
     &lt;span&gt;{{ pip_brand }} · {{ pip_pid }}&lt;/span&gt;
   &lt;/div&gt;
-  &lt;a href="https://openpip.org/verify/{{ pip_pid }}?pubkey={{ pip_pubkey | url_encode }}"
+  &lt;!-- Links to the producer's signed feed: anyone can verify it locally.
+       No index is involved, so the badge keeps working even if every
+       directory in the world goes offline. --&gt;
+  &lt;a href="{{ pip_feed_url }}"
      target="_blank" rel="noopener" class="pip-verify-link"&gt;
-     Verify ↗
+     Signed feed ↗
   &lt;/a&gt;
 &lt;/div&gt;
 {% endif %}
@@ -1130,8 +1146,8 @@ function pip_display_badge(): void {
     $brand  = get_post_meta($product->get_id(), '_pip_brand',      true);
     if (!$pid) return;
 
-    $verify_url = 'https://openpip.org/verify/' . esc_attr($pid)
-                . '?pubkey=' . urlencode($pubkey);
+    // The producer's feed is the source of truth; verification is local.
+    $verify_url = esc_url(get_post_meta($product->get_id(), '_pip_feed_url', true));
     ?>
     &lt;div class="pip-badge"&gt;
       &lt;span class="pip-pi"&gt;π&lt;/span&gt;
@@ -1244,7 +1260,8 @@ add_action('woocommerce_process_product_meta', function($id) {
   const raw  = Uint8Array.from(atob(b64u+'=='), c => c.charCodeAt(0));
   const hex  = Array.from(raw).map(b => b.toString(16).padStart(2,'0')).join('');
   const computed = await derivePID(hex, nonce);
-  const verifyUrl = `https://openpip.org/verify/${pid}?pubkey=${encodeURIComponent(pubkey)}&nonce=${encodeURIComponent(nonce)}`;
+  // Point at the signed feed, not at an index — verification is local (§23.4).
+  const verifyUrl = feedUrl || `https://${producerDomain}/.well-known/pip/${pid}.json`;
 
   if (computed === pid) {
     el.innerHTML = `
@@ -1273,29 +1290,42 @@ add_action('woocommerce_process_product_meta', function($id) {
 
   <div class="callout info">
     <span class="callout-icon">ℹ</span>
-    <span>The badge runs Level 1 verification (math only) — instant, no network. The <strong>Verify ↗</strong> link opens <code>openpip.org/verify/&lt;PID&gt;</code> for full Level 2 verification with Ed25519 signature check.</span>
+    <span>The badge runs Level 1 verification (PID math only) — instant, no network. <strong>Level 2 — the full Ed25519 signature check — is also local:</strong> fetch the producer's feed and verify it in your own code. It does not require openpip.org or any other server. That is the whole point of the protocol: trust comes from the signature, not from asking an authority.</span>
   </div>
 </section>
 
 <!-- ───────── QR ───────── -->
 <section class="section" id="qr">
   <h2>QR Code Verification</h2>
-  <p>For in-store or on-box verification, manufacturers embed a QR code that encodes the PID verification URL. As a dealer you can print this or redirect customers to it.</p>
+
+  <div class="callout warn">
+    <span class="callout-icon">⚠</span>
+    <span><strong>No product QR format is standardised yet.</strong> Specification v2.2 defines only
+    the <em>shipping-label</em> QR — <code>{PID}:{LPN}</code> in §19.5, generated at dispatch and
+    meant for the parcel, not the item. A QR a buyer scans off the packaging is a real gap and is
+    being resolved through the PRC process. What follows is a working convention, not a normative
+    format — expect it to change.</span>
+  </div>
+
+  <p>A product QR must be <strong>self-resolving</strong>: whatever it encodes has to lead a scanner
+  to the signed feed without depending on any index. A PID is a hash, so a key cannot be recovered
+  from it — a bare PID alone is not resolvable. Point at the feed instead:</p>
 
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">qr-url-format.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-<pre><code class="language-javascript">// Standard PIP QR payload format
-const qrPayload = `https://openpip.org/verify/${pid}`
-  + `?pubkey=${encodeURIComponent(pubkeyB64u)}`
-  + `&nonce=${encodeURIComponent(nonce)}`;
+<pre><code class="language-javascript">// Working convention (NOT yet normative — see the PRC process)
 
-// When customer scans:
-// https://openpip.org/verify/5xcJLpHK3zUgNkT6
-//   ?pubkey=O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik
-//   &nonce=product%3A001
+// Form A — the producer's feed URL. Any phone camera opens it; the feed
+// carries pip:pubkey and pip:product_nonce, so verification runs locally.
+const qrPayload = `https://${producerDomain}/.well-known/pip/${pid}.json`;
 
-// Or compact format for limited QR capacity:
-const qrCompact = `pip:${pid}:${pubkeyB64u.slice(0,8)}...`;
+// Form B — compact, for constrained QR sizes. The domain MUST be included:
+// without it the identifier cannot be resolved without a central directory,
+// which would reintroduce exactly the dependency the protocol removes.
+const qrCompact = `pip:${pid}@${producerDomain}`;
+
+// Both forms are self-sufficient: scan -> fetch feed -> verify() on device.
+// No index, no server, no network round-trip to any authority.
 
 // Generate QR with qrcode.js (cdn)
 // &lt;script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"&gt;

@@ -280,6 +280,20 @@ tr:hover td{background:var(--bg3)}
     <a href="#algorithm" class="hero-link-ghost">Algorithm Reference</a>
     <a href="./pip-studio.html" class="hero-link-ghost">🛠 Open Studio</a>
   </div>
+  <div class="callout warn" style="margin-top:20px;text-align:left">
+    <span class="callout-icon">⏳</span>
+    <span><strong>Implementation status.</strong> The cryptographic core — PID derivation,
+    canonical JSON (RFC 8785), Ed25519 signing, feed hash chain — is <strong>implemented and
+    tested</strong> in Python and JavaScript, with machine-readable test vectors. You can build a
+    compliant implementation from this page today.
+    <br><br>
+    The <strong>HTTP API</strong> described here and in
+    <code>openapi/pip-api-v2.2.yaml</code> is <strong>specified but not deployed</strong>:
+    <code>openpip.org</code> is Phase 2 and the domain is not registered. Verification never
+    needed it — it is local by design (§23.4). Treat the API section as a contract for whoever
+    builds the first index. See
+    <a href="https://github.com/pip-protocol/pip-protocol/blob/main/ROADMAP.md" target="_blank" rel="noopener">ROADMAP</a>.</span>
+  </div>
 </div>
 
 <div class="page-grid">
@@ -1579,10 +1593,12 @@ for p in feed['products']:
 # Check DNS TXT record
 dig TXT _pip.floksi.ua +short
 
-# Validate feed with PIP Studio API (example)
-curl -s https://openpip.org/api/validate \
-  -H "Content-Type: application/json" \
-  -d '{"url":"https://floksi.ua/.well-known/pip/index.json"}'
+# Validate a feed — locally, no service required.
+# Handles a single feed and a §33 Variant C bundle (pip:feeds).
+python3 scripts/validate-feed.py https://floksipet.com/.well-known/pip/index.json
+
+# Checks: PID derivation, Ed25519 signature, feed_hash, version chain.
+# Exit code 0 = valid, 1 = failed. Add --json for machine-readable output.
 </code></pre>
   </div>
 
