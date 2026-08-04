@@ -263,6 +263,10 @@ tr:hover td{background:var(--bg3)}
 .mono{font-family:var(--mono)}
 .dealer-color{color:var(--dealer)}
 .mt{margin-top:16px}
+
+.lang-btn{margin-left:10px;padding:3px 9px;border-radius:7px;border:1px solid currentColor;
+ background:transparent;color:inherit;font:600 12px/1 inherit;cursor:pointer;opacity:.75}
+.lang-btn:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -271,6 +275,7 @@ tr:hover td{background:var(--bg3)}
   <a href="./openpip-docs.html" class="nav-brand">
     <span class="nav-pi">π</span>
     <span class="nav-name">openpip.org</span>
+    <button id="lang" class="lang-btn" title="EN / UA" aria-label="Switch language">UA</button>
     <span class="nav-role">Dealer Guide</span>
   </a>
   <div class="nav-links">
@@ -300,8 +305,8 @@ tr:hover td{background:var(--bg3)}
     <span class="badge warn">Read-only PID</span>
     <span class="badge">PIP v2.2</span>
   </div>
-  <h1>Dealer Guide</h1>
-  <p>You sell products — not create them. This guide covers everything a dealer needs: how to <strong>cryptographically verify</strong> any product with a PID, build a signed <strong>dealer catalog</strong>, display <strong>trust badges</strong> to customers, and integrate with your existing e-commerce stack.</p>
+  <h1 data-i18n="d001">Dealer Guide</h1>
+  <p data-i18n="d002">You sell products — not create them. This guide covers everything a dealer needs: how to <strong>cryptographically verify</strong> any product with a PID, build a signed <strong>dealer catalog</strong>, display <strong>trust badges</strong> to customers, and integrate with your existing e-commerce stack.</p>
   <div class="hero-links">
     <a href="#verify" class="hero-link-primary">Verify a Product →</a>
     <a href="#catalog" class="hero-link-ghost">Build Dealer Catalog</a>
@@ -374,27 +379,27 @@ tr:hover td{background:var(--bg3)}
 <!-- ───────── OVERVIEW ───────── -->
 <section class="section" id="overview">
   <h2>Overview</h2>
-  <p>In the PIP ecosystem, a <strong class="dealer-color">dealer</strong> is any reseller, marketplace, or distributor who lists products created by someone else. You did not produce the PID — you verify it, reference it, and sell.</p>
+  <p data-i18n="d003">In the PIP ecosystem, a <strong class="dealer-color">dealer</strong> is any reseller, marketplace, or distributor who lists products created by someone else. You did not produce the PID — you verify it, reference it, and sell.</p>
 
   <div class="compare">
     <div class="compare-box creator">
       <div class="compare-title creator">Creator / Manufacturer</div>
       <ul>
-        <li>Generates Ed25519 key pair</li>
-        <li>Derives PID from pubkey + nonce</li>
-        <li>Signs invariant product data</li>
-        <li>Publishes <code>index.json</code></li>
-        <li>Controls the PID forever</li>
+        <li data-i18n="d004">Generates Ed25519 key pair</li>
+        <li data-i18n="d005">Derives PID from pubkey + nonce</li>
+        <li data-i18n="d006">Signs invariant product data</li>
+        <li data-i18n="d007">Publishes <code>index.json</code></li>
+        <li data-i18n="d008">Controls the PID forever</li>
       </ul>
     </div>
     <div class="compare-box dealer-box">
       <div class="compare-title dealer-c">Dealer (you)</div>
       <ul>
-        <li>Receives products with PIDs</li>
-        <li>Verifies PID cryptographically</li>
-        <li>References PID in your catalog</li>
-        <li>Sets own price / availability</li>
-        <li>Displays trust badge to customers</li>
+        <li data-i18n="d009">Receives products with PIDs</li>
+        <li data-i18n="d010">Verifies PID cryptographically</li>
+        <li data-i18n="d011">References PID in your catalog</li>
+        <li data-i18n="d012">Sets own price / availability</li>
+        <li data-i18n="d013">Displays trust badge to customers</li>
       </ul>
     </div>
   </div>
@@ -412,21 +417,21 @@ tr:hover td{background:var(--bg3)}
 
 <!-- ───────── ROLES ───────── -->
 <section class="section" id="roles">
-  <h2>Your Role in PIP</h2>
-  <p>Your feed declares <code>"pip:roles": ["dealer"]</code>. This tells verifiers, marketplaces, and customers exactly where you stand in the supply chain.</p>
+  <h2 data-i18n="d014">Your Role in PIP</h2>
+  <p data-i18n="d015">Your feed declares <code>"pip:roles": ["dealer"]</code>. This tells verifiers, marketplaces, and customers exactly where you stand in the supply chain.</p>
 
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Action</th><th>Creator</th><th>Manufacturer</th><th>Dealer</th></tr></thead>
+      <thead><tr><th>Action</th><th>Creator</th><th data-i18n="d016">Manufacturer</th><th>Dealer</th></tr></thead>
       <tbody>
-        <tr><td>Generate PID</td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-no">✗</span></td></tr>
-        <tr><td>Sign <code>invariant</code> fields</td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-no">✗</span></td></tr>
-        <tr><td>Verify a PID</td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td></tr>
-        <tr><td>Reference a PID in your catalog</td><td>—</td><td>—</td><td><span class="tag tag-ok">✓</span></td></tr>
-        <tr><td>Set own price / availability</td><td>—</td><td>—</td><td><span class="tag tag-ok">✓</span></td></tr>
-        <tr><td>Sign your dealer listing</td><td>—</td><td>—</td><td><span class="tag tag-ok">✓</span></td></tr>
-        <tr><td>Display PIP badge</td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td></tr>
-        <tr><td>Require <code>pip:anchor_domain</code></td><td>No</td><td>Yes</td><td>No</td></tr>
+        <tr><td data-i18n="d017">Generate PID</td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-no">✗</span></td></tr>
+        <tr><td data-i18n="d018">Sign <code>invariant</code> fields</td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-no">✗</span></td></tr>
+        <tr><td data-i18n="d019">Verify a PID</td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td></tr>
+        <tr><td data-i18n="d020">Reference a PID in your catalog</td><td>—</td><td>—</td><td><span class="tag tag-ok">✓</span></td></tr>
+        <tr><td data-i18n="d021">Set own price / availability</td><td>—</td><td>—</td><td><span class="tag tag-ok">✓</span></td></tr>
+        <tr><td data-i18n="d022">Sign your dealer listing</td><td>—</td><td>—</td><td><span class="tag tag-ok">✓</span></td></tr>
+        <tr><td data-i18n="d023">Display PIP badge</td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td><td><span class="tag tag-ok">✓</span></td></tr>
+        <tr><td data-i18n="d024">Require <code>pip:anchor_domain</code></td><td>No</td><td>Yes</td><td>No</td></tr>
       </tbody>
     </table>
   </div>
@@ -434,14 +439,14 @@ tr:hover td{background:var(--bg3)}
 
 <!-- ───────── QUICK START ───────── -->
 <section class="section" id="quickstart">
-  <h2>Quick Start — 3 min</h2>
+  <h2 data-i18n="d025">Quick Start — 3 min</h2>
 
   <div class="workflow">
     <div class="wf-step">
       <div class="wf-num">1</div>
       <div class="wf-body">
         <strong>Get a PID from your supplier</strong>
-        <p>The manufacturer provides you with: a PID (16 chars), their pubkey (<code>base64url:…</code>), and the nonce used to generate it. Often embedded in a QR code or accompanying document.</p>
+        <p data-i18n="d026">The manufacturer provides you with: a PID (16 chars), their pubkey (<code>base64url:…</code>), and the nonce used to generate it. Often embedded in a QR code or accompanying document.</p>
         <span class="wf-tag must">required</span>
       </div>
     </div>
@@ -449,7 +454,7 @@ tr:hover td{background:var(--bg3)}
       <div class="wf-num">2</div>
       <div class="wf-body">
         <strong>Verify the PID mathematically</strong>
-        <p>Run <code>derivePID(pubkeyHex, nonce)</code> and confirm it equals the PID on the product. Then fetch the manufacturer's feed and verify the Ed25519 signature.</p>
+        <p data-i18n="d027">Run <code>derivePID(pubkeyHex, nonce)</code> and confirm it equals the PID on the product. Then fetch the manufacturer's feed and verify the Ed25519 signature.</p>
         <span class="wf-tag code">derivePID()</span>
         <span class="wf-tag code">verifySignature()</span>
       </div>
@@ -458,7 +463,7 @@ tr:hover td{background:var(--bg3)}
       <div class="wf-num">3</div>
       <div class="wf-body">
         <strong>Add to your catalog</strong>
-        <p>Create a dealer listing (<code>@type: "pip:DealerListing"</code>) that references <code>pip:linked_pid</code>, includes your <code>pip:dealer_key</code>, and adds your own price/availability in the <code>offers</code> block. Optionally sign it — the signature goes in <code>pip:listing_sig</code>.</p>
+        <p data-i18n="d028">Create a dealer listing (<code>@type: "pip:DealerListing"</code>) that references <code>pip:linked_pid</code>, includes your <code>pip:dealer_key</code>, and adds your own price/availability in the <code>offers</code> block. Optionally sign it — the signature goes in <code>pip:listing_sig</code>.</p>
         <span class="wf-tag can">optional signing</span>
       </div>
     </div>
@@ -466,7 +471,7 @@ tr:hover td{background:var(--bg3)}
       <div class="wf-num">4</div>
       <div class="wf-body">
         <strong>Display the badge to customers</strong>
-        <p>Embed the 3-line badge widget on your product page. Customers can click through to the producer's signed feed and check it themselves — verification is local, no index involved.</p>
+        <p data-i18n="d029">Embed the 3-line badge widget on your product page. Customers can click through to the producer's signed feed and check it themselves — verification is local, no index involved.</p>
         <span class="wf-tag can">3 lines HTML</span>
       </div>
     </div>
@@ -474,7 +479,7 @@ tr:hover td{background:var(--bg3)}
       <div class="wf-num">5</div>
       <div class="wf-body">
         <strong>Monitor for updates or revocations</strong>
-        <p>Poll <code>/.well-known/pip/index.json</code> daily. If <code>pip:status</code> changes to <code>"deprecated"</code> or <code>"archived"</code> (§32.3 lifecycle) — remove the product from your active catalog immediately. Note: <code>"revoked"</code> is not a valid spec status.</p>
+        <p data-i18n="d030">Poll <code>/.well-known/pip/index.json</code> daily. If <code>pip:status</code> changes to <code>"deprecated"</code> or <code>"archived"</code> (§32.3 lifecycle) — remove the product from your active catalog immediately. Note: <code>"revoked"</code> is not a valid spec status.</p>
         <span class="wf-tag must">critical</span>
       </div>
     </div>
@@ -483,11 +488,11 @@ tr:hover td{background:var(--bg3)}
 
 <!-- ───────── VERIFICATION ───────── -->
 <section class="section" id="verify">
-  <h2>Verifying a Product</h2>
-  <p>Verification is <strong>pure math</strong> — no API, no internet required. You only need the PID, the pubkey, and the nonce. Optionally fetch the feed for full signature check.</p>
+  <h2 data-i18n="d031">Verifying a Product</h2>
+  <p data-i18n="d032">Verification is <strong>pure math</strong> — no API, no internet required. You only need the PID, the pubkey, and the nonce. Optionally fetch the feed for full signature check.</p>
 
-  <h3>Level 1 — PID check (offline, instant)</h3>
-  <p>Sufficient to confirm the PID was generated by the holder of this pubkey and nonce. Does not check the invariant fields.</p>
+  <h3 data-i18n="d033">Level 1 — PID check (offline, instant)</h3>
+  <p data-i18n="d034">Sufficient to confirm the PID was generated by the holder of this pubkey and nonce. Does not check the invariant fields.</p>
 
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">verify-level1.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -541,8 +546,8 @@ console.log(result);
 </code></pre>
   </div>
 
-  <h3 id="verify-feed">Level 2 — Full feed verification (recommended)</h3>
-  <p>Fetches the manufacturer's <code>index.json</code>, verifies the Ed25519 signature on the specific product, checks the hash chain, and confirms the invariant fields match.</p>
+  <h3 id="verify-feed" data-i18n="d035">Level 2 — Full feed verification (recommended)</h3>
+  <p data-i18n="d036">Fetches the manufacturer's <code>index.json</code>, verifies the Ed25519 signature on the specific product, checks the hash chain, and confirms the invariant fields match.</p>
 
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">verify-level2.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -660,7 +665,7 @@ if (result.valid) {
 </code></pre>
   </div>
 
-  <h3 id="verify-errors">Verification errors and what to do</h3>
+  <h3 id="verify-errors" data-i18n="d037">Verification errors and what to do</h3>
   <div class="ver-result">
     <div class="ver-row err"><span class="ver-icon">✗</span><div><strong>PID mismatch</strong> — computed PID ≠ provided PID. The nonce or pubkey is wrong, or the PID was tampered. <em>Do not list this product.</em></div></div>
     <div class="ver-row err"><span class="ver-icon">✗</span><div><strong>Ed25519 signature INVALID</strong> — the invariant fields were altered after signing. The product data is compromised. <em>Refuse the shipment.</em></div></div>
@@ -673,10 +678,10 @@ if (result.valid) {
 
 <!-- ───────── DISCOVERY ───────── -->
 <section class="section" id="discover">
-  <h2>Feed Discovery</h2>
-  <p>Three ways to find a manufacturer's PIP feed, in order of reliability:</p>
+  <h2 data-i18n="d038">Feed Discovery</h2>
+  <p data-i18n="d039">Three ways to find a manufacturer's PIP feed, in order of reliability:</p>
 
-  <h3>1. Standard .well-known path</h3>
+  <h3 data-i18n="d040">1. Standard .well-known path</h3>
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">javascript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
 <pre><code class="language-javascript">// Try the standard well-known path first
@@ -701,7 +706,7 @@ async function discoverFeed(domain) {
 </code></pre>
   </div>
 
-  <h3>2. DNS TXT record lookup</h3>
+  <h3 data-i18n="d041">2. DNS TXT record lookup</h3>
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
 <pre><code class="language-bash"># Look up manufacturer's DNS TXT record
@@ -714,8 +719,8 @@ dig TXT pip.floksi.ua +short
 </code></pre>
   </div>
 
-  <h3>3. Supplier documentation / QR code</h3>
-  <p>Ask your supplier to provide a document or QR code containing: <code>PID</code>, <code>pip:pubkey</code>, <code>pip:product_nonce</code>, and <code>pip:feed_url</code>. Scan with any QR reader and run Level 1 verification offline.</p>
+  <h3 data-i18n="d042">3. Supplier documentation / QR code</h3>
+  <p data-i18n="d043">Ask your supplier to provide a document or QR code containing: <code>PID</code>, <code>pip:pubkey</code>, <code>pip:product_nonce</code>, and <code>pip:feed_url</code>. Scan with any QR reader and run Level 1 verification offline.</p>
 
   <div class="callout ok">
     <span class="callout-icon">🧪</span>
@@ -734,8 +739,8 @@ dig TXT pip.floksi.ua +short
 
 <!-- ───────── DEALER CATALOG ───────── -->
 <section class="section" id="catalog">
-  <h2>Dealer Catalog Format</h2>
-  <p>A dealer catalog is your own signed JSON that references manufacturer PIDs. It proves you verified each product, and records your pricing at the time of signing.</p>
+  <h2 data-i18n="d044">Dealer Catalog Format</h2>
+  <p data-i18n="d045">A dealer catalog is your own signed JSON that references manufacturer PIDs. It proves you verified each product, and records your pricing at the time of signing.</p>
 
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">json</span><span class="code-file">dealer-catalog.json — complete example</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -789,8 +794,8 @@ dig TXT pip.floksi.ua +short
 </code></pre>
   </div>
 
-  <h3 id="catalog-sign">What the dealer signs (canonicalized payload)</h3>
-  <p>If you choose to sign your catalog entry, these are the fields that enter the canonical hash. Note: dealer fields use the <code>dealer:</code> namespace to avoid conflicts.</p>
+  <h3 id="catalog-sign" data-i18n="d046">What the dealer signs (canonicalized payload)</h3>
+  <p data-i18n="d047">If you choose to sign your catalog entry, these are the fields that enter the canonical hash. Note: dealer fields use the <code>dealer:</code> namespace to avoid conflicts.</p>
 
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">dealer-signed-payload.js</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -825,8 +830,8 @@ const listingSig = "base64url:" + bytesToBase64url(sigBytes);
 
 <!-- ───────── BATCH IMPORT ───────── -->
 <section class="section" id="import">
-  <h2>Batch Import from Manufacturer Feed</h2>
-  <p>If a supplier has published a full <code>index.json</code> feed, you can import their entire catalog in one operation — verify all signatures, extract invariants, and populate your dealer catalog automatically.</p>
+  <h2 data-i18n="d048">Batch Import from Manufacturer Feed</h2>
+  <p data-i18n="d049">If a supplier has published a full <code>index.json</code> feed, you can import their entire catalog in one operation — verify all signatures, extract invariants, and populate your dealer catalog automatically.</p>
 
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">python</span><span class="code-file">batch_import.py</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
@@ -988,36 +993,36 @@ if __name__ == '__main__':
 
 <!-- ───────── E-COMMERCE ───────── -->
 <section class="section" id="ecommerce">
-  <h2>E-commerce Integration</h2>
+  <h2 data-i18n="d050">E-commerce Integration</h2>
 
   <div class="ecom-grid">
     <div class="ecom-card">
       <div class="icon">🛍</div>
       <h4>Shopify</h4>
-      <p>Product Metafields + Liquid snippet</p>
+      <p data-i18n="d051">Product Metafields + Liquid snippet</p>
       <div class="status ok">✓ Documented below</div>
     </div>
     <div class="ecom-card">
       <div class="icon">🌐</div>
       <h4>WooCommerce</h4>
-      <p>Custom post meta + PHP hook</p>
+      <p data-i18n="d052">Custom post meta + PHP hook</p>
       <div class="status ok">✓ Documented below</div>
     </div>
     <div class="ecom-card">
       <div class="icon">🔧</div>
       <h4>OpenCart</h4>
-      <p>Product custom fields</p>
+      <p data-i18n="d053">Product custom fields</p>
       <div class="status soon">⚡ Example below</div>
     </div>
     <div class="ecom-card">
       <div class="icon">🚀</div>
-      <h4>Any REST API</h4>
-      <p>POST your listing JSON</p>
+      <h4 data-i18n="d054">Any REST API</h4>
+      <p data-i18n="d055">POST your listing JSON</p>
       <div class="status ok">✓ Universal pattern</div>
     </div>
   </div>
 
-  <h3 id="code-shopify">Shopify — Product Metafields</h3>
+  <h3 id="code-shopify" data-i18n="d056">Shopify — Product Metafields</h3>
 
   <div class="tabbed">
     <div class="tab-nav">
@@ -1121,7 +1126,7 @@ if (verification.valid) {
     </div>
   </div>
 
-  <h3>WooCommerce — PHP Hook + Meta</h3>
+  <h3 data-i18n="d057">WooCommerce — PHP Hook + Meta</h3>
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">php</span><span class="code-file">pip-woocommerce.php</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
 <pre><code class="language-php">&lt;?php
@@ -1186,10 +1191,10 @@ add_action('woocommerce_process_product_meta', function($id) {
 
 <!-- ───────── BADGE ───────── -->
 <section class="section" id="badge">
-  <h2>Verification Badge Widget</h2>
-  <p>A zero-dependency, inline HTML snippet. Drop it anywhere on your product page.</p>
+  <h2 data-i18n="d058">Verification Badge Widget</h2>
+  <p data-i18n="d059">A zero-dependency, inline HTML snippet. Drop it anywhere on your product page.</p>
 
-  <h3>Live previews</h3>
+  <h3 data-i18n="d060">Live previews</h3>
   <div class="badge-demo">
     <div>
       <div class="pip-badge-light">
@@ -1214,7 +1219,7 @@ add_action('woocommerce_process_product_meta', function($id) {
     <div><span class="pip-badge-mini"><span class="pi">π</span> PIP Verified · <span class="badge-pid">5xcJLpHK3zUgNkT6</span></span></div>
   </div>
 
-  <h3 id="code-widget">Badge — copy-paste HTML</h3>
+  <h3 id="code-widget" data-i18n="d061">Badge — copy-paste HTML</h3>
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">html</span><span class="code-file">pip-badge.html</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
 <pre><code class="language-markup">&lt;!-- PIP Verification Badge — paste into any product page --&gt;
@@ -1296,7 +1301,7 @@ add_action('woocommerce_process_product_meta', function($id) {
 
 <!-- ───────── QR ───────── -->
 <section class="section" id="qr">
-  <h2>QR Code Verification</h2>
+  <h2 data-i18n="d062">QR Code Verification</h2>
 
   <div class="callout warn">
     <span class="callout-icon">⚠</span>
@@ -1307,7 +1312,7 @@ add_action('woocommerce_process_product_meta', function($id) {
     format — expect it to change.</span>
   </div>
 
-  <p>A product QR must be <strong>self-resolving</strong>: whatever it encodes has to lead a scanner
+  <p data-i18n="d063">A product QR must be <strong>self-resolving</strong>: whatever it encodes has to lead a scanner
   to the signed feed without depending on any index. A PID is a hash, so a key cannot be recovered
   from it — a bare PID alone is not resolvable. Point at the feed instead:</p>
 
@@ -1342,9 +1347,9 @@ new QRCode(document.getElementById('qr-div'), {
 
 <!-- ───────── CODE — CATALOG BUILDER ───────── -->
 <section class="section" id="code">
-  <h2>Code Examples</h2>
+  <h2 data-i18n="d064">Code Examples</h2>
 
-  <h3 id="code-catalog-js">JavaScript — Full Dealer Catalog Builder</h3>
+  <h3 id="code-catalog-js" data-i18n="d065">JavaScript — Full Dealer Catalog Builder</h3>
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">dealer-catalog-builder.mjs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
 <pre><code class="language-javascript">/**
@@ -1532,7 +1537,7 @@ console.log(`Catalog: ${catalog.listings.length} listings`);
   </div>
 
   <!-- ─── MONITORING ─── -->
-  <h3 id="code-monitor">Node.js — Monitoring &amp; Revocation Watch</h3>
+  <h3 id="code-monitor" data-i18n="d066">Node.js — Monitoring &amp; Revocation Watch</h3>
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang">javascript</span><span class="code-file">pip-monitor.mjs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
 <pre><code class="language-javascript">/**
@@ -1635,17 +1640,17 @@ if (critical.length > 0) {
 
 <!-- ───────── MONITORING ───────── -->
 <section class="section" id="monitor">
-  <h2>Monitoring &amp; Revocations</h2>
-  <h3>Recommended schedule</h3>
+  <h2 data-i18n="d067">Monitoring &amp; Revocations</h2>
+  <h3 data-i18n="d068">Recommended schedule</h3>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Action</th><th>Frequency</th><th>Priority</th></tr></thead>
       <tbody>
-        <tr><td>Poll manufacturer feeds for status changes</td><td>Daily (06:00)</td><td><span class="tag tag-ok">HIGH</span></td></tr>
-        <tr><td>Re-verify signatures after invariant update (pip:vid bump)</td><td>On STATUS_CHANGED event</td><td><span class="tag tag-ok">HIGH</span></td></tr>
-        <tr><td>Re-fetch manufacturer feed (suggested_price + fields) for updates</td><td>Every 4–12 hours</td><td><span class="tag tag-opt">MEDIUM</span></td></tr>
-        <tr><td>Full feed re-import and hash chain re-check</td><td>Weekly</td><td><span class="tag tag-opt">MEDIUM</span></td></tr>
-        <tr><td>DNS TXT re-validation of anchor_domain</td><td>Monthly</td><td><span class="tag" style="background:var(--bg3);color:var(--tx3);border-color:var(--bd)">LOW</span></td></tr>
+        <tr><td data-i18n="d069">Poll manufacturer feeds for status changes</td><td data-i18n="d070">Daily (06:00)</td><td><span class="tag tag-ok">HIGH</span></td></tr>
+        <tr><td data-i18n="d071">Re-verify signatures after invariant update (pip:vid bump)</td><td data-i18n="d072">On STATUS_CHANGED event</td><td><span class="tag tag-ok">HIGH</span></td></tr>
+        <tr><td data-i18n="d073">Re-fetch manufacturer feed (suggested_price + fields) for updates</td><td data-i18n="d074">Every 4–12 hours</td><td><span class="tag tag-opt">MEDIUM</span></td></tr>
+        <tr><td data-i18n="d075">Full feed re-import and hash chain re-check</td><td>Weekly</td><td><span class="tag tag-opt">MEDIUM</span></td></tr>
+        <tr><td data-i18n="d076">DNS TXT re-validation of anchor_domain</td><td>Monthly</td><td><span class="tag" style="background:var(--bg3);color:var(--tx3);border-color:var(--bd)">LOW</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -1658,31 +1663,31 @@ if (critical.length > 0) {
 
 <!-- ───────── TRUST LEVELS ───────── -->
 <section class="section" id="trust-levels">
-  <h2>Trust Levels</h2>
-  <p>When displaying product information to customers, show the appropriate trust level based on what you've verified:</p>
+  <h2 data-i18n="d077">Trust Levels</h2>
+  <p data-i18n="d078">When displaying product information to customers, show the appropriate trust level based on what you've verified:</p>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Trust Level</th><th>What was verified</th><th>Badge to display</th></tr></thead>
+      <thead><tr><th>Trust Level</th><th data-i18n="d079">What was verified</th><th data-i18n="d080">Badge to display</th></tr></thead>
       <tbody>
         <tr>
           <td><strong>⭐⭐⭐ Full</strong></td>
-          <td>PID math + Ed25519 signature + hash chain + anchor_domain DNS</td>
-          <td><span class="tag tag-ok">PIP Verified ✓</span></td>
+          <td data-i18n="d081">PID math + Ed25519 signature + hash chain + anchor_domain DNS</td>
+          <td data-i18n="d082"><span class="tag tag-ok">PIP Verified ✓</span></td>
         </tr>
         <tr>
           <td><strong>⭐⭐ Standard</strong></td>
-          <td>PID math + Ed25519 signature</td>
-          <td><span class="tag tag-ok">PIP Verified ✓</span></td>
+          <td data-i18n="d083">PID math + Ed25519 signature</td>
+          <td data-i18n="d084"><span class="tag tag-ok">PIP Verified ✓</span></td>
         </tr>
         <tr>
           <td><strong>⭐ Basic</strong></td>
-          <td>PID math only (offline, Level 1)</td>
+          <td data-i18n="d085">PID math only (offline, Level 1)</td>
           <td><span class="tag tag-opt">PIP ID</span></td>
         </tr>
         <tr>
-          <td><strong>— Unverified</strong></td>
-          <td>PID present but not verified</td>
-          <td>Do not display badge</td>
+          <td data-i18n="d086"><strong>— Unverified</strong></td>
+          <td data-i18n="d087">PID present but not verified</td>
+          <td data-i18n="d088">Do not display badge</td>
         </tr>
       </tbody>
     </table>
@@ -1691,7 +1696,7 @@ if (critical.length > 0) {
 
 <!-- ───────── FAQ ───────── -->
 <section class="section" id="faq">
-  <h2>Frequently Asked Questions</h2>
+  <h2 data-i18n="d089">Frequently Asked Questions</h2>
 
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Do I need my own key pair as a dealer? <span class="arr">›</span></div>
@@ -1731,7 +1736,7 @@ if (critical.length > 0) {
 </div><!-- end page-grid -->
 
 <footer class="footer">
-  <p>Product Identity Protocol v2.2 — Dealer Guide
+  <p data-i18n="d090">Product Identity Protocol v2.2 — Dealer Guide
   <br><a href="./openpip-docs.html">← Developer Docs</a> &nbsp;·&nbsp;
   <a href="./pip-studio.html">🛠 Studio</a> &nbsp;·&nbsp;
   <a href="#verify">Verify</a> &nbsp;·&nbsp;
@@ -1797,6 +1802,123 @@ const io=new IntersectionObserver(entries=>{
   });
 },{rootMargin:'-20% 0px -70% 0px'});
 sections.forEach(s=>io.observe(s));
+</script>
+
+<script>
+/* Локалізація: англійська — джерело в HTML, українська — накладається зверху.
+   Той самий підхід, що на index.html і getting-started.html. */
+const I18N = { en:{}, uk:{
+ "d001": "Гайд для дилера",
+ "d002": "Ви продаєте товари, а не створюєте їх. Цей гайд покриває все, що потрібно дилеру: як <strong>криптографічно перевірити</strong> будь-який товар за PID, зібрати підписаний <strong>каталог дилера</strong>, показати покупцям <strong>значок довіри</strong> й інтегрувати це у вашу наявну e-commerce систему.",
+ "d003": "В екосистемі PIP <strong class=\"dealer-color\">дилер</strong> — це будь-який перепродавець, маркетплейс чи дистриб'ютор, що виставляє товари, створені кимось іншим. PID створювали не ви — ви його перевіряєте, посилаєтесь на нього і продаєте.",
+ "d004": "Генерує пару ключів Ed25519",
+ "d005": "Виводить PID із pubkey + nonce",
+ "d006": "Підписує незмінні дані товару",
+ "d007": "Публікує <code>index.json</code>",
+ "d008": "Контролює PID назавжди",
+ "d009": "Отримує товари з PID",
+ "d010": "Криптографічно перевіряє PID",
+ "d011": "Посилається на PID у своєму каталозі",
+ "d012": "Ставить власну ціну та наявність",
+ "d013": "Показує покупцям значок довіри",
+ "d014": "Ваша роль у PIP",
+ "d015": "Ваш фід заявляє <code>\"pip:roles\": [\"dealer\"]</code>. Це показує верифікаторам, маркетплейсам і покупцям, де саме ви стоїте в ланцюжку постачання.",
+ "d016": "Виробник",
+ "d017": "Створити PID",
+ "d018": "Підписати поля <code>invariant</code>",
+ "d019": "Перевірити PID",
+ "d020": "Послатися на PID у своєму каталозі",
+ "d021": "Ставити власну ціну та наявність",
+ "d022": "Підписати свій дилерський лістинг",
+ "d023": "Показувати значок PIP",
+ "d024": "Вимагати <code>pip:anchor_domain</code>",
+ "d025": "Швидкий старт — 3 хвилини",
+ "d026": "Виробник дає вам: PID (16 символів), свій pubkey (<code>base64url:…</code>) і nonce, з якого PID виведено. Часто це вкладено в QR-код або супровідний документ.",
+ "d027": "Виконайте <code>derivePID(pubkeyHex, nonce)</code> і переконайтесь, що результат дорівнює PID на товарі. Потім завантажте фід виробника і перевірте підпис Ed25519.",
+ "d028": "Створіть дилерський лістинг (<code>@type: \"pip:DealerListing\"</code>), який посилається на <code>pip:linked_pid</code>, містить ваш <code>pip:dealer_key</code> і додає вашу ціну та наявність у блоці <code>offers</code>. Підписати його — за бажанням; підпис іде в <code>pip:listing_sig</code>.",
+ "d029": "Вставте віджет-значок на сторінку товару — три рядки HTML. Покупці можуть перейти до підписаного фіду виробника і перевірити самі: перевірка локальна, індекс не задіяний.",
+ "d030": "Щодня опитуйте <code>/.well-known/pip/index.json</code>. Якщо <code>pip:status</code> змінився на <code>\"deprecated\"</code> або <code>\"archived\"</code> (життєвий цикл §32.3) — негайно приберіть товар із активного каталогу. Зверніть увагу: <code>\"revoked\"</code> не є допустимим статусом у специфікації.",
+ "d031": "Перевірка товару",
+ "d032": "Перевірка — це <strong>чиста математика</strong>: ні API, ні інтернету не потрібно. Достатньо PID, pubkey і nonce. За бажанням завантажте фід для повної перевірки підпису.",
+ "d033": "Рівень 1 — перевірка PID (офлайн, миттєво)",
+ "d034": "Достатньо, щоб підтвердити: PID створено власником саме цього pubkey і nonce. Незмінні поля товару при цьому не перевіряються.",
+ "d035": "Рівень 2 — повна перевірка фіду (рекомендовано)",
+ "d036": "Завантажує <code>index.json</code> виробника, перевіряє підпис Ed25519 на конкретному товарі, перевіряє ланцюг хешів і звіряє незмінні поля.",
+ "d037": "Помилки перевірки і що з ними робити",
+ "d038": "Пошук фіду",
+ "d039": "Три способи знайти PIP-фід виробника, за спаданням надійності:",
+ "d040": "1. Стандартний шлях .well-known",
+ "d041": "2. Запит DNS TXT",
+ "d042": "3. Документація постачальника / QR-код",
+ "d043": "Попросіть постачальника надати документ або QR-код, що містить: <code>PID</code>, <code>pip:pubkey</code>, <code>pip:product_nonce</code> і <code>pip:feed_url</code>. Скануйте будь-яким зчитувачем QR і виконайте перевірку Рівня 1 офлайн.",
+ "d044": "Формат каталогу дилера",
+ "d045": "Каталог дилера — це ваш власний підписаний JSON, що посилається на PID виробників. Він доводить, що ви перевірили кожен товар, і фіксує ваші ціни на момент підпису.",
+ "d046": "Що підписує дилер (канонікалізований payload)",
+ "d047": "Якщо ви вирішили підписувати запис свого каталогу — ось поля, що входять у канонічний хеш. Зверніть увагу: поля дилера мають префікс <code>dealer:</code>, щоб уникнути конфліктів.",
+ "d048": "Пакетний імпорт із фіду виробника",
+ "d049": "Якщо постачальник опублікував повний фід <code>index.json</code>, ви можете імпортувати весь його каталог за одну операцію — перевірити всі підписи, витягнути незмінні поля й автоматично наповнити свій дилерський каталог.",
+ "d050": "Інтеграція з e-commerce",
+ "d051": "Метаполя товару + сніпет Liquid",
+ "d052": "Власні post meta + PHP-хук",
+ "d053": "Додаткові поля товару",
+ "d054": "Будь-який REST API",
+ "d055": "POST вашого JSON-лістингу",
+ "d056": "Shopify — метаполя товару",
+ "d057": "WooCommerce — PHP-хук + meta",
+ "d058": "Віджет-значок перевірки",
+ "d059": "Вбудований HTML-сніпет без жодних залежностей. Вставте будь-де на сторінці товару.",
+ "d060": "Живі приклади",
+ "d061": "Значок — HTML для копіювання",
+ "d062": "Перевірка через QR-код",
+ "d063": "Товарний QR має бути <strong>самороздільним</strong>: те, що він кодує, мусить привести сканер до підписаного фіду без залежності від будь-якого індексу. PID — це хеш, тож ключ із нього відновити неможливо, і сам лише голий PID не резолвиться. Вказуйте натомість на фід:",
+ "d064": "Приклади коду",
+ "d065": "JavaScript — повний збирач каталогу дилера",
+ "d066": "Node.js — моніторинг і відстеження відкликань",
+ "d067": "Моніторинг і відкликання",
+ "d068": "Рекомендований розклад",
+ "d069": "Опитувати фіди виробників на зміну статусу",
+ "d070": "Щодня (06:00)",
+ "d071": "Перепідтвердити підписи після оновлення незмінних полів (зростання pip:vid)",
+ "d072": "За подією STATUS_CHANGED",
+ "d073": "Перезавантажити фід виробника (suggested_price + поля) на предмет оновлень",
+ "d074": "Кожні 4–12 годин",
+ "d075": "Повний переімпорт фіду і перевірка ланцюга хешів",
+ "d076": "Повторна перевірка anchor_domain через DNS TXT",
+ "d077": "Рівні довіри",
+ "d078": "Показуючи інформацію про товар покупцям, відображайте той рівень довіри, який ви справді перевірили:",
+ "d079": "Що перевірено",
+ "d080": "Який значок показувати",
+ "d081": "Математика PID + підпис Ed25519 + ланцюг хешів + DNS anchor_domain",
+ "d082": "<span class=\"tag tag-ok\">PIP перевірено ✓</span>",
+ "d083": "Математика PID + підпис Ed25519",
+ "d084": "<span class=\"tag tag-ok\">PIP перевірено ✓</span>",
+ "d085": "Лише математика PID (офлайн, Рівень 1)",
+ "d086": "<strong>— Не перевірено</strong>",
+ "d087": "PID є, але не перевірений",
+ "d088": "Значок не показувати",
+ "d089": "Часті питання",
+ "d090": "Product Identity Protocol v2.2 — Гайд для дилера <br><a href=\"./openpip-docs.html\">← Документація розробника</a> &nbsp;·&nbsp; <a href=\"./pip-studio.html\">🛠 Майстерня</a> &nbsp;·&nbsp; <a href=\"#verify\">Перевірка</a> &nbsp;·&nbsp; <a href=\"#catalog\">Каталог</a> &nbsp;·&nbsp; <a href=\"#badge\">Значок</a> &nbsp;·&nbsp; <a href=\"#faq\">FAQ</a> <br><span style=\"font-size:11px\">π = 3.14159265358979323846264338327950288...</span>"
+} };
+document.querySelectorAll('[data-i18n]').forEach(el=>{ I18N.en[el.getAttribute('data-i18n')] = el.innerHTML; });
+const root = document.documentElement;
+function setLang(l){
+  root.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v = (I18N[l]||{})[el.getAttribute('data-i18n')];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  const b = document.getElementById('lang');
+  if (b) b.textContent = (l === 'uk' ? 'EN' : 'UA');
+  try { localStorage.setItem('pip_lang', l); } catch(e){}
+}
+(function init(){
+  const b = document.getElementById('lang');
+  if (b) b.onclick = () => setLang(root.lang === 'uk' ? 'en' : 'uk');
+  let l = null;
+  try { l = localStorage.getItem('pip_lang'); } catch(e){}
+  if (!l) l = (navigator.language||'').toLowerCase().startsWith('uk') ? 'uk' : 'en';
+  setLang(l === 'uk' ? 'uk' : 'en');
+})();
 </script>
 </body>
 </html>
