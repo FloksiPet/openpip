@@ -356,4 +356,4 @@ def process_batch(feeds: list, on_error: str = "continue") -> dict:
 
 ## Copyright
 
-Цей PRC розміщено у публічному домені відповідно до умов Open Protocol License.
+Цей PRC ліцензовано на умовах **CC BY 4.0** — див. `LICENSE`.

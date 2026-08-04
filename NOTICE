@@ -1,0 +1,21 @@
+PIP Protocol (Product Identity Protocol)
+Copyright © 2026 Yevhen M. Stryzhko (Стрижко Євген Миколайович)
+and the PIP Protocol Contributors.
+
+Created and edited by Yevhen M. Stryzhko.
+Canonical source: https://github.com/pip-protocol/pip-protocol
+
+This product includes software developed for the PIP Protocol.
+
+Licensing (see LICENSE for the authoritative statement):
+  - Specification and prose documentation ......... CC-BY-4.0
+  - Code and machine-readable contracts ........... Apache-2.0
+  - Test vectors .................................. CC0-1.0
+
+Apache-2.0 §4(d) requires that this NOTICE file be carried into
+redistributions of the Apache-licensed portions.
+
+The protocol constant is the mathematical constant π and is not owned
+by anyone:
+
+    PIP_CONSTANT = "3.14159265358979323846264338327950288"

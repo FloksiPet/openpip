@@ -1,84 +1,144 @@
-# PIP Protocol — Open Protocol License
+# PIP Protocol — Licence
 
-Copyright (c) 2026 PIP Protocol Contributors
+Copyright © 2026 **Yevhen M. Stryzhko** (Стрижко Євген Миколайович)
+and the PIP Protocol Contributors.
 
----
+PIP (Product Identity Protocol) was created and is edited by Yevhen M. Stryzhko.
+Everything here is free to use, implement, sell and build upon. The only thing
+asked in return is that authorship is not erased.
 
-## Specification and Documentation License
-
-The PIP Protocol Specification (`spec/`), documentation (`*.md`), schemas (`schemas/`),
-test vectors (`test-vectors/`), and registry files (`registry/`, `deny-lists/`) are
-licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
-
-You are free to:
-- **Share** — copy and redistribute the material in any medium or format
-- **Adapt** — remix, transform, and build upon the material for any purpose, even commercially
-
-Under the following terms:
-- **Attribution** — You must give appropriate credit, provide a link to the license,
-  and indicate if changes were made. Attribution format:
-  ```
-  Based on PIP Protocol Specification v2.2 — https://openpip.org — CC BY 4.0
-  ```
-
-Full license text: https://creativecommons.org/licenses/by/4.0/
+This file is the single authoritative statement of licensing for this
+repository. Where any other document disagrees with it, this file governs.
 
 ---
 
-## Code License (Reference Implementations, Scripts, Tools)
+## Summary
 
-The reference implementations (`reference/`), scripts (`scripts/`), OpenAPI definitions
-(`openapi/`), and all other code files are licensed under the **MIT License**:
+| What | Licence | SPDX | Why this one |
+|---|---|---|---|
+| Specification and prose docs — `spec/`, `prc/`, `*.md` | Creative Commons Attribution 4.0 International | `CC-BY-4.0` | Anyone may translate, quote, adapt and republish, including commercially — provided the source and author are credited. This is what keeps the author's name attached to the work. |
+| Code and machine-readable contracts — `reference/`, `scripts/`, `schemas/`, `openapi/`, `contexts/`, `registry/`, `deny-lists/`, `site/`, `pilot/` | Apache License 2.0 | `Apache-2.0` | Permissive like MIT, but adds an **explicit patent licence** (§3). Corporate legal review routinely asks "can the author later assert a patent against us?" — Apache-2.0 answers that in writing, MIT does not. |
+| Test vectors — `test-vectors/` | CC0 1.0 Universal (public domain) | `CC0-1.0` | These must be embeddable in anyone's test suite with **zero** obligations. Attribution requirements on conformance data discourage the very testing the protocol depends on. |
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Repository-wide SPDX expression:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+```
+SPDX-License-Identifier: Apache-2.0 AND CC-BY-4.0 AND CC0-1.0
+```
 
 ---
 
-## Test Vectors License
+## Specification and documentation — CC BY 4.0
 
-Files in `test-vectors/` are dedicated to the **Public Domain** under CC0 1.0 Universal.
-No attribution is required when using test vectors in your test suite.
+Applies to: `spec/`, `prc/`, and all `*.md` files.
 
-https://creativecommons.org/publicdomain/zero/1.0/
+You are free to **share** (copy and redistribute in any medium or format) and to
+**adapt** (remix, transform and build upon the material) for any purpose,
+including commercially.
+
+Under one condition — **attribution**: give appropriate credit, link to the
+licence, and indicate if changes were made. Use this form:
+
+```
+Based on the PIP Protocol Specification v2.2
+by Yevhen M. Stryzhko — https://github.com/pip-protocol/pip-protocol — CC BY 4.0
+```
+
+Translations are explicitly encouraged. A translation is an adaptation: credit
+the original as above and state that it is an unofficial translation.
+
+Full text: https://creativecommons.org/licenses/by/4.0/
 
 ---
 
-## Protocol Constants
+## Code and machine-readable contracts — Apache License 2.0
 
-The following mathematical constants are facts of nature and cannot be owned:
+Applies to: `reference/`, `scripts/`, `schemas/`, `openapi/`, `contexts/`,
+`registry/`, `deny-lists/`, `site/`, `pilot/`.
+
+Licensed under the Apache Licence, Version 2.0 (the "Licence"); you may not use
+these files except in compliance with the Licence. You may obtain a copy at:
+
+```
+http://www.apache.org/licenses/LICENSE-2.0
+```
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the Licence is distributed on an **"AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND**, either express or implied. See the Licence for the
+specific language governing permissions and limitations.
+
+Apache-2.0 requires that you retain the copyright notice, this licence, and the
+`NOTICE` file contents in any redistribution — that is the mechanism by which
+authorship survives downstream.
+
+---
+
+## Test vectors — CC0 1.0 (public domain)
+
+Applies to: `test-vectors/`.
+
+Dedicated to the public domain. Copy them into your test suite freely; **no
+attribution is required**. Conformance data should never carry friction.
+
+Full text: https://creativecommons.org/publicdomain/zero/1.0/
+
+---
+
+## Patent position
+
+The author holds no patents reading on this protocol and **commits not to
+assert any patent claim against any implementation of it**, whether that
+implementation is open source, proprietary or commercial.
+
+For the code and contract files this commitment is legally operative through
+the patent grant in **Apache-2.0 §3**. For the specification text this section
+states it directly, because CC licences do not address patents at all — an
+omission that is easy to miss and that blocks adoption inside companies.
+
+---
+
+## Protocol constants
 
 ```
 PIP_CONSTANT = "3.14159265358979323846264338327950288"
 PROTOCOL_ID  = "pip/1.0/db8dc559"
 ```
 
-Their use in any implementation, commercial or otherwise, requires no license.
+π is a fact of nature and cannot be owned. Its use in any implementation,
+commercial or otherwise, requires no licence and no permission from anyone.
+This is the point of choosing it: the root of the protocol is something no
+party — including its author — is able to withdraw.
 
 ---
 
-## What "Open Protocol" means in practice
+## Trademarks — what licences do not cover
 
-- ✅ You may implement PIP in proprietary software
-- ✅ You may run a commercial PIP index
-- ✅ You may build products that use PIDs
-- ✅ You may fork the specification (but must change PIP_CONSTANT to avoid PID collision)
-- ✅ You may translate the specification (unofficial translations: no attribution required in the translation itself, only in derived implementations)
-- ✅ You may use PIP PIDs as permanent product identifiers in any database
-- ❌ You may NOT claim that your incompatible fork is "PIP v2.x" without changing the version number and noting incompatibilities
-- ❌ You may NOT use the "openpip.org" brand or logo without permission
+Copyright licences govern **copying**, not **naming**. The names "PIP Protocol",
+"openpip", "openpip.org" and any associated logo are reserved and are not
+licensed by this file.
+
+In practice:
+
+- ✅ Implement PIP in proprietary or commercial software
+- ✅ Run a commercial PIP index
+- ✅ Sell products, services and platforms built on PIP
+- ✅ Fork the specification and publish your fork
+- ✅ Translate the specification into any language
+- ✅ Use PIDs as permanent identifiers in any database
+- ❌ Do not present an **incompatible** fork as "PIP v2.x" — change the version
+  identifier and state the incompatibilities, so implementers are not misled
+- ❌ Do not use the "openpip" name or logo to brand a product that is not this
+  project, without permission
+
+A fork that changes `PIP_CONSTANT` produces a different, non-colliding PID
+space — which is the technically correct way to fork, and is permitted.
+
+---
+
+## Contributions
+
+Contributions are accepted under the licence applying to the file being
+changed: CC BY 4.0 for specification and prose, Apache-2.0 for code and
+contracts, CC0 for test vectors. By opening a pull request you confirm you have
+the right to contribute the material under those terms. See `CONTRIBUTING.md`.

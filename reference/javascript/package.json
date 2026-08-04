@@ -35,7 +35,7 @@
     "esm"
   ],
   "author": "PIP Protocol Contributors <dev@openpip.org>",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "homepage": "https://pip-protocol.github.io/pip-protocol",
   "repository": {
     "type": "git",

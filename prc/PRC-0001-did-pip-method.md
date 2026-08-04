@@ -342,4 +342,4 @@ def make_did_document(domain: str, pid: str, pubkey: str, feed_url: str) -> dict
 
 ## Copyright
 
-Цей PRC розміщено у публічному домені відповідно до умов Open Protocol License.
+Цей PRC ліцензовано на умовах **CC BY 4.0** — див. `LICENSE`.

@@ -184,8 +184,8 @@ def new_feature(input):
 
 ## Copyright / Авторські права
 
-Цей PRC розміщено у публічному домені відповідно до умов Open Protocol License.  
-This PRC is placed in the public domain under the Open Protocol License terms.
+Цей PRC ліцензовано на умовах **CC BY 4.0** (як і решта прози в `prc/` та `spec/`) — див. `LICENSE`.  
+This PRC is licensed under **CC BY 4.0**, like all prose in `prc/` and `spec/` — see `LICENSE`.
 
 ---
 
