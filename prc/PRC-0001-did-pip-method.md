@@ -7,7 +7,7 @@ author: "@pip-protocol"
 created: 2026-06-12
 updated: 2026-06-12
 spec-version: "2.2"
-discussions-to: "https://github.com/pip-protocol/pip-protocol/discussions/1"
+discussions-to: "TBD — open a Discussion and put the URL here"
 replaces: null
 superseded-by: null
 ---
