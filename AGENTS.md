@@ -182,6 +182,7 @@ place listed for it.
 | Mechanism | **Normative** | Also mentioned in | Code / UI | Vectors | ⚠ Known conflicts |
 |---|---|---|---|---|---|
 | **PID derivation** | **§4.2** | §2.1, §3, §4.3–4.7, §21.2, §24.1, A.2, D.2 | `pip_core.derive_pid`, `scripts/generate-pid.py`, `site/pip-studio.html` | D.2, A.2 | — |
+| **`product_nonce`** | **§4.2** | §4.7, §5.2, GLOSSARY, I-001 | chosen by the publisher | D.2 | **Content is entirely the publisher's choice** — "any unique string" (§4.2). Requirements are only: unique per key, never changes. The pilot uses `{customs code}.{product id}`; that is one publisher's decision, NOT a protocol rule — do not present it as a convention. It is a **signed, public** field, so whatever goes in it is published forever (PRC-0004 practical questions, I-065) |
 | **Canonical JSON** | **§23.3** (RFC 8785) | §6.6, §12, §23.1, §23.4–23.5, I-020, A.5, D.3 | `pip_core.canonical_json` | D.3 | — |
 | **Signature / signing_payload** | **§23.3** | §5.2, §15.1, §23.2, §23.4, I-019, I-047, I-052 | `pip_core.signing_payload`, `scripts/sign-feed.py` | D.4 | — |
 | **feed_hash / hash chain** | **§23.5** | §6.6, §13.1, §23.2–23.4, I-021, D.4, D.5 | `pip_core.compute_feed_hash` | D.4, D.5 | — |
