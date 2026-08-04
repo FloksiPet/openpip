@@ -1,11 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openpip.org/schemas/discovery-index.schema.json",
-  "title": "PIP Discovery Index Entry v2.2",
-  "description": "JSON Schema for a single entry in the PIP feed discovery index. Index operators store one entry per registered PID. Used by crawlers to determine when to re-fetch feeds and maintain the snapshot. Spec reference: Section 33 (Feed File Structure) and Section 34 (Feed Discovery).",
-
+  "title": "PIP Index Crawl Record v2.2 (index-operator side)",
+  "description": "One entry in an INDEX OPERATOR's internal crawl table: when a PID was first seen, when it was last fetched and found valid, when to re-crawl, its cached Web Trust components and deny-list state. This is what a crawler stores, NOT what a producer publishes. It does NOT describe /.well-known/pip/index.json — for that, see feed-bundle.schema.json (§33 Variant C, what is actually published) and §34 (the discovery_index form defined in the spec). The file name is historical and has caused exactly this confusion; the collision between the two meanings of \"index.json\" is tracked for resolution. Spec reference: Section 34.2 (crawler TTL), Section 16.4 (Web Trust TTL), Section 24.5 (deny lists).",
   "type": "object",
-
   "required": [
     "pid",
     "feed_url",
@@ -19,123 +17,151 @@
     "seq",
     "feed_hash"
   ],
-
   "additionalProperties": false,
-
   "properties": {
-
     "pid": {
       "type": "string",
       "pattern": "^[123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]{16}$",
       "description": "Product Identity number. Primary key of the index."
     },
-
     "feed_url": {
       "type": "string",
       "format": "uri",
       "pattern": "^https://",
       "description": "Canonical URL where the signed feed JSON is hosted. Source of truth for crawls."
     },
-
     "feed_url_history": {
       "type": "array",
       "description": "Previous feed_url values (if feed was moved). Kept for redirect detection.",
       "items": {
         "type": "object",
-        "required": ["url", "valid_until"],
+        "required": [
+          "url",
+          "valid_until"
+        ],
         "properties": {
-          "url":         { "type": "string", "format": "uri" },
-          "valid_until": { "type": "string", "format": "date-time" }
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "valid_until": {
+            "type": "string",
+            "format": "date-time"
+          }
         }
       }
     },
-
     "status": {
       "type": "string",
-      "enum": ["draft", "active", "pending_transfer", "deprecated", "archived"],
+      "enum": [
+        "draft",
+        "active",
+        "pending_transfer",
+        "deprecated",
+        "archived"
+      ],
       "description": "Current pip:status from the last valid feed. Controls crawler frequency."
     },
-
     "access_level": {
       "type": "integer",
       "minimum": 1,
       "maximum": 3,
       "description": "brand_owner's access level. Influences Web Trust Score calculation."
     },
-
     "pubkey": {
       "type": "string",
       "description": "Current brand_owner pubkey from the last valid feed. Cached for fast verify().",
-      "examples": ["base64url:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"]
+      "examples": [
+        "base64url:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"
+      ]
     },
-
     "seq": {
       "type": "integer",
       "minimum": 1,
       "description": "pip:seq from the last valid feed. Used to detect updates and validate hash chain monotonicity (I-045 fork detection)."
     },
-
     "feed_hash": {
       "type": "string",
       "pattern": "^sha256:[0-9a-f]{64}$",
       "description": "pip:feed_hash from the last valid feed. Used as pip:prev_hash validator for next update."
     },
-
     "first_seen_at": {
       "type": "string",
       "format": "date-time",
       "description": "Timestamp when this PID was first registered in the index."
     },
-
     "last_crawled_at": {
       "type": "string",
       "format": "date-time",
       "description": "Timestamp of the last crawl attempt (successful or not)."
     },
-
     "last_valid_at": {
       "type": "string",
       "format": "date-time",
       "description": "Timestamp of the last successful crawl where the feed was valid (signature verified)."
     },
-
     "next_crawl_at": {
       "type": "string",
       "format": "date-time",
       "description": "Scheduled timestamp for next crawl. Computed from crawl_ttl_seconds."
     },
-
     "crawl_ttl_seconds": {
       "type": "integer",
       "minimum": 0,
       "description": "Seconds between crawls. Computed by crawler based on PID age and status (Section 34.2).",
-      "examples": [21600, 86400, 604800, 2592000]
+      "examples": [
+        21600,
+        86400,
+        604800,
+        2592000
+      ]
     },
-
     "pid_age_days": {
       "type": "number",
       "minimum": 0,
       "description": "Age of PID in days since first_seen_at. Cached field, recomputed daily.",
       "readOnly": true
     },
-
     "crawl_stats": {
       "type": "object",
       "description": "Crawler statistics for monitoring.",
       "additionalProperties": false,
       "properties": {
-        "total_crawls":     { "type": "integer", "minimum": 0 },
-        "failed_crawls":    { "type": "integer", "minimum": 0 },
-        "consecutive_failures": { "type": "integer", "minimum": 0,
-          "description": "Consecutive failed crawls. After 5 → status downgraded in search ranking." },
-        "last_http_status": { "type": ["integer", "null"],
-          "description": "Last HTTP status code from feed_url. Null if not fetched yet." },
-        "last_error":       { "type": ["string", "null"],
-          "description": "Last crawl error message. Null if last crawl was successful." },
-        "avg_response_ms":  { "type": ["number", "null"] }
+        "total_crawls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed_crawls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "consecutive_failures": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Consecutive failed crawls. After 5 → status downgraded in search ranking."
+        },
+        "last_http_status": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Last HTTP status code from feed_url. Null if not fetched yet."
+        },
+        "last_error": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Last crawl error message. Null if last crawl was successful."
+        },
+        "avg_response_ms": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
       }
     },
-
     "web_trust_score": {
       "type": "number",
       "minimum": 0,
@@ -143,92 +169,148 @@
       "description": "Computed Web Trust Score (Section 6, I-035). Alpha — weights may change.",
       "readOnly": true
     },
-
     "web_trust_components": {
       "type": "object",
       "description": "Individual Web Trust signals. Cached from last computation.",
       "readOnly": true,
       "additionalProperties": false,
       "properties": {
-        "dns_verified":    { "type": "boolean" },
-        "domain_age_days": { "type": ["number", "null"] },
-        "da_score":        { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
-        "schema_org_present": { "type": "boolean" },
-        "edrpou_verified": { "type": "boolean" },
-        "ping_count_30d":  { "type": "integer", "minimum": 0 },
-        "last_computed_at": { "type": "string", "format": "date-time" }
+        "dns_verified": {
+          "type": "boolean"
+        },
+        "domain_age_days": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "da_score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "schema_org_present": {
+          "type": "boolean"
+        },
+        "edrpou_verified": {
+          "type": "boolean"
+        },
+        "ping_count_30d": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_computed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
       }
     },
-
     "web_trust_ttl_seconds": {
       "type": "integer",
       "description": "Seconds until web_trust_score is recomputed. Per I-035: <30 days old → 86400s, 30-180 → 259200s, >180 → 604800s.",
       "readOnly": true
     },
-
     "deny_list_status": {
       "type": "string",
-      "enum": ["clean", "blocked_pid", "blocked_domain", "blocked_pubkey"],
+      "enum": [
+        "clean",
+        "blocked_pid",
+        "blocked_domain",
+        "blocked_pubkey"
+      ],
       "description": "Deny list status from last check. Blocked PIDs are excluded from search results.",
       "default": "clean"
     },
-
     "deny_list_checked_at": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "format": "date-time"
     },
-
     "snapshot_included": {
       "type": "boolean",
       "description": "Whether this PID is included in the current snapshot. False for archived PIDs.",
       "readOnly": true
     },
-
     "snapshot_seq": {
-      "type": ["integer", "null"],
+      "type": [
+        "integer",
+        "null"
+      ],
       "description": "Monotonically increasing counter. Position in the snapshot. I-046: must never decrease.",
       "readOnly": true
     },
-
     "transfer_pending": {
       "type": "boolean",
       "description": "True during active escrow period after TransferAccept.",
       "default": false
     },
-
     "transfer_escrow_ends_at": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "format": "date-time",
       "description": "When escrow period ends and transfer completes. Null if no transfer pending."
     }
-
   },
-
   "$defs": {
-
     "crawlTTLRules": {
       "description": "Crawler TTL rules per Section 34.2. These inform crawl_ttl_seconds computation.",
       "rules": [
-        { "condition": "pid_age_days < 7",               "ttl": "6h",   "ttl_seconds": 21600  },
-        { "condition": "pid_age_days >= 7 AND < 180",    "ttl": "1d",   "ttl_seconds": 86400  },
-        { "condition": "pid_age_days >= 180",            "ttl": "7d",   "ttl_seconds": 604800 },
-        { "condition": "status == 'deprecated'",         "ttl": "30d",  "ttl_seconds": 2592000 },
-        { "condition": "status == 'archived'",           "ttl": "never","ttl_seconds": null   }
+        {
+          "condition": "pid_age_days < 7",
+          "ttl": "6h",
+          "ttl_seconds": 21600
+        },
+        {
+          "condition": "pid_age_days >= 7 AND < 180",
+          "ttl": "1d",
+          "ttl_seconds": 86400
+        },
+        {
+          "condition": "pid_age_days >= 180",
+          "ttl": "7d",
+          "ttl_seconds": 604800
+        },
+        {
+          "condition": "status == 'deprecated'",
+          "ttl": "30d",
+          "ttl_seconds": 2592000
+        },
+        {
+          "condition": "status == 'archived'",
+          "ttl": "never",
+          "ttl_seconds": null
+        }
       ],
       "priority": "status rules override age rules when status is deprecated or archived"
     },
-
     "webTrustTTLRules": {
       "description": "Web Trust Score recomputation TTL per I-035.",
       "rules": [
-        { "condition": "pid_age_days < 30",  "recalculate_every": "1d",  "ttl_seconds": 86400  },
-        { "condition": "pid_age_days < 180", "recalculate_every": "3d",  "ttl_seconds": 259200 },
-        { "condition": "pid_age_days >= 180","recalculate_every": "7d",  "ttl_seconds": 604800 }
+        {
+          "condition": "pid_age_days < 30",
+          "recalculate_every": "1d",
+          "ttl_seconds": 86400
+        },
+        {
+          "condition": "pid_age_days < 180",
+          "recalculate_every": "3d",
+          "ttl_seconds": 259200
+        },
+        {
+          "condition": "pid_age_days >= 180",
+          "recalculate_every": "7d",
+          "ttl_seconds": 604800
+        }
       ]
     }
-
   },
-
   "examples": [
     {
       "pid": "2QMbLiwWmfnoLDHB",

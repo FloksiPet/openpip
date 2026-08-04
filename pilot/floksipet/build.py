@@ -302,6 +302,12 @@ def sign_product(prod, priv, pub_b64url, pub_hex, now, prev_by_pid=None):
         "invariant":         prod["invariant"],
         "localized":         prod["localized"],
         **({"commerce": prod["commerce"]} if prod["commerce"] else {}),  # signed MSRP §6.4
+        # PRC-0003: the key->domain binding must be INSIDE the signature. Kept only in
+        # the bundle header it is forgeable — an attacker can repoint it at their own
+        # domain and every signature still verifies, so a verifier that trusts the
+        # header attributes the whole catalogue to them. signing_payload() does not
+        # exclude this key, so placing it here signs it with no crypto change.
+        "pip:anchor_domain": ANCHOR_DOMAIN,
         "pip:pid":           pid,
         "pip:prev_hash":     prev_hash,
         "pip:product_nonce": prod["nonce"],

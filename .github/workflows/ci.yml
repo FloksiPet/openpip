@@ -126,6 +126,28 @@ jobs:
           print(f"✅ carriers.json: {len(data['carriers'])} carriers validated")
           EOF
 
+      - name: Validate the published pilot bundle against feed-bundle.schema.json
+        run: |
+          python - << 'EOF'
+          import json
+          from jsonschema import Draft202012Validator, RefResolver
+
+          bundle = json.load(open("pilot/floksipet/.well-known/pip/index.json"))
+          schema = json.load(open("schemas/feed-bundle.schema.json"))
+          signed = json.load(open("schemas/signed-feed.schema.json"))
+          store  = {schema["$id"]: schema, signed["$id"]: signed}
+
+          v = Draft202012Validator(
+              schema,
+              resolver=RefResolver(base_uri=schema["$id"], referrer=schema, store=store),
+          )
+          errors = sorted(v.iter_errors(bundle), key=lambda e: list(e.path))
+          for e in errors[:10]:
+              print(f"  {list(e.path)[:4]}: {e.message}")
+          assert not errors, f"{len(errors)} schema error(s) in the published bundle"
+          print(f"✅ published bundle: {len(bundle['pip:feeds'])} feeds, schema-valid")
+          EOF
+
       - name: Validate test vectors structure
         run: |
           python - << 'EOF'
