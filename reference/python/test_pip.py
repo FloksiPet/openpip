@@ -21,7 +21,7 @@ from pip_core import (
     derive_pid, verify, canonical_json,
     validate_lifecycle_transition, auto_sku,
     format_lpn, format_qr, pubkey_to_hex,
-    compute_protocol_id, compute_feed_hash, signing_payload,
+    compute_protocol_id, compute_feed_hash, signing_payload, parse_dns_txt,
     GENESIS_PREV_HASH, PROTOCOL_ID, PIP_CONSTANT, BASE58_ALPHABET,
 )
 
@@ -188,6 +188,53 @@ def run_E1(case: dict) -> tuple[bool, str]:
     )
 
 
+def run_D8(case: dict) -> tuple[bool, str]:
+    """
+    Parse a `_pip.<domain>` TXT record against §18.1, the single normative source.
+
+    `expected_parsed` is null when §18.1 says the record is not a usable PIP
+    record — a foreign first token, a forbidden `base64url:` prefix, a missing or
+    unsupported `k=`, or either of the superseded per-product forms. Otherwise it
+    names the fields the parser must extract.
+    """
+    got = parse_dns_txt(case["raw_txt_record"])
+    want = case.get("expected_parsed")
+
+    if want is None:
+        return got is None, f"expected the record to be rejected, parser returned {got!r}"
+    if got is None:
+        return False, "parser rejected a record that §18.1 declares valid"
+    for field, value in want.items():
+        if got.get(field) != value:
+            return False, f"{field}: got {got.get(field)!r}, want {value!r}"
+    return True, ""
+
+
+def run_D4b_autodetect(case: dict) -> tuple[bool, str]:
+    """
+    Autodetect the encoding of a `?pubkey=` query parameter (§22).
+
+    A case either names the hex it must decode to, or declares that the input is
+    unusable and MUST be rejected outright. Rejecting is the point: guessing at an
+    unrecognised length is how a verifier ends up checking a signature against a
+    key nobody published. The `base64url:` prefix is accepted here and refused in
+    a DNS record (D.8.3) — see this suite's description for why.
+    """
+    raw = case["input_pubkey"]
+    if "expected_hex" in case:
+        try:
+            got = pubkey_to_hex(raw)
+        except ValueError as exc:
+            return False, f"rejected a valid {case['detected_format']} key: {exc}"
+        want = case["expected_hex"]
+        return got == want, f"got {got!r}, want {want!r}"
+    try:
+        got = pubkey_to_hex(raw)
+    except ValueError:
+        return True, ""
+    return False, f"accepted an invalid pubkey ({len(raw)} chars) and returned {got!r}"
+
+
 RUNNERS = {
     "D.1":               run_D1,
     "D.2":               run_D2,
@@ -201,6 +248,8 @@ RUNNERS = {
     "D.7":               run_D7,
     "D.3.canonical_json": run_canonical,
     "E.1":               run_E1,
+    "D.8":               run_D8,
+    "D.4b.autodetect":   run_D4b_autodetect,
 }
 
 
@@ -216,29 +265,67 @@ def load_vectors(path: str) -> dict:
 
 
 def run_all(vectors: dict, filter_suite: str | None = None,
-            compliance: str | None = None) -> tuple[int, int]:
+            compliance: str | None = None) -> tuple[int, int, list, dict]:
+
+    all_suites = vectors["suites"]
+    levels = vectors.get("compliance", {}).get("levels", {})
 
     # Determine which suites to run
     allowed_suites = None
     if compliance:
-        levels = vectors.get("compliance", {}).get("levels", {})
         if compliance not in levels:
             print(f"Unknown compliance level: {compliance!r}. Available: {list(levels)}")
             sys.exit(1)
         allowed_suites = set(levels[compliance]["required_suites"])
+    if filter_suite and filter_suite not in {s["id"] for s in all_suites}:
+        print(f"Unknown suite: {filter_suite!r}")
+        sys.exit(1)
+
+    # R1 — a filtered run must be able to say what it left out, so the scope of
+    # every number below is recorded here rather than inferred by the reader.
+    scope = {
+        "mode": (f"--compliance {compliance}" if compliance
+                 else f"suite {filter_suite}" if filter_suite else "full"),
+        "total_suites": len(all_suites),
+        "selected_suites": 0,
+        "full_level": len(levels.get("FULL", {}).get("required_suites", [])) or len(all_suites),
+        "data_only": [],        # R2 — required, but carries no executable cases
+        "untracked": [],        # R3 — cases present that no count would ever mention
+    }
 
     passed = failed = 0
     uncovered: list[tuple[str, int, str]] = []
 
-    for suite in vectors["suites"]:
+    for suite in all_suites:
         sid = suite["id"]
 
         if filter_suite and sid != filter_suite:
             continue
         if allowed_suites and sid not in allowed_suites:
             continue
+        scope["selected_suites"] += 1
 
-        cases = [c for c in suite.get("cases", []) if c.get("must_pass")]
+        raw_cases = suite.get("cases", [])
+        cases = [c for c in raw_cases if c.get("must_pass")]
+
+        # R3 — a case with no must_pass field is in neither total. Silence here
+        # means the file can grow cases that are never run and never missed.
+        untracked = len(raw_cases) - len(cases)
+        if untracked:
+            scope["untracked"].append((sid, untracked, len(raw_cases)))
+
+        # R2 — a suite that verifies nothing must say so rather than vanish. Two
+        # shapes qualify: an explicit "data_only": true (a parameter table copied
+        # from the spec, which a vectors run cannot check at all), and a suite with
+        # no `cases` array whatsoever. E.2 was the second kind and disappeared from
+        # every report while the topic index cited it as transfer coverage.
+        if suite.get("data_only") or not raw_cases:
+            required_in = [lv for lv, d in levels.items()
+                           if sid in d.get("required_suites", [])]
+            scope["data_only"].append((sid, suite.get("name", ""), required_in,
+                                       suite.get("data_only_reason", "")))
+            scope["untracked"] = [u for u in scope["untracked"] if u[0] != sid]
+            continue
 
         runner = RUNNERS.get(sid)
         if not runner:
@@ -273,7 +360,7 @@ def run_all(vectors: dict, filter_suite: str | None = None,
                 extra = f" [{note}]" if note else ""
                 print(f"  ✗  {cid}  →  {detail}{extra}")
 
-    return passed, failed, uncovered
+    return passed, failed, uncovered, scope
 
 
 # Suites whose vectors assert a mechanism that is under active revision. A runner
@@ -282,24 +369,46 @@ def run_all(vectors: dict, filter_suite: str | None = None,
 # DNS format came to have three incompatible forms. Each entry must name the PRC
 # that will resolve it, and disappear once it does.
 KNOWN_UNCOVERED = {
-    "D.8": "DNS TXT record format — vectors assert the pre-PRC-0003 form "
-           "(pid=/nonce=). Writing a runner would settle the canonical form in "
-           "the vectors file instead of in §18. Blocked on PRC-0003.",
-    "D.4b.autodetect": "?pubkey= autodetect — §22 accepts a 'base64url:' prefix, "
-                       "I-036 and D.4b list lengths only. The spec contradicts "
-                       "itself; a runner would pick a winner. Blocked on PRC-0003.",
 }
 
-def print_summary(passed: int, failed: int, uncovered: list) -> int:
-    """Print results. Returns the process exit code."""
+def _wrap(text: str, width: int) -> list[str]:
+    """Wrap a reason so a long explanation stays readable in a terminal."""
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        if len(cur) + len(w) + 1 > width:
+            lines.append(cur); cur = w
+        else:
+            cur = f"{cur} {w}".strip()
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def print_summary(passed: int, failed: int, uncovered: list, scope: dict) -> int:
+    """Print results. Returns the process exit code.
+
+    Every line here states the scope of the number it prints. A count without its
+    denominator is the defect this harness has already shipped twice: 38 of 38
+    passed while the file held 41 must_pass cases, and "ALL TESTS PASSED —
+    implementation is PIP-compliant" after running 6 suites of 20.
+    """
     total = passed + failed
     skipped = sum(n for _, n, _ in uncovered)
     unexpected = [(sid, n, nm) for sid, n, nm in uncovered if sid not in KNOWN_UNCOVERED]
+    sel, tot = scope["selected_suites"], scope["total_suites"]
+    partial = sel < tot
 
     print(f"\n{'═' * 56}")
+    print(f"  Scope:    {scope['mode']} — {sel} of {tot} suite(s)")
     print(f"  Executed: {passed}/{total} passed")
     if skipped:
         print(f"  NOT RUN:  {skipped} must_pass case(s) in {len(uncovered)} suite(s) — no runner")
+    if scope["data_only"]:
+        print(f"  DATA ONLY: {len(scope['data_only'])} selected suite(s) verify nothing "
+              f"— reference tables, listed below")
+    if scope["untracked"]:
+        n = sum(u for _, u, _ in scope["untracked"])
+        print(f"  UNTRACKED: {n} case(s) have no must_pass field — in neither total")
     print(f"{'═' * 56}")
 
     for sid, n, name in uncovered:
@@ -307,6 +416,19 @@ def print_summary(passed: int, failed: int, uncovered: list) -> int:
         mark = "⚠ " if reason else "❌"
         print(f"\n  {mark} {sid} — {n} must_pass case(s) NOT executed  ({name})")
         print(f"       {reason if reason else 'NO RUNNER AND NO RECORDED REASON — add one or write the runner.'}")
+
+    for sid, name, required_in, reason in scope["data_only"]:
+        where = f"required by {', '.join(required_in)}" if required_in else "not required by any level"
+        print(f"\n  ℹ  {sid} — reference data, not coverage  ({name})")
+        print(f"       {where}. Contributes 0 to both totals above.")
+        if reason:
+            for line in _wrap(reason, 68):
+                print(f"       {line}")
+
+    for sid, n, raw in scope["untracked"]:
+        print(f"\n  ⚠  {sid} — {n} of {raw} case(s) carry no `must_pass` field")
+        print("       They are neither executed nor reported as missing. Give each one an "
+              "explicit must_pass, true or false.")
 
     if failed:
         print(f"\n  ❌  {failed} FAILURE(S) — implementation is NOT PIP-compliant\n")
@@ -316,11 +438,23 @@ def print_summary(passed: int, failed: int, uncovered: list) -> int:
               "      statement about the protocol. Add them to KNOWN_UNCOVERED with a\n"
               "      reason, or write their runners.\n")
         return 1
-    if skipped:
-        print(f"\n  ✅  {passed}/{total} executed cases passed — but {skipped} must_pass case(s)\n"
-              f"      were NOT run (reasons above). This is NOT full coverage.\n")
+
+    # R1 — a compliance claim is only ever made for what was actually run.
+    gaps = skipped or scope["untracked"]
+    if partial:
+        print(f"\n  ✅  {passed}/{total} passed for {scope['mode']} — {sel} of {tot} suites.")
+        print("      This is NOT a statement about the protocol: "
+              f"{tot - sel} suite(s) were not run.\n")
         return 0
-    print("\n  ✅  ALL TESTS PASSED — implementation is PIP-compliant\n")
+    if gaps:
+        print(f"\n  ✅  {passed}/{total} executed cases passed — but coverage is incomplete\n"
+              "      (see the entries above). This is NOT full coverage.\n")
+        return 0
+    data_only = len(scope["data_only"])
+    qualifier = (f" ({data_only} of them reference tables that verify nothing)"
+                 if data_only else "")
+    print(f"\n  ✅  ALL TESTS PASSED across all {tot} suites{qualifier} — "
+          "implementation is PIP-compliant\n")
     return 0
 
 
@@ -349,8 +483,8 @@ def main():
     if args.compliance:
         print(f"Mode: {args.compliance} compliance")
 
-    passed, failed, uncovered = run_all(vectors, args.suite, args.compliance)
-    sys.exit(print_summary(passed, failed, uncovered))
+    passed, failed, uncovered, scope = run_all(vectors, args.suite, args.compliance)
+    sys.exit(print_summary(passed, failed, uncovered, scope))
 
 
 if __name__ == "__main__":

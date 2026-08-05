@@ -63,4 +63,5 @@ signed delta (`{pid, feed_hash, seq}` per changed product) right after a build โ
 never a replacement for the periodic re-fetch above. Your receiver MUST still verify the signature, MUST
 NOT trust product data carried in the webhook body, and MUST re-fetch + re-verify the real feed before
 applying anything. Full format and rules: spec ยง13.1. Reference implementation (both sides): this file's
-sibling `build.php` (`sendWebhook()`) and PForm's `api/pip-webhook.php` + `cron/pip-poll.php`.
+sibling `build.php` (`sendWebhook()`). The dealer-side receiver and poller
+(`api/pip-webhook.php`, `cron/pip-poll.php`) live outside this repository, in the PForm codebase.

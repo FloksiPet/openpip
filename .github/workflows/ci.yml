@@ -257,6 +257,14 @@ jobs:
       - name: Documentation consistency
         run: python3 tests/test_docs_consistency.py
 
+      # Every §N, I-0xx, PRC-NNNN, test-suite id and file path in every published
+      # document must resolve against the artefact that decides it. Written after
+      # an audit found three rows of AGENTS.md pointing at a "Step 3"/"Step 4" that
+      # has never existed, and the topic index naming the wrong test suites as its
+      # own coverage. A reference nobody checks is a claim nobody verified.
+      - name: Reference integrity — every pointer resolves
+        run: python3 tests/test_reference_integrity.py
+
       # Structural only — deterministic, no network.
       - name: Links and canonical URLs
         run: python3 tests/test_links.py

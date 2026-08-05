@@ -4,7 +4,12 @@
 *.seed.enc
 
 # ── Internal audit / working notes — NOT part of the public protocol ─────────
+# These stay on disk for whoever is working here, but they are not published:
+# they reference the private PForm codebase (NP FORMA NEW) and are session
+# handover notes rather than protocol documentation.
 AUDIT_*.md
+pilot/floksipet/NEXT_CHAT_BRIEF.md
+pilot/floksipet/PIP_SIGNING_CHECKLIST.md
 
 # ── Python ───────────────────────────────────────────────────────────────────
 __pycache__/

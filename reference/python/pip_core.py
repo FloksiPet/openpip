@@ -95,6 +95,58 @@ def pubkey_to_hex(pubkey: str) -> str:
     )
 
 
+DNS_TXT_ALGORITHMS = {"ed25519"}
+
+
+def parse_dns_txt(record: str) -> dict | None:
+    """
+    Parse a `_pip.<domain>` TXT record. §18.1 is the single normative source for
+    this format and this function implements it literally; it must not be
+    extended from any other section (see AGENTS.md §9, "DNS TXT record").
+
+    Returns ``{"alg": ..., "pubkey": ..., "extra": {...}}`` for a well-formed PIP
+    record, or ``None`` when the record is not a PIP record or does not satisfy
+    §18.1. Vectors: D.8.
+
+    Rules, all from §18.1:
+      - the first token MUST be ``pip1``; any other first token belongs to some
+        other system and MUST be ignored rather than treated as an error
+      - ``k=``       key algorithm; ``ed25519`` is currently the only value
+      - ``pubkey=``  base64url, no padding, and **without** the ``base64url:``
+                     prefix — for ed25519 exactly 43 characters. The prefix is
+                     accepted in a ``?pubkey=`` query parameter (§22) and
+                     forbidden here, because in DNS the encoding is fixed by ``k=``
+      - unknown tokens MUST be ignored, for forward compatibility
+      - token order is undefined; any order MUST be accepted
+
+    One record per KEY, never per product (§18.1). The superseded per-product and
+    wildcard forms carry no ``k=`` and are therefore rejected by the rules above
+    rather than by a special case.
+    """
+    tokens = record.strip().split()
+    if not tokens or tokens[0] != "pip1":
+        return None
+
+    fields: dict[str, str] = {}
+    for token in tokens[1:]:
+        if "=" not in token:
+            continue                       # not a key=value token — ignore
+        key, _, value = token.partition("=")
+        fields.setdefault(key, value)      # first occurrence wins
+
+    alg = fields.pop("k", None)
+    if alg not in DNS_TXT_ALGORITHMS:
+        return None                        # missing or unsupported algorithm
+
+    pubkey = fields.pop("pubkey", None)
+    if pubkey is None or pubkey.startswith("base64url:"):
+        return None                        # prefix is forbidden in DNS (§18.1)
+    if not re.fullmatch(r"[A-Za-z0-9_\-]{43}", pubkey):
+        return None                        # ed25519: raw base64url, exactly 43
+
+    return {"alg": alg, "pubkey": pubkey, "extra": fields}
+
+
 # ─── PID Derivation ────────────────────────────────────────────────────────────
 
 def _base58_encode(data: bytes) -> str:

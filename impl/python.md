@@ -2,7 +2,9 @@
 
 > **Self-contained.** Everything to implement PIP in Python is here. This guide **cross-links to the
 > working reference** [`reference/python/pip_core.py`](../reference/python/pip_core.py) — that file is the
-> canonical math (36/36 test vectors). Prefer importing it over re-typing the primitives.
+> canonical math, checked against `test-vectors/pip-test-vectors.json` (see AGENTS.md §5.1 for what
+> a passing run must satisfy — the count belongs to the vectors file, not to this sentence).
+> Prefer importing it over re-typing the primitives.
 >
 > **Master:** [`spec/v2.2/PIP_Specification_v2_2.md`](../spec/v2.2/PIP_Specification_v2_2.md).
 > **Rule #1:** never invent a PID/hash/signature — compute it here.
@@ -161,7 +163,9 @@ assert derive_pid("3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59d
                   "product:001") == "5xcJLpHK3zUgNkT6"                                # D.2.1 (16 chars)
 assert canonical_json({"name": "Дрон"}) == '{"name":"Дрон"}'                          # D.3.cj.5
 ```
-Full suite (36 vectors): `python3 reference/python/test_pip.py`. CLI tools:
+Full suite — run it unfiltered, and read the coverage line, not just the tick
+(`test-vectors/pip-test-vectors.json` holds 20 suites / 66 cases / 50 `must_pass`;
+see AGENTS.md §5.1): `python3 reference/python/test_pip.py`. CLI tools:
 [`scripts/generate-pid.py`](../scripts/generate-pid.py), [`scripts/sign-feed.py`](../scripts/sign-feed.py),
 [`scripts/validate-feed.py`](../scripts/validate-feed.py). Vectors:
 [`test-vectors/pip-test-vectors.json`](../test-vectors/pip-test-vectors.json).

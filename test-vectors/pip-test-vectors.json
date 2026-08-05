@@ -147,38 +147,48 @@
 
     {
       "id": "D.4b.autodetect",
-      "name": "/verify endpoint pubkey autodetection",
-      "description": "The /verify endpoint MUST autodetect pubkey format from the ?pubkey= parameter before computing.",
+      "name": "?pubkey= format autodetection (§22)",
+      "description": "The /verify endpoint MUST autodetect the pubkey encoding of the ?pubkey= query parameter. Note the deliberate asymmetry with D.8: the 'base64url:' prefix is ACCEPTED here, because a query parameter carries no algorithm field, and FORBIDDEN in a DNS TXT record, where k= already fixes the encoding (§18.1). Reference: pip_core.pubkey_to_hex.",
+      "spec_section": "22",
       "cases": [
         {
           "id": "D.4b.ad.1",
-          "input_length": 64,
+          "description": "64 chars of hex — used as-is, lowercased",
+          "input_pubkey": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
           "detected_format": "hex",
-          "action": "use as-is (lowercase)"
+          "expected_hex": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+          "must_pass": true
         },
         {
           "id": "D.4b.ad.2",
-          "input_length": 43,
+          "description": "43 chars — raw base64url, no padding",
+          "input_pubkey": "O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik",
           "detected_format": "base64url",
-          "action": "decode to bytes, then to hex"
+          "expected_hex": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+          "must_pass": true
         },
         {
           "id": "D.4b.ad.3",
-          "input_length": 44,
+          "description": "44 chars — base64url with padding",
+          "input_pubkey": "O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik=",
           "detected_format": "base64url_padded",
-          "action": "decode to bytes, then to hex"
+          "expected_hex": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+          "must_pass": true
         },
         {
           "id": "D.4b.ad.4",
-          "input_prefix": "base64url:",
+          "description": "Explicit 'base64url:' prefix — stripped, then decoded (allowed in ?pubkey=, forbidden in DNS: D.8.3)",
+          "input_pubkey": "base64url:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik",
           "detected_format": "base64url_explicit",
-          "action": "strip prefix, decode to bytes, then to hex"
+          "expected_hex": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+          "must_pass": true
         },
         {
           "id": "D.4b.ad.5",
-          "input_length": "other",
+          "description": "Any other length — REJECT rather than guess",
+          "input_pubkey": "O2onvM62pC1io6jQKm8N",
           "detected_format": null,
-          "action": "REJECT with error: invalid_pubkey_format",
+          "expected_error": "invalid_pubkey_format",
           "must_pass": true
         }
       ]
@@ -251,30 +261,57 @@
 
     {
       "id": "D.8",
-      "name": "DNS TXT format",
-      "description": "Parser MUST recognize 'pip1' key and extract pid, pubkey, nonce fields.",
+      "name": "DNS TXT format (§18.1)",
+      "description": "The _pip.<domain> TXT record. §18.1 is the single normative source and these cases assert nothing beyond it: first token pip1, k= algorithm, pubkey= raw base64url with no 'base64url:' prefix, unknown tokens ignored, token order free, one record per KEY and never per product.",
+      "spec_section": "18.1",
       "cases": [
         {
           "id": "D.8.1",
-          "raw_txt_record": "pip1 pid=5xcJLpHK3zUgNkT6 pubkey=O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik nonce=product:001",
-          "expected_parsed": {
-            "version_key": "pip1",
-            "pid": "5xcJLpHK3zUgNkT6",
-            "pubkey": "O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik",
-            "nonce": "product:001"
-          },
+          "description": "Canonical record parses",
+          "raw_txt_record": "pip1 k=ed25519 pubkey=A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+          "expected_parsed": { "alg": "ed25519", "pubkey": "A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA" },
           "must_pass": true
         },
         {
           "id": "D.8.2",
-          "description": "Brand wildcard record",
-          "raw_txt_record": "pip1 brand=DroneX pid=* pubkey=O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik",
-          "expected_parsed": {
-            "version_key": "pip1",
-            "brand": "DroneX",
-            "pid": "*",
-            "pubkey": "O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"
-          },
+          "description": "Token order is undefined and unknown tokens are ignored (forward compatibility)",
+          "raw_txt_record": "pip1 pubkey=A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA future=xyz k=ed25519",
+          "expected_parsed": { "alg": "ed25519", "pubkey": "A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA" },
+          "must_pass": true
+        },
+        {
+          "id": "D.8.3",
+          "description": "The 'base64url:' prefix is forbidden in DNS — there the encoding is fixed by k= (§22 accepts it only in ?pubkey=)",
+          "raw_txt_record": "pip1 k=ed25519 pubkey=base64url:A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+          "expected_parsed": null,
+          "must_pass": true
+        },
+        {
+          "id": "D.8.4",
+          "description": "A record whose first token is not pip1 belongs to another system and MUST be ignored, not rejected as malformed",
+          "raw_txt_record": "v=spf1 include:_spf.example.com ~all",
+          "expected_parsed": null,
+          "must_pass": true
+        },
+        {
+          "id": "D.8.5",
+          "description": "Superseded per-product form (pid=/nonce=, no k=) — one record per KEY, never per product",
+          "raw_txt_record": "pip1 pid=5xcJLpHK3zUgNkT6 pubkey=A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA nonce=product:001",
+          "expected_parsed": null,
+          "must_pass": true
+        },
+        {
+          "id": "D.8.6",
+          "description": "Superseded brand-wildcard form (brand=/pid=*, no k=)",
+          "raw_txt_record": "pip1 brand=DroneX pid=* pubkey=A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+          "expected_parsed": null,
+          "must_pass": true
+        },
+        {
+          "id": "D.8.7",
+          "description": "Unsupported algorithm — ed25519 is currently the only defined value of k=",
+          "raw_txt_record": "pip1 k=secp256k1 pubkey=A7Oym-XJEcGFHRSv-rQ2ypVvv8oV9QSdJUPdEL8y1cA",
+          "expected_parsed": null,
           "must_pass": true
         }
       ]
@@ -415,6 +452,8 @@
 
     {
       "id": "E.2",
+      "data_only": true,
+      "data_only_reason": "Reference data, not executable cases: valid transfer event types and their required fields. Transfer has no executable coverage — see AGENTS.md §9.",
       "name": "TransferOffer/Accept event types",
       "description": "Valid event_type values for transfer protocol.",
       "valid_event_types": [
@@ -453,6 +492,8 @@
 
     {
       "id": "I.access_level",
+      "data_only": true,
+      "data_only_reason": "Reference data, not executable cases: these are parameters of the openpip.org index server, which is Phase 2 and does not exist yet (site/TZ.md). They cannot be checked by a vectors run — verifying them needs a running server. Listed in FULL so an implementer sees them; the harness reports them as data, never as coverage.",
       "name": "Access Level rate limits",
       "description": "PIDs per day limits by access level.",
       "cases": [
@@ -464,6 +505,8 @@
 
     {
       "id": "I.verify_rate_limit",
+      "data_only": true,
+      "data_only_reason": "Reference data, not executable cases: these are parameters of the openpip.org index server, which is Phase 2 and does not exist yet (site/TZ.md). They cannot be checked by a vectors run — verifying them needs a running server. Listed in FULL so an implementer sees them; the harness reports them as data, never as coverage.",
       "name": "/verify endpoint rate limits (I-044)",
       "cases": [
         { "auth": "none",    "limit_per_minute": 100,   "per": "ip" },
@@ -473,6 +516,8 @@
 
     {
       "id": "I.ping_rate_limit",
+      "data_only": true,
+      "data_only_reason": "Reference data, not executable cases: these are parameters of the openpip.org index server, which is Phase 2 and does not exist yet (site/TZ.md). They cannot be checked by a vectors run — verifying them needs a running server. Listed in FULL so an implementer sees them; the harness reports them as data, never as coverage.",
       "name": "POST /register/ping rate limits",
       "cases": [
         { "auth": "none",    "limit": "10/hour",   "per": "ip" },
@@ -483,6 +528,8 @@
 
     {
       "id": "I.web_trust_ttl",
+      "data_only": true,
+      "data_only_reason": "Reference data, not executable cases: these are parameters of the openpip.org index server, which is Phase 2 and does not exist yet (site/TZ.md). They cannot be checked by a vectors run — verifying them needs a running server. Listed in FULL so an implementer sees them; the harness reports them as data, never as coverage.",
       "name": "Web Trust cache TTL by PID age (I-035)",
       "cases": [
         { "pid_age_days_lt": 30,  "recalculate_every": "1 day",  "label": "new" },
@@ -493,6 +540,8 @@
 
     {
       "id": "I.crawler_ttl",
+      "data_only": true,
+      "data_only_reason": "Reference data, not executable cases: these are parameters of the openpip.org index server, which is Phase 2 and does not exist yet (site/TZ.md). They cannot be checked by a vectors run — verifying them needs a running server. Listed in FULL so an implementer sees them; the harness reports them as data, never as coverage.",
       "name": "Crawler TTL by PID status (Section 34.2)",
       "cases": [
         { "pid_age_days_lt": 7,  "crawl_every": "6 hours" },

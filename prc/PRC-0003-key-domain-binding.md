@@ -1,11 +1,12 @@
 ---
 prc: "0003"
 title: "Key–Domain Binding: signed anchor_domain, one DNS TXT form, aggregate feeds"
-status: Draft
+status: Accepted
 type: Standard
 author: "@FloksiPet"
 created: 2026-08-04
-updated: 2026-08-04
+updated: 2026-08-05
+merged-in: "42b0350"
 spec-version: "2.2"
 discussions-to: "TBD — open a Discussion and put the URL here"
 replaces: null
@@ -14,8 +15,23 @@ superseded-by: null
 
 # PRC-0003: Key–Domain Binding
 
-**Status:** Draft
+**Status:** Accepted — merged into the master in `42b0350`
 **Type:** Standard
+
+> **This PRC is closed. Its three changes are normative text in
+> `spec/v2.2/PIP_Specification_v2_2.md`, not a proposal.** §18.1 is now the single
+> normative source for the `_pip.<domain>` TXT record format, and §8.2/I-054…I-058
+> govern the anchor domain. Do not reopen the DNS TXT format, the anchor-domain
+> rule or the `aggregate` feed type by reference to this document: the master
+> decides, this document only records why.
+>
+> **Consequence for anything still citing this PRC as a blocker.** Two waivers in
+> `reference/python/test_pip.py` (`KNOWN_UNCOVERED`, suites `D.8` and
+> `D.4b.autodetect`) state that they are "Blocked on PRC-0003". That blocker no
+> longer exists. The `D.8` cases in `test-vectors/pip-test-vectors.json` still
+> assert the superseded forms (`pip1 pid=… nonce=…`, `pip1 brand=… pid=*`) with
+> `must_pass: true` and therefore contradict §18.1; they MUST be brought into line
+> with §18.1, which is now settled and may be quoted as the authority.
 
 ---
 
