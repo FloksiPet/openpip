@@ -28,6 +28,7 @@ import {
   formatLpn,
   formatQr,
   computeProtocolId,
+  parseDnsTxt,
   GENESIS_PREV_HASH,
   PROTOCOL_ID,
   BASE58_ALPHABET,
@@ -152,6 +153,63 @@ async function runVersioning(c) {
   return [true, ""];
 }
 
+async function runD8(c) {
+  // Parse a `_pip.<domain>` TXT record against Section 18.1, the normative source.
+  // `expected_parsed` is null when 18.1 says the record is unusable — a foreign
+  // first token, a forbidden `base64url:` prefix, a missing or unsupported `k=`,
+  // or either superseded per-product form.
+  const got = parseDnsTxt(c.raw_txt_record);
+  const want = c.expected_parsed ?? null;
+
+  if (want === null) {
+    return [got === null, `expected rejection, parser returned ${JSON.stringify(got)}`];
+  }
+  if (got === null) return [false, "parser rejected a record Section 18.1 declares valid"];
+  for (const [field, value] of Object.entries(want)) {
+    if (got[field] !== value) {
+      return [false, `${field}: got ${JSON.stringify(got[field])}, want ${JSON.stringify(value)}`];
+    }
+  }
+  return [true, ""];
+}
+
+
+async function runD4bAutodetect(c) {
+  // Autodetect the encoding of a `?pubkey=` query parameter (Section 22). A case
+  // either names the hex it must decode to, or declares the input unusable and
+  // requires outright rejection — guessing at an unrecognised length is how a
+  // verifier ends up checking a signature against a key nobody published. The
+  // `base64url:` prefix is accepted here and refused in a DNS record (D.8.3).
+  if (c.expected_hex) {
+    let got;
+    try {
+      got = pubkeyToHex(c.input_pubkey);
+    } catch (e) {
+      return [false, `rejected a valid ${c.detected_format} key: ${e.message}`];
+    }
+    return [got === c.expected_hex, `got ${got}, want ${c.expected_hex}`];
+  }
+  try {
+    const got = pubkeyToHex(c.input_pubkey);
+    return [false, `accepted an invalid pubkey (${c.input_pubkey.length} chars) → ${got}`];
+  } catch {
+    return [true, ""];
+  }
+}
+
+
+async function runD4Payload(c) {
+  // feed_hash is taken over the SAME bytes that are signed (Section 23.3/23.5).
+  const cp = c.canonical_payload;
+  if (cp["pip:pid"].length !== 16) return [false, `pid is not 16 chars: ${cp["pip:pid"]}`];
+  if (!(await verify(cp["pip:pid"], cp["pip:pubkey"], cp["pip:product_nonce"]))) {
+    return [false, `pid does not verify against pubkey+nonce: ${cp["pip:pid"]}`];
+  }
+  const got = await computeFeedHash(cp);
+  return [got === c.expected_feed_hash, `got ${got}, want ${c.expected_feed_hash}`];
+}
+
+
 const RUNNERS = {
   "D.1":                runD1,
   "D.2":                runD2,
@@ -164,6 +222,9 @@ const RUNNERS = {
   "D.7":                runD7,
   "D.3.canonical_json": runCanonical,
   "E.1":                runE1,
+  "D.8":                runD8,
+  "D.4b.autodetect":    runD4bAutodetect,
+  "D.4.payload":        runD4Payload,
 };
 
 // ─── Load vectors ─────────────────────────────────────────────────────────────
@@ -182,9 +243,9 @@ function loadVectors(path) {
 
 async function runAll(vectors, filterSuite, compliance) {
   let allowedSuites = null;
+  const levels = vectors?.compliance?.levels ?? {};
 
   if (compliance) {
-    const levels = vectors?.compliance?.levels ?? {};
     if (!(compliance in levels)) {
       console.error(`Unknown compliance level: ${compliance}. Available: ${Object.keys(levels).join(", ")}`);
       process.exit(1);
@@ -194,16 +255,50 @@ async function runAll(vectors, filterSuite, compliance) {
 
   let passed = 0, failed = 0;
 
+  // R1 — a filtered run must be able to say what it left out, so the scope of
+  // every number below is recorded here rather than inferred by the reader.
+  const scope = {
+    mode: compliance ? `--compliance ${compliance}` : filterSuite ? `suite ${filterSuite}` : "full",
+    totalSuites: vectors.suites.length,
+    selectedSuites: 0,
+    dataOnly: [],      // R2 — selected, but verifies nothing
+    untracked: [],     // R3 — cases present that no count would ever mention
+    uncovered: [],     // must_pass cases with no runner
+  };
+
   for (const suite of vectors.suites) {
     const sid = suite.id;
 
     if (filterSuite && sid !== filterSuite) continue;
     if (allowedSuites && !allowedSuites.has(sid)) continue;
+    scope.selectedSuites++;
+
+    const rawCases = suite.cases ?? [];
+    const cases = rawCases.filter(c => c.must_pass);
+
+    // R3 — a case with no must_pass field is in neither total. Silence here means
+    // the file can grow cases that are never run and never missed.
+    const untracked = rawCases.length - cases.length;
+    if (untracked) scope.untracked.push([sid, untracked, rawCases.length]);
+
+    // R2 — a suite that verifies nothing must say so rather than vanish.
+    if (suite.data_only || !rawCases.length) {
+      const requiredIn = Object.entries(levels)
+        .filter(([, d]) => (d.required_suites ?? []).includes(sid)).map(([lv]) => lv);
+      scope.dataOnly.push([sid, suite.name ?? "", requiredIn, suite.data_only_reason ?? ""]);
+      scope.untracked = scope.untracked.filter(u => u[0] !== sid);
+      continue;
+    }
 
     const runner = RUNNERS[sid];
-    if (!runner) continue;
+    if (!runner) {
+      // A suite with must_pass cases and no runner is NOT metadata: it is a claim
+      // the harness never checks. Reporting the total as complete is how suites
+      // stayed green while the mechanisms they cover diverged.
+      if (cases.length) scope.uncovered.push([sid, cases.length, suite.name ?? ""]);
+      continue;
+    }
 
-    const cases = (suite.cases ?? []).filter(c => c.must_pass);
     if (!cases.length) continue;
 
     console.log(`\n${"─".repeat(56)}`);
@@ -230,19 +325,86 @@ async function runAll(vectors, filterSuite, compliance) {
     }
   }
 
-  return { passed, failed };
+  return { passed, failed, scope };
 }
 
-function printSummary(passed, failed) {
-  const total = passed + failed;
-  console.log(`\n${"═".repeat(56)}`);
-  console.log(`  Results: ${passed}/${total} passed`);
-  console.log("═".repeat(56));
-  if (failed === 0) {
-    console.log("\n  ✅  ALL TESTS PASSED — implementation is PIP-compliant\n");
-  } else {
-    console.log(`\n  ❌  ${failed} FAILURE(S) — implementation is NOT PIP-compliant\n`);
+function wrap(text, width) {
+  const out = []; let cur = "";
+  for (const w of text.split(/\s+/)) {
+    if (cur.length + w.length + 1 > width) { out.push(cur); cur = w; }
+    else cur = cur ? `${cur} ${w}` : w;
   }
+  if (cur) out.push(cur);
+  return out;
+}
+
+/**
+ * Print results. Every line states the scope of the number it prints.
+ *
+ * A count without its denominator is the defect this harness shipped: it reported
+ * "37/37 passed — implementation is PIP-compliant" while the vectors file held 50
+ * must_pass cases, because `if (!runner) continue` passed over three suites in
+ * silence. The Python harness had the same bug and lost it in c55fa6d.
+ */
+function printSummary(passed, failed, scope) {
+  const total = passed + failed;
+  const skipped = scope.uncovered.reduce((n, [, c]) => n + c, 0);
+  const partial = scope.selectedSuites < scope.totalSuites;
+
+  console.log(`\n${"═".repeat(56)}`);
+  console.log(`  Scope:    ${scope.mode} — ${scope.selectedSuites} of ${scope.totalSuites} suite(s)`);
+  console.log(`  Executed: ${passed}/${total} passed`);
+  if (skipped) {
+    console.log(`  NOT RUN:  ${skipped} must_pass case(s) in ${scope.uncovered.length} suite(s) — no runner`);
+  }
+  if (scope.dataOnly.length) {
+    console.log(`  DATA ONLY: ${scope.dataOnly.length} selected suite(s) verify nothing — reference tables`);
+  }
+  if (scope.untracked.length) {
+    const n = scope.untracked.reduce((a, [, u]) => a + u, 0);
+    console.log(`  UNTRACKED: ${n} case(s) have no must_pass field — in neither total`);
+  }
+  console.log("═".repeat(56));
+
+  for (const [sid, n, name] of scope.uncovered) {
+    console.log(`\n  ❌  ${sid} — ${n} must_pass case(s) NOT executed  (${name})`);
+    console.log("       No runner and no recorded reason. Write the runner, or record why not.");
+  }
+  for (const [sid, name, requiredIn, reason] of scope.dataOnly) {
+    const where = requiredIn.length ? `required by ${requiredIn.join(", ")}` : "not required by any level";
+    console.log(`\n  ℹ  ${sid} — reference data, not coverage  (${name})`);
+    console.log(`       ${where}. Contributes 0 to both totals above.`);
+    if (reason) for (const line of wrap(reason, 68)) console.log(`       ${line}`);
+  }
+  for (const [sid, n, raw] of scope.untracked) {
+    console.log(`\n  ⚠  ${sid} — ${n} of ${raw} case(s) carry no \`must_pass\` field`);
+    console.log("       Neither executed nor reported as missing. Give each an explicit must_pass.");
+  }
+
+  if (failed) {
+    console.log(`\n  ❌  ${failed} FAILURE(S) — implementation is NOT PIP-compliant\n`);
+    return 1;
+  }
+  if (skipped) {
+    console.log("\n  ❌  Uncovered suites — the total above is not a statement about the\n" +
+                "      protocol. Write their runners.\n");
+    return 1;
+  }
+  // R1 — a compliance claim is only ever made for what was actually run.
+  if (partial) {
+    console.log(`\n  ✅  ${passed}/${total} passed for ${scope.mode} — ${scope.selectedSuites} of ${scope.totalSuites} suites.`);
+    console.log(`      This is NOT a statement about the protocol: ` +
+                `${scope.totalSuites - scope.selectedSuites} suite(s) were not run.\n`);
+    return 0;
+  }
+  if (scope.untracked.length) {
+    console.log(`\n  ✅  ${passed}/${total} executed cases passed — but coverage is incomplete\n` +
+                "      (see above). This is NOT full coverage.\n");
+    return 0;
+  }
+  const q = scope.dataOnly.length ? ` (${scope.dataOnly.length} of them reference tables that verify nothing)` : "";
+  console.log(`\n  ✅  ALL TESTS PASSED across all ${scope.totalSuites} suites${q} — implementation is PIP-compliant\n`);
+  return 0;
 }
 
 // ─── CLI args ─────────────────────────────────────────────────────────────────
@@ -259,6 +421,5 @@ console.log(`\nPIP Test Suite (JavaScript) — Spec v${spec}`);
 console.log(`Vectors: ${VECTORS_PATH}`);
 if (compliance) console.log(`Mode: ${compliance} compliance`);
 
-const { passed, failed } = await runAll(vectors, filterSuite, compliance);
-printSummary(passed, failed);
-process.exit(failed > 0 ? 1 : 0);
+const { passed, failed, scope } = await runAll(vectors, filterSuite, compliance);
+process.exit(printSummary(passed, failed, scope));

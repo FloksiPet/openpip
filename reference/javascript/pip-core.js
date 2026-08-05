@@ -170,6 +170,58 @@ export function pubkeyToHex(pubkey) {
 
 // ─── Core Functions ───────────────────────────────────────────────────────────
 
+export const DNS_TXT_ALGORITHMS = new Set(["ed25519"]);
+
+/**
+ * Parse a `_pip.<domain>` TXT record. Section 18.1 is the single normative source
+ * for this format and this function implements it literally; it must not be
+ * extended from any other section (see AGENTS.md Section 9, "DNS TXT record").
+ *
+ * Rules, all from Section 18.1:
+ *   - the first token MUST be `pip1`; any other first token belongs to some other
+ *     system and MUST be ignored rather than treated as an error
+ *   - `k=`       key algorithm; `ed25519` is currently the only value
+ *   - `pubkey=`  base64url, no padding, and WITHOUT the `base64url:` prefix — for
+ *                ed25519 exactly 43 characters. That prefix is accepted in a
+ *                `?pubkey=` query parameter (Section 22) and forbidden here,
+ *                because in DNS the encoding is already fixed by `k=`
+ *   - unknown tokens MUST be ignored, for forward compatibility
+ *   - token order is undefined; any order MUST be accepted
+ *
+ * One record per KEY, never per product. The superseded per-product and wildcard
+ * forms carry no `k=` and are rejected by the rules above, not by a special case.
+ *
+ * @param {string} record  raw TXT record contents
+ * @returns {{alg: string, pubkey: string, extra: Object}|null}  null when the
+ *          record is not a PIP record or does not satisfy Section 18.1
+ *
+ * Test vectors: D.8
+ */
+export function parseDnsTxt(record) {
+  const tokens = String(record).trim().split(/\s+/);
+  if (!tokens.length || tokens[0] !== "pip1") return null;
+
+  const fields = {};
+  for (const token of tokens.slice(1)) {
+    const eq = token.indexOf("=");
+    if (eq === -1) continue;                                 // not key=value — ignore
+    const key = token.slice(0, eq);
+    if (!(key in fields)) fields[key] = token.slice(eq + 1); // first occurrence wins
+  }
+
+  const alg = fields.k;
+  delete fields.k;
+  if (!DNS_TXT_ALGORITHMS.has(alg)) return null;             // missing or unsupported
+
+  const pubkey = fields.pubkey;
+  delete fields.pubkey;
+  if (pubkey === undefined || pubkey.startsWith("base64url:")) return null;
+  if (!/^[A-Za-z0-9_-]{43}$/.test(pubkey)) return null;      // ed25519: raw, 43 chars
+
+  return { alg, pubkey, extra: fields };
+}
+
+
 /**
  * Derive a 16-character PID from pubkey and nonce.
  *

@@ -175,9 +175,9 @@ Normative for `reference/python/test_pip.py`:
 - **R3** A case with no `must_pass` field MUST NOT vanish from both the executed count
   and the uncovered list.
 
-> **R1–R3 hold for `reference/python/test_pip.py`. They do NOT hold for
-> `reference/javascript/test_pip.mjs`**, which still skips suites with no runner in silence —
-> see the AGENTS.md §9 row "Test-harness coverage reporting".
+> **R1–R3 hold for both reference harnesses** — `reference/python/test_pip.py` and
+> `reference/javascript/test_pip.mjs`. Both run the same 50 `must_pass` cases and print the
+> same scope lines; a suite with no runner fails the run in either language.
 
 Compute any new reference value via `reference/python/pip_core.py`
 (e.g. `from pip_core import derive_pid, canonical_json, compute_feed_hash, signing_payload`).
@@ -275,7 +275,7 @@ place listed for it.
 | **HTTP API** | **§22** | §11, §13, §21.6, §22.z, §22.w, §29.2, §31.8, I-029, I-044 | `openapi/pip-api-v2.2.yaml` | — | **Spec and OpenAPI disagree on 12 of 22 endpoints** (8 specified but absent, 4 present but unspecified, incl. `/p/{pid}/verify`). Not deployed. **No owner.** Closing this conflict requires a PRC — until one is opened, the disagreement stands unresolved and MUST NOT be settled by editing `openapi/pip-api-v2.2.yaml` to match the spec or the reverse (AGENTS.md §8 rule 4: the master decides, and §22 is the master) |
 | **Variants / ProductGroup** | **§25.1** | §3 (`parent_pid`), §6.1, §7.2, I-038–I-043 | — | — | — |
 | **Modules (optional extensions)** | **`modules/README.md`** | `prc/PRC-0005` (confidential), `prc/PRC-0006` (logistics) | `modules/articles/` (written) | `modules/articles/reference/artikul.py` self-check | Scaffold only: the decisions exist as PRCs, the module texts do not. A module NEVER changes the core and is always optional; a feed does not declare which modules it uses — that is visible from the fields present. Before designing anything "as a module", read `modules/README.md` first |
-| **Test-harness coverage reporting** | **AGENTS.md §5.2 R1–R3** | AGENTS.md §5.1 V1–V4, `CONTRIBUTING.md` "Запуск тестів", `.github/PULL_REQUEST_TEMPLATE.md` | `reference/python/test_pip.py`, `reference/javascript/test_pip.mjs` | — | **Python: satisfied.** Every run states its own scope; a filtered run names what it excluded and makes no protocol-wide claim; suites with no executable cases and cases with no `must_pass` field are both reported. **JavaScript: NOT satisfied.** `reference/javascript/test_pip.mjs` line 204 is `if (!runner) continue;` — the same silent skip that `c55fa6d` removed from the Python harness. It has no runner for `D.8` or `D.4b.autodetect`, so it now passes over 12 `must_pass` cases without saying so, and reports green. Closing it needs `parseDnsTxt` in `pip-core.js` plus the R1–R3 reporting. **Owner: AGENTS.md §5.2 R1–R3** — implement there, do not re-diagnose |
+| **Test-harness coverage reporting** | **AGENTS.md §5.2 R1–R3** | AGENTS.md §5.1 V1–V4, `CONTRIBUTING.md` "Запуск тестів", `.github/PULL_REQUEST_TEMPLATE.md` | `reference/python/test_pip.py`, `reference/javascript/test_pip.mjs` | — | **RESOLVED in both languages.** Each run prints its scope; a filtered run names the suites it excluded and makes no protocol-wide claim; a suite with `must_pass` cases and no runner exits 1 instead of being skipped; suites that verify nothing (`data_only`) and cases with no `must_pass` field are named rather than counted. Both harnesses execute the same 50 cases. Verified in both directions — removing a runner exits 1, restoring it exits 0 |
 
 **Reading a row.** "Normative" is what you implement. "Also mentioned" is what you must check for
 contradictions before you change anything. "Vectors" is executable coverage only — a suite with no
